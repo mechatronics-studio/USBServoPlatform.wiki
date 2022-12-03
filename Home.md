@@ -1,5 +1,3 @@
-Welcome to the USBServoPlatform wiki!
-
 ## Introduction
 
 I started the USB Servo Platform because I feel that making small scale motion hardware is far more expensive and complicated than it needs to be. As a mechatronics engineer and specialist in servo based robotics, I hope that this platform can help teach and empower the robotics community. 
