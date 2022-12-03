@@ -13,6 +13,7 @@
   - [Simulated Servo Motor][simulated_servo_motor]
   - [USB Serial Communication Protocol][communication_protocol]
   - [Closed Loop Servo Controller][closed_loop_controller]
+  - LED Status Indicator
   - Motor Source Voltage Measurement
   - Quadrature Decoder
   - Simple Trajectory Generator
