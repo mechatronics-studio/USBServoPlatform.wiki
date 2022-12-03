@@ -14,7 +14,7 @@
   - [Simulated Servo Motor][simulated_servo_motor]
   - [USB Serial Communication Protocol][communication_protocol]
   - [Closed Loop Servo Controller][closed_loop_controller]
-  - LED Status Indicator
+  - [LED Status Indicator][led_status_indicator]
   - Motor Source Voltage Measurement
   - Quadrature Decoder
   - Simple Trajectory Generator
@@ -28,3 +28,4 @@
 [closed_loop_controller]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Closed-Loop-Servo-Controller
 [faq]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/FAQ
 [memory_overview]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Memory-Overview
+[led_status_indicator]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator
