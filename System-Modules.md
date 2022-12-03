@@ -4,7 +4,7 @@ A USB Servo Platform Device consists of several system modules. Some modules are
 
 ```mermaid
 graph TD;
-    A-->B;
+    Core1-->Core1;
     A-->C;
     B-->D;
     C-->D;
