@@ -129,7 +129,7 @@ These executive calls currently do nothing. No supporting arguments are permitte
 
 where $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 6: Set Servo Enable**
+### **Executive Call 6: Set/Get Servo Enable**
 
 This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which is whether the servo is enabled or not ( $0- disabled$ or $1- enabled$). The below example enables the servo loop.
 
@@ -153,13 +153,16 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the servo has been enabled or disabled ( $0- disabled$ or $1- enabled$).
 
-### **Executive Call 7: Change Servo Loop Interval**
+### **Executive Call 7: Modify Servo Loop Interval**
 
-This call modifies the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop in microseconds, $dt$. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 and core 1 copy of *servo_update_interval_us*, and then if servo_enable is $1$, begins it again.
+This call modifies the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop in microseconds, $dtc$. 
 
 This executive call accepts a single supporting argument which is the desired servo loop interval in decimilliseconds(tenths of a millisecond). The below example sets the servo loop interval $dt$ to 10 decimilliseconds, which is one millisecond.
 
-    5 10
+    7 10
+
+After receiving this call, if the argument differs from the core0 copy of the *servo_update_interval_us* RAM Variable, this call modifies the core0 RAM variable copy of *servo_update_interval_us* and then instructs core1 to end its servo loop, update its own internal copy of *servo_update_interval_us* and then, if *servo_enable* is $1$, instructs core1 to start its servo loop. 
+
 
 The frequency of the servo control loop is given by:
 
