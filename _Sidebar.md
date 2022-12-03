@@ -1,7 +1,10 @@
 # Table of Contents
 *[Home][home]
+
 *[Hardware Overview][hardware_overview]
+
 *[Memory Overview][memory_overview]
+
 *[FAQ][faq]
 
 [home]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Home
