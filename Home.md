@@ -10,6 +10,6 @@ While many vendors provide very capable high-end solutions, none of them fit int
 
 Each USB Servo Device consists of a torque generating device (like a motor), a position sensor, and a motion processor. Multiple USB Motion Devices can be connected to a high level host device (laptop, desktop, single board computer, etc.) that issues commands and coordinates complex multi-axis motion. 
 
-The USB Servo Platform has a simple goal; to make motion control as simple as plugging in power and USB. Open Source hardware, firmware, and software form the backbone of the platform and the MIT license permits for wide use and application with little restriction.
+The USB Servo Platform has a simple goal; to make motion control as simple as plugging in power and USB. Open Source hardware, firmware, and software form the backbone of the platform. The MIT license permits for wide use and application with little restriction.
 
 At this time, the USB Motion Platform exclusively supports brushed DC Motors with two channel incremental quadrature encoders. Support for future technology (brushless DC motors, absolute encoders, etc.) may come at a future time.
