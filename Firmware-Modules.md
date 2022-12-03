@@ -1,0 +1,34 @@
+The firmware is broken up into a number of distinct modules/functions. Each module/function is assigned to a particular core of the RP2040 chip. 
+
+### [Simulated Servo Motor][simulated_servo_motor] - Core1
+
+In the event that one lacks USB Servo Platform hardware and has a Raspberry Pi Pico or if one is not ready to power their motor, the simulated servo motor serves as a tool for learning and development. The 2nd core of the RP2040 simulates a servo motor while providing identical interaction as though a real servo motor was being controlled.
+
+### [USB Serial Communication Protocol][communication_protocol] - Core0
+
+All USB communication is channeled to/from Core0 which then channels information/commands as needed.
+
+### [Closed Loop Servo Controller][closed_loop_controller] - Core1
+
+This is the control loop that actually causes the physical or simulated motor to track a desired reference.
+
+### [LED Status Indicator][led_status_indicator]
+
+This indicator provides a quick visual indication of the device's state.
+
+### Motor Source Voltage Measurement
+
+This measurement is used to properly scale the control input to the motor controller. It is also utilized for feed forward and observer based functions.
+
+### Quadrature Decoder
+
+This functionality decodes a two channel incremental encoder signal from the motor. 
+
+### Simple Trajectory Generator
+
+This functionality generates smooth trajectories from a high level motion command.
+
+[simulated_servo_motor]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Simulated-Servo-Motor
+[communication_protocol]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol
+[closed_loop_controller]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Closed-Loop-Servo-Controller
+[led_status_indicator]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator
