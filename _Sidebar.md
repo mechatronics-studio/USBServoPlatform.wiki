@@ -8,6 +8,7 @@
   - Voltage Measurement
   - Quadrature Encoder
   - Motor
+  - LED Status Indicator
 * [Memory Overview][memory_overview]
 * Firmware Modules
   - [Simulated Servo Motor][simulated_servo_motor]
