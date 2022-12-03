@@ -12,25 +12,25 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
 
-This executive call has one supporting input, an integer value to be added to the motion buffer.
+This executive call has one supporting input, an integer value to be added to the Desired State Variable Queue.
 
     0 3910
 
-If the motion buffer is full, the integer will not be added to the motion buffer and
+If the Desired State Variable Queue is full, the integer will not be added to the Desired State Variable Queue and the device will indicate a failed executive call 0 by returning
 
     E0
-will be returned.
 
-If the debug flag for this executive call is set to $1$
+
+If the debug flag for this executive call is set to $1$ the device will return
 
     S0 X \n
     
-will be returned indicating that the integer X was added to the motion buffer.
+indicating that the integer X was added to the Desired State Variable Queue.
 
 
-### **Executive Call 1: Add Multiple Integers to the Motion Buffer**
+### **Executive Call 1: Add Multiple Integers to the Desired State Variable Queue**
 
-This executive call's first supporting input specifies the number of integers to be added to the motion buffer. The next supporting inputs are the integers to be added to the motion buffer.
+This executive call's first supporting input specifies the number of integers to be added to the Desired State Variable Queue. The next supporting inputs are the integers to be added to the motion buffer.
 
 Example 1:
 
@@ -40,18 +40,30 @@ Example 2:
 
     1 3 4929 2904 103049
 
-If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and
+If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and the device will indicate a failed executive call 1 by returning
 
     E1
-will be returned.
 
-If the debug flag for this executive call is set to 1.
+
+If the debug flag for this executive call is set to 1 the device will return
 
     S0 Y X1 X2 X3 ... \n
     
-will be returned indicating that $Y$ integers were added to the motion buffer and each integer $X1$, $X2$, etc. was added to the motion buffer.
+indicating that $Y$ integers were added to the Desired State Variable Queue and each integer $X1$, $X2$, etc. was added to the motion buffer.
 
-### **Executive Calls 2-5: RESERVED**
+If the debug flag for this executive call is set to 2 the device will return
+
+    S1 Y \n
+    
+indicating that $Y$ integers were added to the Desired State Variable Queue.
+
+### **Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue**
+
+
+
+### **Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue**
+
+### **Executive Calls 4-5: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted.
 
