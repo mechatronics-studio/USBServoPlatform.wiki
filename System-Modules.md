@@ -35,7 +35,8 @@ All USB communication is channeled to/from Core0 which then channels information
 
 ```mermaid
 graph TD;
-    QuadratureDecoder-->Core1
+    DesiredStateVariable-->Core1
+    CurrentStateVariable-->Core1
     RamVariables-->Core1
     RecurrentTrigger-->Core1
     Core1-->MotorDriver
