@@ -2,6 +2,7 @@
 * [Home][home]
 * [Theory of Operation][theory_of_operations]
 * [Hardware Overview][hardware_overview]
+  - Schematics and Layout
   - Motion Processor
   - Motor Driver
   - Voltage Measurement
