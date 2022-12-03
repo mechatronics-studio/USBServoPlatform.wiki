@@ -33,11 +33,11 @@ All USB communication is channeled to/from Core0 which then channels information
 ### [Closed Loop Servo Controller][closed_loop_controller]
 
 ```mermaid
-graph TD;
+graph LR;
+    Core1-->|dTc|Core1
     DesiredStateVariable-->Core1
     CurrentStateVariable-->Core1
     RamVariables-->Core1
-    Core1-->|dTc|Core1
     Core1-->MotorDriver
 ```
 
