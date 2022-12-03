@@ -4,7 +4,7 @@
 * [Hardware Overview][hardware_overview]
 * [Memory Overview][memory_overview]
 * Software Modules
-- [Simulated Servo Motor][simulated_servo_motor]
+  - [Simulated Servo Motor][simulated_servo_motor]
 * [FAQ][faq]
 
 [home]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Home
