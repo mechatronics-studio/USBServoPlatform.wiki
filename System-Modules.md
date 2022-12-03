@@ -16,7 +16,7 @@ In the event that one lacks USB Servo Platform hardware and has a Raspberry Pi P
 graph LR;
     MotorVoltageBus-->MotorDriver
     MotorDriver-->PhysicalMotor
-    PhysicalMotor-->QuadratureDecoder
+    PhysicalMotor-->QuadratureDecoderPIO
     PWM-->MotorDriver
 ```
 
@@ -66,7 +66,11 @@ graph LR;
 
 This measurement is used to properly scale the control input to the motor controller. It is also utilized for feed forward and observer based functions.
 
-### Quadrature Decoder - Core1 + PIO
+### Quadrature Decoder
+
+```mermaid
+graph LR;
+    PhysicalMotor-->QuadratureDecoderPIO
 
 This functionality decodes a two channel incremental encoder signal from the motor. It utilizes programmable IO (PIO), a specialized state machine hardware block in the RP2040 to do so.
 
