@@ -131,7 +131,7 @@ where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 6: Set Servo Enable**
 
-This call modifies the RAM value *servo_enable*, which enables or disables the main servo loop. Changing this value halts all servo execution, modifies the core0 copy of *servo_enable*, and then if servo_enable is $1$, begins it again. The value of this call also modifies the behavior of the LED indicator as outlined in [LED Status Indicator][https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator]
+This call modifies the RAM value *servo_enable*, which enables or disables the main servo loop. Changing this value halts all servo execution, modifies the core0 copy of *servo_enable*, and then if servo_enable is $1$, begins it again. The value of this call also modifies the behavior of the LED indicator as outlined in [LED Status Indicator](https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator)
 
 This executive call accepts a single suporting argument which is whether the servo is enabled or not. The below example enables the servo loop.
 
