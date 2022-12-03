@@ -78,7 +78,8 @@ This functionality decodes a two channel incremental encoder signal from the mot
 ### Core Data Exchanger
 
 ```mermaid
-graph TD;
+graph LR;
+    Core0---Core1
     Core0-->StateBuffer
     StateBuffer-->Core1
     
