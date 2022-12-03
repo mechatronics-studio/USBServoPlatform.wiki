@@ -8,7 +8,7 @@ Today's most accessible servo solutions are really not that accessible:
 
 While many vendors provide very capable high-end solutions, none of them fit into the vision I have for what 'desktop' robotics could be. Extremely cheap, low power motors (<30W) are surprisingly capable at performing a number of robotics tasks while speedy 32-bit microcontrollers with large suites of peripherals have become incredibly affordable (<$1) .
 
-Each USB Servo Device consists of a torque generating decice (like a motor), a position sensor, and a motion processor. Multiple USB Motion Devices can be connected to a high level host device (laptop, desktop, single board computer, etc.) that issues commands and coordinates complex multi-axis motion. 
+Each USB Servo Device consists of a torque generating device (like a motor), a position sensor, and a motion processor. Multiple USB Motion Devices can be connected to a high level host device (laptop, desktop, single board computer, etc.) that issues commands and coordinates complex multi-axis motion. 
 
 The USB Servo Platform has a simple goal; to make motion control as simple as plugging in power and USB. Open Source hardware, firmware, and software form the backbone of the platform and the MIT license permits for wide use and application with little restriction.
 
