@@ -11,7 +11,15 @@ graph TD;
 
 In the event that one lacks USB Servo Platform hardware and has a Raspberry Pi Pico or if one is not ready to power their motor, the simulated servo motor serves as a tool for learning and development. The 2nd core of the RP2040 simulates a servo motor while providing identical interaction as though a real servo motor was being controlled.
 
-### Physical Servo Motor - Motor Driver
+### Servo Motor Hardware
+
+```mermaid
+graph TD;
+    MotorVoltageBus-->MotorDriver
+    MotorDriver-->PhysicalMotor
+    PhysicalMotor-->QuadratureDecoder
+    GPIO/PWM-->MotorDriver
+```
 
 ### [USB Serial Communication Protocol][communication_protocol] - Core0 - USB Bus
 
