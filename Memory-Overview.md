@@ -16,7 +16,7 @@ Changing most of these values will temporarily halt motion control. While some p
 
 *servo_update_interval_us*- The number of microseconds between updates of the main servo loop. (default $1000$)
 
-*motion_update_interval_multiplier*- Describes the number of main servo loops that occur before updating the desired position/velocity from the motion queue. (default $1$)
+*desired_state_update_interval_multiplier*- Describes the number of main servo loops that occur before updating the desired position/velocity from the motion queue. (default $1$)
 
 *control_mode*- An enumerated value that describes which control mode to use. (default $1$)
 
