@@ -131,23 +131,27 @@ where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 6: Set Servo Enable**
 
-This call modifies the RAM value *servo_enable*, which enables or disables the main servo loop. Changing this value halts all servo execution, modifies the core0 copy of *servo_enable*, and then if servo_enable is $1$, begins it again. The value of this call also modifies the behavior of the LED indicator as outlined in [LED Status Indicator](https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator)
-
-This executive call accepts a single suporting argument which is whether the servo is enabled or not. The below example enables the servo loop.
+This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which is whether the servo is enabled or not ($0- disabled$ or $1- enabled$). The below example enables the servo loop.
 
     3 1
+
+Sending any argument other than $0$ is equivalent to $1$.
+
+After receiving this call, if the argument differs from the core0 copy of the *servo_enable* RAM Variable, this call modifies the RAM value *servo_enable* and then accordingly instructs Core1 to start or end the servo control loop. 
+
+The value of this call also modifies the behavior of the LED indicator as outlined in [LED Status Indicator](https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator)
 
 If the supporting argument is $-1$, then the *servo_enable* is queried instead of being set and the following is returned:
 
     SERVO_ENABLE X \n
 
-where $X$ is the value of *servo_enable*.
+where $X$ is the value of *servo_enable*, ($0- disabled$ or $1- enabled$).
 
 If the debug flag for this executive call is set to 1
 
     SERVO ENABLE MODIFIED TO X \n
 
-will be returned indicating that the servo has been enabled or disabled.
+will be returned indicating that the servo has been enabled or disabled ($0- disabled$ or $1- enabled$).
 
 ### **Executive Call 7: Change Servo Loop Interval**
 
