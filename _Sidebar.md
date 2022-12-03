@@ -5,6 +5,7 @@
 * [Hardware Overview][hardware_overview]
   - Schematics and Layout
   - Motion Processor
+  - External Interfaces
   - Motor Driver
   - Voltage Measurement
   - Quadrature Encoder
