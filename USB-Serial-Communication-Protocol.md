@@ -193,7 +193,7 @@ This call modifies the RAM variable value *desired_state_update_interval_multipl
 
 This executive call accepts a single supporting argument which is the desired number of main servo loops to be called before the next state variable is removed from the Desired State Variable Queue. The below example sets the *desired_state_update_interval_multiplier* to 1000, which if the main servo loop interval was 1 millisecond, would correspond to a 1 second update update interval of the desired state variable from the Desired State Variable Queue.
 
-    6 1000
+    8 1000
 
 After receiving this call, if the argument differs from the core0 copy of the *desired_state_update_interval_multiplier* RAM Variable, this call modifies the core0 RAM variable copy of *desired_state_update_interval_multiplier* and then instructs core1 to end its servo loop, update its own internal copy of *desired_state_update_interval_multiplier* and then, if *servo_enable* is $1$, instructs core1 to start its servo loop.
 
@@ -209,14 +209,20 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the motion update interval scalar has been modified to $X$.
 
-### **Executive Call 9: Change Motion Control Mode**
+### **Executive Call 9: Set/Get Motion Control Mode**
 
-This call modifies the RAM variable value *control_mode*, which determines the state variable to be controlled. Changing this value halts all servo execution, clears the motion buffer, changes the controller function pointer to the appropriate controller, modifies the core0 copy of *control_mode*, and then, if servo_enable is $1$, begins it again.
+This call modifies the RAM variable value *control_mode*, which determines the state variable to be controlled.
 
 This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *control_mode* to 0:
 
-    7 0
+    9 0
 
+After receiving this call, if the argument differs from the core0 copy of the *control_mode* RAM Variable, the following occur:
+* The core0 RAM variable copy of *control_mode* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *control_mode* RAM Variable.
+* The Desired State Variable Queue is purged and emptied.
+* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
 
 If the supporting argument is $-1$, then the *control_mode* is queried instead of being set and the following is returned:
 
@@ -229,6 +235,35 @@ If the debug flag for this executive call is set to 1
     CONTROL MODE MODIFIED TO X \n
 
 will be returned indicating that the control mode has been modified to $X$.
+
+The following control modes are available:
+
+1. Absolute Position Mode
+2. Absolute Velocity Mode
+
+### Absolute Position Mode, Counts
+
+In the counts absolute position mode, the host sends a list of positions in counts to the USB Motion Device. Each of these positions is piled into the motion queue.
+
+The desired and actual counts is stored in a 32 bit signed integer. The maximum storable actual and desired counts are $\pm 2,147,483,647$. At a motor speed of 5000RPM with a 4000 counts per revolution quadrature encoder, this corresponds to 107 minutes of continuous revolution before rolling over. If higher durations of continuous motion are needed, the absolute velocity mode is likely a more appropriate candidate for the application.
+
+At the position update frequency, core1 removes positions from the motion queue and updates the desired positions for the main control loop.
+
+The position update period is scaled from the servo update period.
+
+$$T_p = motion\_update\_interval\_scalar*servo\_update\_interval\_us $$
+ 
+### Absolute Velocity Mode, Counts
+
+In the counts absolute velocity mode, the host sends a list of velocities in counts/second to the USB Motion Device. Each of these velocites is piled into the motion queue.
+
+At the velocity update frequency, core1 removes velocities from the motion queue and updates the desired velocities for the main control loop.
+
+In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds.
+
+The velocity update period is scaled from the servo update period.
+
+$$T_v = motion\_update\_interval\_scalar*servo\_update\_interval\_us $$
 
 ### **Executive Call 10: Change Proportional Gain**
 
