@@ -1,0 +1,282 @@
+## Communication Protocol
+
+Commands are sent asynchronously into buffers via an unencrypted USB serial port.
+
+* Commands are structured in two parts, an executive call followed by supporting inputs. 
+
+* All executive calls are integers and interpreted in a switch/case jump table.
+
+* All supporting inputs are numeric, typically integers unless otherwise indicated.
+
+* The executive call interpreter expects the exact correct number of supporting inputs. To ensure maximum interpretation rate, there is no error checking or validation on commands within USB Motion Devices. All error checking or validation must be done on the host device.
+
+* Each executive call has a corresponding debug flag RAM variable. Debug flag values other than $0$ cause a particular output to be returned from the core0 processor via USB when that executive call is sent to the device. Each executive call has it's own behavior for certain flag values and some executive calls might have multiple debug flags available. Any debug flag value which is not defined is equivalent to $0$. It is possible to set many debug flags (though only one per executive call), which will have the effect of clogging up the console with a lot of data. For clarity, only the debug flags that are needed should be enabled.
+
+### **Executive Call 0: Add Single Integers to the Motion Buffer**
+
+This executive call has one supporting input, an integer value to be added to the motion buffer.
+
+    0 3910
+
+If the motion buffer is full, the integer will not be added to the motion buffer and
+
+    E0
+will be returned.
+
+If the debug flag for this executive call is set to $1$
+
+    S0 X \n
+    
+will be returned indicating that the integer X was added to the motion buffer.
+
+
+### **Executive Call 1: Add Multiple Integers to the Motion Buffer**
+
+This executive call's first supporting input specifies the number of integers to be added to the motion buffer. The next supporting inputs are the integers to be added to the motion buffer.
+
+Example 1:
+
+    1 1 3928
+
+Example 2:
+
+    1 3 4929 2904 103049
+
+If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and
+
+    E1
+will be returned.
+
+If the debug flag for this executive call is set to 1.
+
+    S0 Y X1 X2 X3 ... \n
+    
+will be returned indicating that $Y$ integers were added to the motion buffer and each integer $X1$, $X2$, etc. was added to the motion buffer.
+
+### **Executive Calls 2-5: RESERVED**
+
+These executive calls currently do nothing. No supporting arguments are permitted.
+
+### **Executive Call 6: Set Servo Enable**
+
+This call modifies the RAM value *servo_enable*, which enables or disables the main servo loop. Changing this value halts all servo execution, modifies the core0 copy of *servo_enable*, and then if servo_enable is $1$, begins it again.
+
+This executive call accepts a single suporting argument which is whether the servo is enabled or not. The below example enables the servo loop.
+
+    3 1
+
+If the supporting argument is $-1$, then the *servo_enable* is queried instead of being set and the following is returned:
+
+    SERVO_ENABLE X \n
+
+where $X$ is the value of *servo_enable*.
+
+If the debug flag for this executive call is set to 1
+
+    SERVO ENABLE MODIFIED TO X \n
+
+will be returned indicating that the servo has been enabled or disabled.
+
+### **Executive Call 7: Change Servo Loop Interval**
+
+This call modifies the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop in microseconds, $dt$. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 and core 1 copy of *servo_update_interval_us*, and then if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired servo loop interval in decimilliseconds(tenths of a millisecond). The below example sets the servo loop interval $dt$ to 10 decimilliseconds, which is one millisecond.
+
+    5 10
+
+The frequency of the servo control loop is given by:
+
+$$f_s = \frac{1\ \  servo loop}{dt \ \ decimilliseconds}(\frac{10000\ \  decimilliseconds}{1\ \  second}) = \frac{10000}{dt} \frac{servoloops}{second}$$
+
+From the example command issued above, this would yield
+
+$$f_s = \frac{10000}{10} = 1000 \frac{servoloops}{second} = 1\ kHz$$
+
+It can be discovered than that the minimum Servo Loop Interval is 1 decimilliseconds, which would correspond to a servo update frequency of:
+
+$$f_s = \frac{10000}{1} = 10000 \frac{servoloops}{second} = 10\ kHz$$
+
+If the supporting argument is $-1$, then the *servo_update_interval_us* is queried instead of being set and the following is returned:
+
+    SERVO_UPDATE_INTERVAL_US X \n
+
+where $X$ is the value of *servo_update_interval_us*.
+
+If the debug flag for this executive call is set to 1
+
+    SERVO LOOP INTERVAL MODIFIED TO X MICROSECONDS \n
+
+will be returned indicating that the loop interval has been modified to $X$ microseconds.
+
+### **Executive Call 8: Change Motion Update Interval Scalar**
+
+This call modifies the RAM variable value *motion_update_interval_scalar*, which sets the number of main servo loops that are called before the next integer is removed from the motion buffer. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 and core 1 copy of *motion_update_interval_scalar*, and then if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired number of main servo loops to be called before the next integer is removed from the motion buffer. The below example sets the motion_update_interval_scalar 1000, which if the main servo loop interval was 1 millisecond, would correspond to a 1 second update interval of the position.
+
+    6 1000
+
+If the supporting argument is $-1$, then the *motion_update_interval_scalar* is queried instead of being set and the following is returned:
+
+    MOTION_UPDATE_INTERVAL_SCALAR X \n
+
+where $X$ is the value of *motion_update_interval_scalar*.
+
+If the debug flag for this executive call is set to 1
+
+    MOTION UPDATE INTERVAL SCALAR MODIFIED TO X \n
+
+will be returned indicating that the motion update interval scalar has been modified to $X$.
+
+### **Executive Call 9: Change Motion Control Mode**
+
+This call modifies the RAM variable value *control_mode*, which determines the state variable to be controlled. Changing this value halts all servo execution, clears the motion buffer, changes the controller function pointer to the appropriate controller, modifies the core0 copy of *control_mode*, and then, if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *control_mode* to 0:
+
+    7 0
+
+
+If the supporting argument is $-1$, then the *control_mode* is queried instead of being set and the following is returned:
+
+    CONTROL_MODE X \n
+
+where $X$ is the value of *control_mode*.
+
+If the debug flag for this executive call is set to 1
+
+    CONTROL MODE MODIFIED TO X \n
+
+will be returned indicating that the control mode has been modified to $X$.
+
+### **Executive Call 10: Change Proportional Gain**
+
+This call modifies the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 copy of *proportional_gain*, and then, if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *proportional_gain* to 6400:
+
+    8 6400
+
+
+If the supporting argument is $-1$, then the *proportional_gain* is queried instead of being set and the following is returned:
+
+    CONTROL_MODE X \n
+
+where $X$ is the value of *proportional_gain*.
+
+If the debug flag for this executive call is set to 1
+
+    PROPORTIONAL GAIN MODIFIED TO X \n
+
+will be returned indicating that the proportional gain has been modified to $X$.
+
+### **Executive Call 11: Change Derivative Gain**
+
+This call modifies the RAM variable value *derivative_gain*, which corresponds to the proportional gain of the controller. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 copy of *derivative_gain*, and then, if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *derivative_gain* to 6400:
+
+    9 6400
+
+
+If the supporting argument is $-1$, then the *derivative_gain* is queried instead of being set and the following is returned:
+
+    CONTROL_MODE X \n
+
+where $X$ is the value of *derivative_gain*.
+
+If the debug flag for this executive call is set to 1
+
+    DERIVATIVE GAIN MODIFIED TO X \n
+
+will be returned indicating that the derivative gain has been modified to $X$.
+
+### **Executive Call 12: Change Integral Gain**
+
+This call modifies the RAM variable value *integral_gain*, which corresponds to the proportional gain of the controller. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 and core1 copy of *integral_gain*, and then, if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *integral_gain* to 6400:
+
+    10 6400
+
+
+If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
+
+    CONTROL_MODE X \n
+
+where $X$ is the value of *integral_gain*.
+
+If the debug flag for this executive call is set to 1
+
+    INTEGRAL GAIN MODIFIED TO X \n
+
+will be returned indicating that the integral gain has been modified to $X$.
+
+### **Executive Calls 13-19: RESERVED**
+
+These executive calls currently do nothing. No supporting arguments are permitted.
+
+### **Executive Call 20: Enable Simulated Servo**
+
+This call modifies the RAM variable value *simulated_servo_enable*, which corresponds to whether the physical servo or the simulated servo is controlled. Changing this value halts all servo execution, modifies the core0 and core1 copy of *simulated_servo_enable*, and then, if servo_enable is $1$, begins servo execution.
+
+This executive call accepts a single supporting argument which is whether the simulated servo is enabled. The below example enables the simulated servo by setting *simulated_servo_enable* to 1:
+
+    11 1
+
+If the supporting argument is any number other than $0$ or $-1$ the simulated servo is enabled.
+
+If the supporting argument is $-1$, then the *simulated_servo_enable* is queried instead of being set and the following is returned:
+
+    SIMULATED SERVO ENABLE X \n
+
+where $X$ is the value of *simulated_servo_enable*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED SERVO ENABLE SET TO X \n
+
+will be returned indicating in $X$ with a $0$ or $1$ whether the simulated servo has been enabled.
+
+### **Executive Call 21: Change Simulated Servo Update Interval (dms)**
+
+This call modifies the RAM variable value *simulated_servo_update_interval_dms*, which corresponds to the update interval of the simulated servo motor, in decimilliseconds (tenths of a millisecond). Changing this value halts all servo execution, clears the motion buffer, modifies the core0 copy of *simulated_servo_update_interval_dms*, and then, if servo_enable is $1$, begins it again.
+
+This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *integral_gain* to 6400:
+
+    12 1
+
+
+If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
+
+    CONTROL_MODE X \n
+
+where $X$ is the value of *integral_gain*.
+
+If the debug flag for this executive call is set to 1
+
+    INTEGRAL GAIN MODIFIED TO X \n
+
+will be returned indicating that the integral gain has been modified to $X$.
+
+### **Executive Call 22: Change Simulated Servo Voltage ($mV$)**
+
+simulated_source_voltage
+
+### **Executive Call 23: Change Simulated Servo Torque Constant ($\frac{mNm}{amp}$)**
+
+simulated_servo_torque_constant_mNm_per_ampere
+
+### **Executive Call 23: Change Simulated Servo Winding Resistance ($ohms$)**
+
+simulated_servo_winding_resistance_ohms
+
+### **Executive Call 23: Change Simulated Servo Counts Per Revolution**
+
+simulated_servo_counts_per_revolution
+
+
+### **Executive Call 23: Change Simulated Servo Intertia ($kgm^2$)**
+
+simulated_servo_inertia_kg_m^2
