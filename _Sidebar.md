@@ -2,11 +2,19 @@
 * [Home][home]
 * [Theory of Operation][theory_of_operations]
 * [Hardware Overview][hardware_overview]
+  - Motion Processor
+  - Motor Driver
+  - Voltage Measurement
+  - Quadrature Encoder
+  - Motor
 * [Memory Overview][memory_overview]
 * Firmware Modules
   - [Simulated Servo Motor][simulated_servo_motor]
   - [USB Serial Communication Protocol][communication_protocol]
   - [Closed Loop Servo Controller][closed_loop_controller]
+  - Motor Source Voltage Measurement
+  - Quadrature Decoder
+  - Simple Trajectory Generator
 * [FAQ][faq]
 
 [home]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Home
