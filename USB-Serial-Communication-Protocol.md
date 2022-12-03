@@ -131,7 +131,7 @@ where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 6: Set Servo Enable**
 
-This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which is whether the servo is enabled or not ($0- disabled$ or $1- enabled$). The below example enables the servo loop.
+This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which is whether the servo is enabled or not ( $0- disabled$ or $1- enabled$). The below example enables the servo loop.
 
     3 1
 
@@ -145,13 +145,13 @@ If the supporting argument is $-1$, then the *servo_enable* is queried instead o
 
     SERVO_ENABLE X \n
 
-where $X$ is the value of *servo_enable*, ($0- disabled$ or $1- enabled$).
+where $X$ is the value of *servo_enable*, ( $0- disabled$ or $1- enabled$).
 
 If the debug flag for this executive call is set to 1
 
     SERVO ENABLE MODIFIED TO X \n
 
-will be returned indicating that the servo has been enabled or disabled ($0- disabled$ or $1- enabled$).
+will be returned indicating that the servo has been enabled or disabled ( $0- disabled$ or $1- enabled$).
 
 ### **Executive Call 7: Change Servo Loop Interval**
 
