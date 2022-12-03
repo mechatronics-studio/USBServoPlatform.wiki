@@ -187,23 +187,25 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the loop interval has been modified to $X$ microseconds.
 
-### **Executive Call 8: Change Motion Update Interval Scalar**
+### **Executive Call 8: Set/Get Desired State Variable Update Interval Multiplier**
 
-This call modifies the RAM variable value *motion_update_interval_scalar*, which sets the number of main servo loops that are called before the next integer is removed from the motion buffer. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 and core 1 copy of *motion_update_interval_scalar*, and then if servo_enable is $1$, begins it again.
+This call modifies the RAM variable value *desired_state_update_interval_multiplier*, which sets the number of main servo loops that are called before the next integer is removed from the Desired State Variable Queue.
 
-This executive call accepts a single supporting argument which is the desired number of main servo loops to be called before the next integer is removed from the motion buffer. The below example sets the motion_update_interval_scalar 1000, which if the main servo loop interval was 1 millisecond, would correspond to a 1 second update interval of the position.
+This executive call accepts a single supporting argument which is the desired number of main servo loops to be called before the next state variable is removed from the Desired State Variable Queue. The below example sets the *desired_state_update_interval_multiplier* to 1000, which if the main servo loop interval was 1 millisecond, would correspond to a 1 second update update interval of the desired state variable from the Desired State Variable Queue.
 
     6 1000
 
+After receiving this call, if the argument differs from the core0 copy of the *desired_state_update_interval_multiplier* RAM Variable, this call modifies the core0 RAM variable copy of *desired_state_update_interval_multiplier* and then instructs core1 to end its servo loop, update its own internal copy of *desired_state_update_interval_multiplier* and then, if *servo_enable* is $1$, instructs core1 to start its servo loop.
+
 If the supporting argument is $-1$, then the *motion_update_interval_scalar* is queried instead of being set and the following is returned:
 
-    MOTION_UPDATE_INTERVAL_SCALAR X \n
+    DESIRED_STATE_UPDATE_INTERVAL_MULTIPLIER X \n
 
-where $X$ is the value of *motion_update_interval_scalar*.
+where $X$ is the value of *desired_state_update_interval_multiplier*.
 
 If the debug flag for this executive call is set to 1
 
-    MOTION UPDATE INTERVAL SCALAR MODIFIED TO X \n
+    DESIRED_STATE_UPDATE_INTERVAL MODIFIED TO X \n
 
 will be returned indicating that the motion update interval scalar has been modified to $X$.
 
