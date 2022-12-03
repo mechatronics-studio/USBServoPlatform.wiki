@@ -3,10 +3,13 @@
 * [Theory of Operation][theory_of_operations]
 * [Hardware Overview][hardware_overview]
 * [Memory Overview][memory_overview]
+* Software Modules
+- [Simulated Servo Motor][simulated_servo_motor]
 * [FAQ][faq]
 
 [home]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Home
 [theory_of_operations]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Theory-of-Operation
 [hardware_overview]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Hardware-Overview
+[simulated_servo_motor]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Simulated-Servo-Motor
 [faq]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/FAQ
 [memory_overview]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Memory-Overview
