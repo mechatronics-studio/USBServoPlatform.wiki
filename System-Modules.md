@@ -49,7 +49,9 @@ This is the control loop that actually causes the physical or simulated motor to
 ```mermaid
 graph LR;
     ControllerStatus-->Core0
-    MicroprocessorOnState-->Core0->GPIO->LED
+    MicroprocessorOnState-->Core0
+    Core0-->GPIO
+    GPIO-->LED
 ```
 
 This indicator provides a quick visual indication of the device's state.
