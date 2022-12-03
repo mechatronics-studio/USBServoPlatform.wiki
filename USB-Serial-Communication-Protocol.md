@@ -215,7 +215,7 @@ This call modifies the RAM variable value *control_mode*, which determines the s
 
 This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *control_mode* to 0:
 
-    9 0
+    9 1
 
 After receiving this call, if the argument differs from the core0 copy of the *control_mode* RAM Variable, the following occur:
 * The core0 RAM variable copy of *control_mode* is modified to the input supporting argument
@@ -238,41 +238,40 @@ will be returned indicating that the control mode has been modified to $X$.
 
 The following control modes are available:
 
-1. Absolute Position Mode
-2. Absolute Velocity Mode
+1. Absolute Position Mode, Counts
+2. Absolute Velocity Mode, Counts
 
-### Absolute Position Mode, Counts
+#### **Absolute Position Mode, Counts**
 
-In the counts absolute position mode, the host sends a list of positions in counts to the USB Motion Device. Each of these positions is piled into the motion queue.
+In the counts absolute position mode, the Desired State Variable Queue is assumed to be filled with axis positions in counts, corresponding to the counts of the quadrature encoder on the motor.
 
-The desired and actual counts is stored in a 32 bit signed integer. The maximum storable actual and desired counts are $\pm 2,147,483,647$. At a motor speed of 5000RPM with a 4000 counts per revolution quadrature encoder, this corresponds to 107 minutes of continuous revolution before rolling over. If higher durations of continuous motion are needed, the absolute velocity mode is likely a more appropriate candidate for the application.
+The desired and actual counts is stored in a 32 bit signed integer. The maximum storable actual and desired counts are $\pm 2,147,483,647$. At a motor speed of 5000RPM with a 4000 counts per revolution quadrature encoder, this corresponds to 107 minutes of continuous revolution before rolling over. If very long durations of continuous motion are needed, the absolute velocity mode is likely a more appropriate candidate for the application.
 
-At the position update frequency, core1 removes positions from the motion queue and updates the desired positions for the main control loop.
-
-The position update period is scaled from the servo update period.
-
-$$T_p = motion\_update\_interval\_scalar*servo\_update\_interval\_us $$
+At the frequency given by the *servo_update_interval_us* and *desired_state_update_interval_multiplier*, core1 removes positions from the Desired State Variable Queue and updates the desired state for the main control loop.
  
 ### Absolute Velocity Mode, Counts
 
-In the counts absolute velocity mode, the host sends a list of velocities in counts/second to the USB Motion Device. Each of these velocites is piled into the motion queue.
+In the counts absolute velocity mode, the Desired State Variable Queue is assumed to be filled with axis velocities in counts/second, corresponding to the counts of the quadrature encoder on the motor.
 
-At the velocity update frequency, core1 removes velocities from the motion queue and updates the desired velocities for the main control loop.
+At the frequency given by the *servo_update_interval_us* and *desired_state_update_interval_multiplier*, core1 removes velocities from the Desired State Variable Queue and updates the desired state for the main control loop.
 
-In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds.
+In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds. Because of this, any direct position information is very likely to be inaccurate. 
 
-The velocity update period is scaled from the servo update period.
+### **Executive Call 10: Set/get Proportional Gain**
 
-$$T_v = motion\_update\_interval\_scalar*servo\_update\_interval\_us $$
+This call modifies the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller.
 
-### **Executive Call 10: Change Proportional Gain**
-
-This call modifies the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 copy of *proportional_gain*, and then, if servo_enable is $1$, begins it again.
+After receiving this call, if the argument differs from the core0 copy of the *proportional_gain* RAM Variable, the following occur:
+* The core0 RAM variable copy of *proportional_gain* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *proportional_gain* RAM Variable.
+* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
 
 This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *proportional_gain* to 6400:
 
     8 6400
 
+The proportional gain is in units of $\frac{millivolts}{count of error}$.
 
 If the supporting argument is $-1$, then the *proportional_gain* is queried instead of being set and the following is returned:
 
