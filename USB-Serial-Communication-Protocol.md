@@ -249,7 +249,7 @@ The desired and actual counts is stored in a 32 bit signed integer. The maximum 
 
 At the frequency given by the *servo_update_interval_us* and *desired_state_update_interval_multiplier*, core1 removes positions from the Desired State Variable Queue and updates the desired state for the main control loop.
  
-### Absolute Velocity Mode, Counts
+#### **Absolute Velocity Mode, Counts**
 
 In the counts absolute velocity mode, the Desired State Variable Queue is assumed to be filled with axis velocities in counts/second, corresponding to the counts of the quadrature encoder on the motor.
 
@@ -267,69 +267,79 @@ After receiving this call, if the argument differs from the core0 copy of the *p
 * Core1 updates its own internal copy of the *proportional_gain* RAM Variable.
 * If *servo_enable* is $1$, core1 is instructed to start its servo loop.
 
-This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *proportional_gain* to 6400:
+This executive call accepts a single supporting argument which is the desired proportional gain. The below example sets the *proportional_gain* to 100:
 
-    8 6400
+    10 100
 
-The proportional gain is in units of $\frac{millivolts}{count of error}$.
+The proportional gain corresponds to $\frac{millivolts to motor}{count of error}$.
 
 If the supporting argument is $-1$, then the *proportional_gain* is queried instead of being set and the following is returned:
 
-    CONTROL_MODE X \n
+    PROPORTIONAL_GAIN X \n
 
 where $X$ is the value of *proportional_gain*.
 
 If the debug flag for this executive call is set to 1
 
-    PROPORTIONAL GAIN MODIFIED TO X \n
+    PROPORTIONAL_GAIN MODIFIED TO X \n
 
 will be returned indicating that the proportional gain has been modified to $X$.
 
-### **Executive Call 11: Change Derivative Gain**
+### **Executive Call 11: Set/Get Derivative Gain**
 
-This call modifies the RAM variable value *derivative_gain*, which corresponds to the proportional gain of the controller. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 copy of *derivative_gain*, and then, if servo_enable is $1$, begins it again.
+This call modifies the RAM variable value *derivative_gain*, which corresponds to the proportional gain of the controller.
 
-This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *derivative_gain* to 6400:
+After receiving this call, if the argument differs from the core0 copy of the *derivative_gain* RAM Variable, the following occur:
+* The core0 RAM variable copy of *derivative_gain* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *derivative_gain* RAM Variable.
+* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
 
-    9 6400
+This executive call accepts a single supporting argument which is the desired derivative gain. The below example sets the *derivative_gain* to 100:
 
+    10 100
+
+The derivative gain corresponds to $\frac{millivolts to motor}{(\frac{count of error}{s})}$.
 
 If the supporting argument is $-1$, then the *derivative_gain* is queried instead of being set and the following is returned:
 
-    CONTROL_MODE X \n
+    DERIVATIVE_GAIN X \n
 
 where $X$ is the value of *derivative_gain*.
 
 If the debug flag for this executive call is set to 1
 
-    DERIVATIVE GAIN MODIFIED TO X \n
+    DERIVATIVE_GAIN MODIFIED TO X \n
 
 will be returned indicating that the derivative gain has been modified to $X$.
 
-### **Executive Call 12: Change Integral Gain**
+### **Executive Call 12: Set/Get Integral Gain**
 
-This call modifies the RAM variable value *integral_gain*, which corresponds to the proportional gain of the controller. Changing this value halts all servo execution, clears the motion buffer, modifies the core0 and core1 copy of *integral_gain*, and then, if servo_enable is $1$, begins it again.
+This call modifies the RAM variable value *integral_gain*, which corresponds to the integral gain of the controller.
 
-This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *integral_gain* to 6400:
+After receiving this call, if the argument differs from the core0 copy of the *integral_gain* RAM Variable, the following occur:
+* The core0 RAM variable copy of *integral_gain* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *integral_gain* RAM Variable.
+* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
 
-    10 6400
+This executive call accepts a single supporting argument which is the desired integral gain. The below example sets the *integral_gain* to 100:
 
+    10 100
+
+The integral gain corresponds to $\frac{millivolts to motor}{\int{counts of error dt_c}}$.
 
 If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
 
-    CONTROL_MODE X \n
+    INTEGRAL_GAIN X \n
 
 where $X$ is the value of *integral_gain*.
 
 If the debug flag for this executive call is set to 1
 
-    INTEGRAL GAIN MODIFIED TO X \n
+    INTEGRAL_GAIN MODIFIED TO X \n
 
 will be returned indicating that the integral gain has been modified to $X$.
-
-### **Executive Calls 13-19: RESERVED**
-
-These executive calls currently do nothing. No supporting arguments are permitted.
 
 ### **Executive Call 20: Enable Simulated Servo**
 
