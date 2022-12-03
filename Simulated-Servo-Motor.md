@@ -1,5 +1,3 @@
-## Simulated Servo Motor
-
 A simple simulated servo motor allows for software verification and trajectory validation without running a motor. The simulated servo motor functionality can be used on a USB Servo Platform Device or a standard Raspberry Pi Pico.
 
 The dynamics of a real servo motor are simulated per the differential equation:
