@@ -4,25 +4,25 @@ The firmware is broken up into a number of distinct modules/functions. Each modu
 
 In the event that one lacks USB Servo Platform hardware and has a Raspberry Pi Pico or if one is not ready to power their motor, the simulated servo motor serves as a tool for learning and development. The 2nd core of the RP2040 simulates a servo motor while providing identical interaction as though a real servo motor was being controlled.
 
-### [USB Serial Communication Protocol][communication_protocol] - Core0
+### [USB Serial Communication Protocol][communication_protocol] - Core0 + USB Bus
 
 All USB communication is channeled to/from Core0 which then channels information/commands as needed.
 
-### [Closed Loop Servo Controller][closed_loop_controller] - Core1
+### [Closed Loop Servo Controller][closed_loop_controller] - Core1 + GPIO
 
 This is the control loop that actually causes the physical or simulated motor to track a desired reference.
 
-### [LED Status Indicator][led_status_indicator] - Core0
+### [LED Status Indicator][led_status_indicator] - Core0 + GPIO
 
 This indicator provides a quick visual indication of the device's state.
 
-### Motor Source Voltage Measurement
+### Motor Source Voltage Measurement - Core1 + ADC
 
 This measurement is used to properly scale the control input to the motor controller. It is also utilized for feed forward and observer based functions.
 
-### Quadrature Decoder
+### Quadrature Decoder - Core1 + PIO
 
-This functionality decodes a two channel incremental encoder signal from the motor. 
+This functionality decodes a two channel incremental encoder signal from the motor. It utilizes programmable IO (PIO), a specialized state machine hardware block in the RP2040 to do so.
 
 ### Simple Trajectory Generator
 
