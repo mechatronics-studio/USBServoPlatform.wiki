@@ -44,7 +44,7 @@ graph LR;
 
 This is the control loop that actually causes the physical or simulated motor to track a desired reference.
 
-### [LED Status Indicator][led_status_indicator] - Core0 + GPIO
+### [LED Status Indicator][led_status_indicator]
 
 ```mermaid
 graph LR;
