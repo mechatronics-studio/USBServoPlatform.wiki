@@ -1,4 +1,4 @@
-A USB Servo Platform Device consists of a torque generating device (like a motor), a position sensor, and a motion processor. Multiple USB Motion Devices can be connected to a high level host device (laptop, desktop, single board computer, etc.) that issues commands and coordinates complex multi-axis motion. 
+A USB Servo Platform Device consists of a torque generating device (like a motor), a position sensor, and a motion processor. Multiple USB Servo Platform Devices can be connected to a high level host device (laptop, desktop, single board computer, etc.) that issues commands and coordinates complex multi-axis motion. 
 
 ## External USB Motion Device Connections
 
