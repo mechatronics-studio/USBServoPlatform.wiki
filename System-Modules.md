@@ -79,17 +79,10 @@ This functionality decodes a two channel incremental encoder signal from the mot
 
 ```mermaid
 graph LR;
-    Core0-->StateBuffer
-    StateBuffer-->Core1
-    
-    Core1-->VoltageMeasurementBuffer
-    VoltageMeasurementBuffer-->Core0
-    
-    Core0-->RamVariableBuffer
-    RamVariableBuffer-->Core1
-
-    Core1-->AcknowledgeBuffer
-    AcknowledgeBuffer-->Core0
+    Core0-->DataBuffers
+    DataBuffers-->Core1
+    Core1-->DataBuffers
+    DataBuffers-->Core0
 ```
 
 
