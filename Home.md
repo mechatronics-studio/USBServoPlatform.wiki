@@ -1,4 +1,4 @@
-I started the USB Servo Platform because I feel that making small scale motion hardware is far more expensive and complicated than it needs to be. As a mechatronics engineer and specialist in servo based robotics, I hope that this platform can help teach and empower the robotics community.
+I started the USB Servo Platform because I feel that making small scale motion hardware (animatronics, robot arms, etc.) is far more expensive and complicated than it needs to be. As a mechatronics engineer and specialist in servo based robotics, I hope that this platform can help teach and empower the robotics community.
 
 Stepper motors are the typical choice for entry-level motion control. While they provide a reasonable solution, they are open loop and their dynamic performance is poor compared conventional servos.
 
