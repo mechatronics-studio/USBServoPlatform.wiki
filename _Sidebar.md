@@ -3,7 +3,7 @@
 * [Theory of Operation][theory_of_operations]
 * [Hardware Overview][hardware_overview]
 * [Memory Overview][memory_overview]
-* Software Modules
+* Firmware Modules
   - [Simulated Servo Motor][simulated_servo_motor]
   - [USB Serial Communication Protocol][communication_protocol]
   - [Closed Loop Servo Controller][closed_loop_controller]
