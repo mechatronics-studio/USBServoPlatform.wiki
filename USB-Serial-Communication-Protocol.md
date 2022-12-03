@@ -257,7 +257,7 @@ At the frequency given by the *servo_update_interval_us* and *desired_state_upda
 
 In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds. Because of this, any direct position information is very likely to be inaccurate. 
 
-### **Executive Call 10: Set/get Proportional Gain**
+### **Executive Call 10: Set/Get Proportional Gain**
 
 This call modifies the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller.
 
