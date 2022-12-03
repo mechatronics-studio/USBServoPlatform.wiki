@@ -87,6 +87,9 @@ graph LR;
     
     Core0-->RamVariableBuffer
     RamVariableBuffer-->Core1
+
+    Core1-->AcknowledgeBuffer
+    AcknowledgeBuffer-->Core0
 ```
 
 
