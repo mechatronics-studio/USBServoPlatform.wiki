@@ -1,4 +1,4 @@
-A USB Servo Platform Device consists of several system modules. Some modules are fully internal to main processor while others do not interface with the main processor at all. Modules that interact directly with the main processor are assigned to a particular computing core of the RP2040.
+A USB Servo Platform Device consists of several system modules. Some modules are fully internal to the main processor while others do not interface with the main processor at all. Modules that interact directly with the main processor are assigned to a particular computing core of the RP2040.
 
 ### [Simulated Servo Motor][simulated_servo_motor]
 
@@ -14,7 +14,7 @@ In the event that one lacks USB Servo Platform hardware and has a Raspberry Pi P
 ### Physical Servo Motor
 
 ```mermaid
-graph TD;
+graph LR;
     MotorVoltageBus-->MotorDriver
     MotorDriver-->PhysicalMotor
     PhysicalMotor-->QuadratureDecoder
@@ -24,7 +24,7 @@ graph TD;
 ### [USB Serial Communication Protocol][communication_protocol]
 
 ```mermaid
-graph TD;
+graph LR;
     HostDevice-->Core0
     Core0-->HostDevice
 ```
