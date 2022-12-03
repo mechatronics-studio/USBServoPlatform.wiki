@@ -12,6 +12,6 @@
 [theory_of_operations]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Theory-of-Operation
 [hardware_overview]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Hardware-Overview
 [simulated_servo_motor]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Simulated-Servo-Motor
-[communication_protocol]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Communication-Protocol
+[communication_protocol]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol
 [faq]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/FAQ
 [memory_overview]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Memory-Overview
