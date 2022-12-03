@@ -6,7 +6,7 @@
 * Software Modules
   - [Simulated Servo Motor][simulated_servo_motor]
   - [USB Serial Communication Protocol][communication_protocol]
-  - [Closed Loop Controller][closed_loop_controller]
+  - [Closed Loop Servo Controller][closed_loop_controller]
 * [FAQ][faq]
 
 [home]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Home
