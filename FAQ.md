@@ -10,10 +10,10 @@ The MIT License keeps USB Servo Platform widely available and open for use. I ho
 
 The platform is safe and secure in the sense that once you understand its weaknesses it can be used safely and securely. The RP2040 device runs a firmware program stored on an off board flash chip which can be easily read and sabotaged. USB Communication occurs over an unencrypted communication line. The host is most typically a regular computer which can be subject to reboots and viruses. Power is provided over a simple voltage bus that can be unplugged or tampered with.
     
-You should assume that any physical or digital access by malicious individuals compromises the integrity of whatever machine was built using USB Motion Devices. The only method of ensuring security is to construct a physically isolated system that has no possible routes of communication to the outside world.
+You should assume that any physical or digital access by malicious individuals compromises the integrity of whatever machine was built using USB Servo Platform Devices. The only method of ensuring security is to construct a physically isolated system that has no possible routes of communication to the outside world.
     
-As they are not safety rated, USB Motion Devices have many single point failure modes and should NEVER be used in safety critical applications. 
+As they are not safety rated, USB Servo Platform Devices have many single point failure modes and should NEVER be used in safety critical applications. 
 
-This section is not meant to scare you away, only inform. You must evaluate the suitability of USB Motion Devices for your own application. Be realistic about how attractive your creation will be to malicious actors. Some examples of poor applications include a company who's products are accessible and subject to tampering or an industrial company that needs safety critical equipment.
+This section is not meant to scare you away, only inform. You must evaluate the suitability of USB Servo Platform Devices for your own application. Be realistic about how attractive your creation will be to malicious actors. Some examples of poor applications include a company who's products are accessible and subject to tampering or an industrial company that needs safety critical equipment.
     
-For many, USB Motion Devices will be a wonderfully simple addition to their toolkit and even for applications in which USB Motion Devices would be inappropriate in the end product, they can serve as a powerful prototyping tool.
+For many, USB Servo Platform Devices will be a wonderfully simple addition to their toolkit and even for applications in which USB Motion Devices would be inappropriate in the end product, they can serve as a powerful prototyping tool.
