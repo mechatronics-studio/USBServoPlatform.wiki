@@ -49,7 +49,7 @@ If the debug flag for this executive call is set to 1 the device will return
 
     S0 Y X1 X2 X3 ... \n
     
-indicating that $Y$ integers were added to the Desired State Variable Queue and each integer $X1$, $X2$, etc. was added to the motion buffer.
+indicating that $Y$ integers were added to the Desired State Variable Queue and each integer $X1$, $X2$, etc. was added to the Desired State Variable Queue.
 
 If the debug flag for this executive call is set to 2 the device will return
 
@@ -59,7 +59,7 @@ indicating that $Y$ integers were added to the Desired State Variable Queue.
 
 ### **Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue**
 
-This executive call has one supporting input, a floating point value to be multiplied by the *gear_ratio* RAM Variable and then added to the Desired State Variable Queue.
+This executive call has one supporting input, a floating point value which corresponds to the desired axis state in axis output units. This value is multiplied by the *gear_ratio* RAM variable and added as an integer to the Desired State Variable Queue identically to executive call 0.
 
     2 1.36
 
@@ -87,6 +87,39 @@ If the debug flag for this executive call is set to $3$ the device will return
 indicating that the desired state variable in axis output units X was multiplied by the gear ratio to obtain Z which was then added to the Desired State Variable Queue.
 
 ### **Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue**
+
+This executive call's first supporting input specifies the number of desired states to be added to the Desired State Variable Queue. This executive call has multiple supporting input, a set of floating point values which corresponds to the desired axis states in axis output units. These value are multiplied by the *gear_ratio* RAM variable and added as integers to the Desired State Variable Queue identically to executive call 1.
+
+Example 1:
+
+    1 1 1.13
+
+Example 2:
+
+    1 3 1.43 1.44 1.55
+
+If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and the device will indicate a failed executive call 1 by returning
+
+    E1
+
+
+If the debug flag for this executive call is set to 1 the device will return
+
+    S0 Y X1 X2 X3 ... \n
+    
+indicating that $Y$ states were added to the Desired State Variable Queue and each state in axis output units $X1$, $X2$, etc. was added to the Desired State Variable Queue.
+
+If the debug flag for this executive call is set to 2 the device will return
+
+    S1 Y \n
+    
+indicating that $Y$ states were added to the Desired State Variable Queue.
+
+If the debug flag for this executive call is set to $3$ the device will return
+
+    S2 Y X1 Z1 X2 Z2 X3 Z3 ... \n
+    
+indicating that $Y$ states were added to the Desired State Variable Queue and that each state in axis output units $X1$, $X2$, etc. was multiplied by the *gear_ratio* RAM Variable to obtain $Z1$, $Z2$, $Z3$, etc. which were then added to the Desired State Variable Queue.
 
 ### **Executive Calls 4-5: RESERVED**
 
