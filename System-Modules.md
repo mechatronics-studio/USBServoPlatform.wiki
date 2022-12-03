@@ -55,7 +55,14 @@ graph LR;
 
 This indicator provides a quick visual indication of the device's state.
 
-### Motor Source Voltage Measurement - Core1 + ADC
+### Motor Source Voltage Measurement
+
+```mermaid
+graph LR;
+    MotorVoltageBus-->VoltageDivider
+    VoltageDivider-->AnalogtoDigitalConverter
+    AnalogtoDigitalConverter-->Core1
+```
 
 This measurement is used to properly scale the control input to the motor controller. It is also utilized for feed forward and observer based functions.
 
