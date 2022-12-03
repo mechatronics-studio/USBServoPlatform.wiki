@@ -37,7 +37,7 @@ graph LR;
     DesiredStateVariable-->Core1
     CurrentStateVariable-->Core1
     RamVariables-->Core1
-    RecurrentTrigger-->Core1
+    Core1-->|dTc|Core1
     Core1-->MotorDriver
 ```
 
