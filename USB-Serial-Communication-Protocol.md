@@ -59,7 +59,32 @@ indicating that $Y$ integers were added to the Desired State Variable Queue.
 
 ### **Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue**
 
+This executive call has one supporting input, a floating point value to be multiplied by the *gear_ratio* RAM Variable and then added to the Desired State Variable Queue.
 
+    2 1.36
+
+If the Desired State Variable Queue is full, the desired state variable will not be added to the Desired State Variable Queue and the device will indicate a failed executive call 2 by returning
+
+    E2
+
+
+If the debug flag for this executive call is set to $1$ the device will return
+
+    S2 X \n
+    
+indicating that the desired state variable in axis output units X was multiplied by the gear ratio and added to the Desired State Variable Queue.
+
+If the debug flag for this executive call is set to $2$ the device will return
+
+    S2 Z \n
+    
+indicating that after the supporting input was multiplied by the gear ratio, the integer Z was added to the Desired State Variable Queue.
+
+If the debug flag for this executive call is set to $3$ the device will return
+
+    S2 X Z \n
+    
+indicating that the desired state variable in axis output units X was multiplied by the gear ratio to obtain Z which was then added to the Desired State Variable Queue.
 
 ### **Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue**
 
