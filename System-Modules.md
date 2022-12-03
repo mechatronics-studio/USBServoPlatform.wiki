@@ -17,7 +17,7 @@ graph LR;
     MotorVoltageBus-->MotorDriver
     MotorDriver-->PhysicalMotor
     PhysicalMotor-->QuadratureDecoder
-    GPIO/PWM-->MotorDriver
+    PWM-->MotorDriver
 ```
 
 ### [USB Serial Communication Protocol][communication_protocol]
