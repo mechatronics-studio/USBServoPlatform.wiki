@@ -3,7 +3,7 @@ A USB Servo Platform Device consists of several system modules. Some modules are
 ### [Simulated Servo Motor][simulated_servo_motor]
 
 ```mermaid
-graph TD;
+graph LR;
     Core1-->|RecurrentTrigger|Core1
     Core1-->Core2
     RamVariables-->Core1
