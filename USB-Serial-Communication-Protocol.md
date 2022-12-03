@@ -1,4 +1,4 @@
-Commands are sent asynchronously into buffers via an unencrypted USB serial port.
+Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 * Commands are structured in two parts, an executive call followed by supporting inputs. 
 
