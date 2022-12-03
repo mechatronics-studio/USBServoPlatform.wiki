@@ -75,6 +75,20 @@ graph LR;
 
 This functionality decodes a two channel incremental encoder signal from the motor. It utilizes programmable IO (PIO), a specialized state machine hardware block in the RP2040 to do so.
 
+### Core Data Exchanger
+
+```mermaid
+graph LR;
+    Core0-->StateBuffer
+    StateBuffer-->Core1
+    
+    Core1-->VoltageMeasurementBuffer
+    VoltageMeasurementBuffer-->Core0
+    
+    Core0-->RamVariableBuffer
+    RamVariableBuffer-->Core1
+```
+
 ### Simple Trajectory Generator
 
 This functionality generates smooth trajectories from a high level motion command.
