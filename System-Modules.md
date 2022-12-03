@@ -1,4 +1,4 @@
-The firmware is broken up into a number of distinct modules/functions. Each module/function is assigned to a particular core of the RP2040 chip. 
+A USB Servo Platform Device consists of several system modules. Some modules are fully internal to main processor while others do not interface with the main processor at all. Modules that interact directly with the main processor are assigned to a particular computing core of the RP2040.
 
 ### [Simulated Servo Motor][simulated_servo_motor] - Core1
 
