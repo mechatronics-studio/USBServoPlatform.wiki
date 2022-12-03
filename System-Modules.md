@@ -46,6 +46,12 @@ This is the control loop that actually causes the physical or simulated motor to
 
 ### [LED Status Indicator][led_status_indicator] - Core0 + GPIO
 
+```mermaid
+graph LR;
+    ControllerStatus-->Core0
+    MicroprocessorOnState-->Core0->GPIO->LED
+```
+
 This indicator provides a quick visual indication of the device's state.
 
 ### Motor Source Voltage Measurement - Core1 + ADC
