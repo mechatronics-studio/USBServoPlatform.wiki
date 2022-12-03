@@ -12,7 +12,7 @@ All USB communication is channeled to/from Core0 which then channels information
 
 This is the control loop that actually causes the physical or simulated motor to track a desired reference.
 
-### [LED Status Indicator][led_status_indicator]
+### [LED Status Indicator][led_status_indicator] - Core0
 
 This indicator provides a quick visual indication of the device's state.
 
