@@ -123,7 +123,11 @@ indicating that $Y$ states were added to the Desired State Variable Queue and th
 
 ### **Executive Calls 4-5: RESERVED**
 
-These executive calls currently do nothing. No supporting arguments are permitted.
+These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
+
+    EX Executive Call Not Valid
+
+where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 6: Set Servo Enable**
 
