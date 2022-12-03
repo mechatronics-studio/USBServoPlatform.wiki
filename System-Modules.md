@@ -71,6 +71,7 @@ This measurement is used to properly scale the control input to the motor contro
 ```mermaid
 graph LR;
     PhysicalMotor-->QuadratureDecoderPIO
+```
 
 This functionality decodes a two channel incremental encoder signal from the motor. It utilizes programmable IO (PIO), a specialized state machine hardware block in the RP2040 to do so.
 
