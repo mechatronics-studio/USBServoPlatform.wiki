@@ -85,11 +85,6 @@ graph LR;
     DataQueues-->Core0
 ```
 
-
-### Simple Trajectory Generator
-
-This functionality generates smooth trajectories from a high level motion command.
-
 [simulated_servo_motor]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Simulated-Servo-Motor
 [communication_protocol]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol
 [closed_loop_controller]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Closed-Loop-Servo-Controller
