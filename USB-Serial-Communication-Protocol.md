@@ -153,20 +153,19 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the servo has been enabled or disabled ( $0- disabled$ or $1- enabled$).
 
-### **Executive Call 7: Modify Servo Loop Interval**
+### **Executive Call 7: Get/Set Servo Loop Interval**
 
-This call modifies the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop in microseconds, $dtc$. 
+This call modifies the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop, $dt_c$, in microseconds.
 
-This executive call accepts a single supporting argument which is the desired servo loop interval in decimilliseconds(tenths of a millisecond). The below example sets the servo loop interval $dt$ to 10 decimilliseconds, which is one millisecond.
+This executive call accepts a single supporting argument which is an integer corresponding to the desired servo loop interval in decimilliseconds (tenths of a millisecond). Pay close attention to the units of the supporting argument, decimilliseconds, which was chosen to  help prevent unrealistic choices of servo loop interval (the RP2040 and motor hardware is certainly not fast enough to respond to a servo loop executing with an interval of 1 microsecond (1 Mhz). The below example sets the servo loop interval $dt_c$ to 10 decimilliseconds, which is one millisecond.
 
     7 10
 
 After receiving this call, if the argument differs from the core0 copy of the *servo_update_interval_us* RAM Variable, this call modifies the core0 RAM variable copy of *servo_update_interval_us* and then instructs core1 to end its servo loop, update its own internal copy of *servo_update_interval_us* and then, if *servo_enable* is $1$, instructs core1 to start its servo loop. 
 
-
 The frequency of the servo control loop is given by:
 
-$$f_s = \frac{1\ \  servo loop}{dt \ \ decimilliseconds}(\frac{10000\ \  decimilliseconds}{1\ \  second}) = \frac{10000}{dt} \frac{servoloops}{second}$$
+$$f_s = \frac{1\ \  servo loop}{dt_c \ \ decimilliseconds}(\frac{10000\ \  decimilliseconds}{1\ \  second}) = \frac{10000}{dt_c} \frac{servoloops}{second}$$
 
 From the example command issued above, this would yield
 
