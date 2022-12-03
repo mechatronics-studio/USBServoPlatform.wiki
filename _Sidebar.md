@@ -1,5 +1,6 @@
 # Table of Contents
 [Home][home]
+
 [Hardware Overview][hardware_overview]
 [Memory Overview][memory_overview]
 [FAQ][faq]
