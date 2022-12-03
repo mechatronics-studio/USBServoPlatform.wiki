@@ -1,6 +1,7 @@
 # Table of Contents
 * [Home][home]
 * [Theory of Operation][theory_of_operations]
+* [System Modules][system_modules]
 * [Hardware Overview][hardware_overview]
   - Schematics and Layout
   - Motion Processor
@@ -29,3 +30,4 @@
 [faq]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/FAQ
 [memory_overview]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Memory-Overview
 [led_status_indicator]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator
+[system_modules]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/System-Modules
