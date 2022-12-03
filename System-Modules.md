@@ -5,7 +5,7 @@ A USB Servo Platform Device consists of several system modules. Some modules are
 ```mermaid
 graph LR;
     RamVariables-->Core1
-    Core1-->|RecurrentTrigger|Core1
+    Core1-->|Recurrent|Core1
 ```
 
 In the event that one lacks USB Servo Platform hardware and has a Raspberry Pi Pico or if one is not ready to power their motor, the simulated servo motor serves as a tool for learning and development. The 2nd core of the RP2040 simulates a servo motor while providing identical interaction as though a real servo motor was being controlled.
