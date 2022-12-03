@@ -21,7 +21,7 @@ graph TD;
     GPIO/PWM-->MotorDriver
 ```
 
-### [USB Serial Communication Protocol][communication_protocol] - Core0 - USB Bus
+### [USB Serial Communication Protocol][communication_protocol]
 
 ```mermaid
 graph TD;
@@ -31,7 +31,16 @@ graph TD;
 
 All USB communication is channeled to/from Core0 which then channels information/commands as needed.
 
-### [Closed Loop Servo Controller][closed_loop_controller] - Core1 + GPIO
+### [Closed Loop Servo Controller][closed_loop_controller]
+
+```mermaid
+graph TD;
+    QuadratureDecoder-->Core1
+    RamVariables-->Core1
+    RecurrentTrigger-->Core1
+    Core1-->MotorDriver
+```
+
 
 This is the control loop that actually causes the physical or simulated motor to track a desired reference.
 
