@@ -133,7 +133,7 @@ where $X$ identifies the invalid executive call that was sent.
 
 This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which is whether the servo is enabled or not ( $0- disabled$ or $1- enabled$). The below example enables the servo loop.
 
-    3 1
+    6 1
 
 Sending any argument other than $0$ is equivalent to $1$.
 
