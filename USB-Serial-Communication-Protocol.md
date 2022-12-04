@@ -76,6 +76,8 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 34: Clear Desired State Variable Queue]()
 
+[Executive Call 35: Set/Get Telemetry Reporting Mode]()
+
 ## Executive Call Detailed Descriptions
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
