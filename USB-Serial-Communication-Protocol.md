@@ -62,7 +62,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 27: Set/Get Simulated Gear Ratio (counts/axis_output_units)]()
 
-Executive Call 28: Set/Get Physical Gear Ratio (counts/axis_output_units)]()
+[Executive Call 28: Set/Get Physical Gear Ratio (counts/axis_output_units)]()
 
 ##Executive Call Detailed Descriptions
 
