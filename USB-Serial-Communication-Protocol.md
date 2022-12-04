@@ -135,7 +135,7 @@ This call will enable or disable the main servo loop. This executive call accept
 
     6 1
 
-Sending any argument other than $0$ is equivalent to $1$.
+Sending any argument other than $0$ or $-1$ is equivalent to $1$.
 
 After receiving this call, if the argument differs from the core0 copy of the *servo_enable* RAM Variable, this call modifies the RAM value *servo_enable* and then accordingly instructs Core1 to start or end the servo control loop. 
 
@@ -297,7 +297,7 @@ After receiving this call, if the argument differs from the core0 copy of the *d
 
 This executive call accepts a single supporting argument which is the desired derivative gain. The below example sets the *derivative_gain* to 100:
 
-    10 100
+    11 100
 
 The derivative gain corresponds to $\frac{millivolts to motor}{(\frac{count of error}{s})}$.
 
@@ -325,7 +325,7 @@ After receiving this call, if the argument differs from the core0 copy of the *i
 
 This executive call accepts a single supporting argument which is the desired integral gain. The below example sets the *integral_gain* to 100:
 
-    10 100
+    12 100
 
 The integral gain corresponds to $\frac{millivolts to motor}{\int{counts of error dt_c}}$.
 
@@ -341,48 +341,70 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the integral gain has been modified to $X$.
 
+### **Executive Calls 13-19: RESERVED**
+
+These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
+
+    EX Executive Call Not Valid
+
+where $X$ identifies the invalid executive call that was sent.
+
 ### **Executive Call 20: Enable Simulated Servo**
 
-This call modifies the RAM variable value *simulated_servo_enable*, which corresponds to whether the physical servo or the simulated servo is controlled. Changing this value halts all servo execution, modifies the core0 and core1 copy of *simulated_servo_enable*, and then, if servo_enable is $1$, begins servo execution.
+This call modifies the RAM variable value *simulated_servo_enable*, which corresponds to whether the physical servo or the simulated servo is enabled ( $0- disabled, 1- enabled$). If the simulated servo is enabled, the physical motor hardware is ignored and not controlled.
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_enable* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_enable* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 is instructed to update its own internal copy of the *simulated_servo_enable* RAM Variable.
+* If *simulated_servo_enable* is $1$, the simulated servo loop is started on Core1.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+* If *servo_enable* is 1 and *simulated_servo_enable* is $0$, core 1 is instructed to start its servo loop.
 
 This executive call accepts a single supporting argument which is whether the simulated servo is enabled. The below example enables the simulated servo by setting *simulated_servo_enable* to 1:
 
-    11 1
+    20 1
 
 If the supporting argument is any number other than $0$ or $-1$ the simulated servo is enabled.
 
 If the supporting argument is $-1$, then the *simulated_servo_enable* is queried instead of being set and the following is returned:
 
-    SIMULATED SERVO ENABLE X \n
+    SIMULATED_SERVO_ENABLE X \n
 
 where $X$ is the value of *simulated_servo_enable*.
 
 If the debug flag for this executive call is set to 1
 
-    SIMULATED SERVO ENABLE SET TO X \n
+    SIMULATED_SERVO_ENABLE SET TO X \n
 
 will be returned indicating in $X$ with a $0$ or $1$ whether the simulated servo has been enabled.
 
-### **Executive Call 21: Change Simulated Servo Update Interval (dms)**
+### **Executive Call 21: Change Simulated Servo Update Interval**
 
-This call modifies the RAM variable value *simulated_servo_update_interval_dms*, which corresponds to the update interval of the simulated servo motor, in decimilliseconds (tenths of a millisecond). Changing this value halts all servo execution, clears the motion buffer, modifies the core0 copy of *simulated_servo_update_interval_dms*, and then, if servo_enable is $1$, begins it again.
+This call modifies the RAM variable value *simulated_servo_update_interval_us*, which corresponds to the period of the simulated servo solver update rate in microseconds.
 
-This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *integral_gain* to 6400:
+This executive call accepts a single supporting argument which is an integer corresponding to the desired simulated servo solver update time step in decimilliseconds (tenths of a millisecond). Pay close attention to the units of the supporting argument, decimilliseconds, which was chosen to help prevent unrealistic choices of simulated servo motor solver time step. The below example sets the *simulated_servo_update_interval_us* $dt_s$ to 1 decimillisecond:
 
-    12 1
+    21 1
 
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_update_interval_us* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_update_interval_us* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_update_interval_us* RAM Variable.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+* If *servo_enable* is 1 and *simulated_servo_enable* is $0$, core 1 is instructed to start its servo loop.
 
 If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
 
-    CONTROL_MODE X \n
+    SIMULATED_SERVO_UPDATE_INTERVAL_US X \n
 
-where $X$ is the value of *integral_gain*.
+where $X$ is the value of *simulated_servo_update_interval_us*.
 
 If the debug flag for this executive call is set to 1
 
-    INTEGRAL GAIN MODIFIED TO X \n
+    SIMULATED SERVO UPDATE INTERVAL US MODIFIED TO X \n
 
-will be returned indicating that the integral gain has been modified to $X$.
+will be returned indicating that the simulated servo update interval has been modified to $X$.
 
 ### **Executive Call 22: Change Simulated Servo Voltage ($mV$)**
 
@@ -392,15 +414,15 @@ simulated_source_voltage
 
 simulated_servo_torque_constant_mNm_per_ampere
 
-### **Executive Call 23: Change Simulated Servo Winding Resistance ($ohms$)**
+### **Executive Call 24: Change Simulated Servo Winding Resistance ($ohms$)**
 
 simulated_servo_winding_resistance_ohms
 
-### **Executive Call 23: Change Simulated Servo Counts Per Revolution**
+### **Executive Call 25: Change Simulated Servo Counts Per Revolution**
 
 simulated_servo_counts_per_revolution
 
 
-### **Executive Call 23: Change Simulated Servo Intertia ($kgm^2$)**
+### **Executive Call 26: Change Simulated Servo Intertia ($kgm^2$)**
 
 simulated_servo_inertia_kg_m^2
