@@ -10,7 +10,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 * Each executive call has a corresponding debug flag RAM variable. Debug flag values other than $0$ cause a particular output to be returned from the core0 processor via USB when that executive call is sent to the device. Each executive call has it's own behavior for certain flag values and some executive calls might have multiple debug flags available. Any debug flag value which is not defined is equivalent to $0$. It is possible to set many debug flags (though only one per executive call), which will have the effect of clogging up the console with a lot of data. For clarity, only the debug flags that are needed should be enabled.
 
-##Executive Call Table of Contents
+## Executive Call Table of Contents
 
 [Executive Call 0: Add Single Integers to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-0-add-single-integers-to-the-desired-state-variable-queue)
 
