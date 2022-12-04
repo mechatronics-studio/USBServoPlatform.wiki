@@ -341,7 +341,18 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the integral gain has been modified to $X$.
 
-### **Executive Calls 13-19: RESERVED**
+### **Executive Calls 13: Deadhead Home Servo**
+
+This executive call causes the controller to change to velocity control mode and move the axis positive or negative depending on the supporting input until the axis hits a physical end endstop. After hitting the physical endstop, the controller will ramp the voltage until hitting the *deadhead_home_voltage_limit* at which point the quadrature position will be set to zero, the controller is reset to the previous mode. The desires state variable queue is cleared.
+
+
+### **Executive Calls 14: Set/Get Deadhead Home Voltage Limit**
+
+### **Executive Calls 15: Set/Get Deadhead Home Timeout**
+
+### **Executive Calls 16: Set/Get Deadhead Home Velocity**
+
+### **Executive Calls 17-19: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
 
