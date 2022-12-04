@@ -50,15 +50,15 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 21: Change Simulated Servo Update Interval]()
 
-[Executive Call 22: Set/Get Simulated Motor Voltage ($mV$)]()
+[Executive Call 22: Set/Get Simulated Motor Voltage (mV)]()
 
-[Executive Call 23: Change Simulated Servo Torque Constant ( $\frac{mNm}{amp}$)]()
+[Executive Call 23: Change Simulated Servo Torque Constant (mNm/amp)]()
 
 [Executive Call 24: Change Simulated Servo Winding Resistance (ohms)]()
 
 [Executive Call 25: Change Simulated Servo Counts Per Revolution]()
 
-[Executive Call 26: Change Simulated Servo Inertia ( $kgm^2$ )]()
+[Executive Call 26: Change Simulated Servo Inertia (kg*m^2)]()
 
 ##Executive Call Detailed Descriptions
 
