@@ -72,7 +72,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 31: Set/Get Device Name]()
 
-##Executive Call Detailed Descriptions
+## Executive Call Detailed Descriptions
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
 
