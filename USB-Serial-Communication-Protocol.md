@@ -58,7 +58,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 25: Change Simulated Servo Counts Per Revolution]()
 
-[Executive Call 26: Change Simulated Servo Inertia ( $kgm^2$)]()
+[Executive Call 26: Change Simulated Servo Inertia ( $kgm^2$ )]()
 
 ##Executive Call Detailed Descriptions
 
