@@ -40,7 +40,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 16: Deadhead Home Servo]()
 
-[Executive Calls 17: Set/Get Deadhead Home Voltage Limit]()
+[Executive Call 17: Set/Get Deadhead Home Voltage Limit]()
 
 [Executive Call 18: Set/Get Deadhead Home Timeout]()
 
