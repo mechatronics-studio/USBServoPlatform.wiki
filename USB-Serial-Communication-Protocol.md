@@ -24,7 +24,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 6: Set/Get Servo Enable]()
 
-[Executive Call 7: Get/Set Servo Loop Interval]()
+[Executive Call 7: Get/Set Servo Loop Interval (decimilliseconds)]()
 
 [Executive Call 8: Set/Get Desired State Variable Update Interval Multiplier]()
 
@@ -213,7 +213,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the servo has been enabled or disabled ( $0- disabled$ or $1- enabled$).
 
-### **Executive Call 7: Get/Set Servo Loop Interval**
+### **Executive Call 7: Get/Set Servo Loop Interval (decimilliseconds)**
 
 This call modifies the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop, $dt_c$, in microseconds.
 
