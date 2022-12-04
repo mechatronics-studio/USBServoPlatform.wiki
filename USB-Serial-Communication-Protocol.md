@@ -60,6 +60,10 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 26: Change Simulated Servo Inertia (kg*m^2)]()
 
+[Executive Call 27: Set/Get Simulated Gear Ratio (counts/axis_output_units)]()
+
+Executive Call 28: Set/Get Physical Gear Ratio (counts/axis_output_units)]()
+
 ##Executive Call Detailed Descriptions
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
