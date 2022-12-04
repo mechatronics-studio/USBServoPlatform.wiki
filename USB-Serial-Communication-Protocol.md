@@ -70,8 +70,6 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 30: Set/Get Static Motor Power Supply Voltage (mV)]()
 
-[Executive Call 30: Set/Get Static Motor Power Supply Voltage (mV)]()
-
 [Executive Call 31: Set/Get Device Name]()
 
 ##Executive Call Detailed Descriptions
