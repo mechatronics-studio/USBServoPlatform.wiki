@@ -14,6 +14,52 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 0: Add Single Integers to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-0-add-single-integers-to-the-desired-state-variable-queue)
 
+[Executive Call 1: Add Multiple Integers to the Desired State Variable Queue]()
+
+[Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue]()
+
+[Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue]()
+
+[Executive Call 4-5: RESERVED]()
+
+[Executive Call 6: Set/Get Servo Enable]()
+
+[Executive Call 7: Get/Set Servo Loop Interval]()
+
+[Executive Call 8: Set/Get Desired State Variable Update Interval Multiplier]()
+
+[Executive Call 9: Set/Get Motion Control Mode]()
+
+[Executive Call 10: Set/Get Proportional Gain]()
+
+[Executive Call 11: Set/Get Derivative Gain]()
+
+[Executive Call 12: Set/Get Integral Gain]()
+
+[Executive Call 13-15: RESERVED]()
+
+[Executive Call 16: Deadhead Home Servo]()
+
+[Executive Calls 17: Set/Get Deadhead Home Voltage Limit]()
+
+[Executive Call 18: Set/Get Deadhead Home Timeout]()
+
+[Executive Call 19: Set/Get Deadhead Home Velocity]()
+
+[Executive Call 20: Enable Simulated Servo]()
+
+[Executive Call 21: Change Simulated Servo Update Interval]()
+
+[Executive Call 22: Set/Get Simulated Motor Voltage ($mV$)]()
+
+[Executive Call 23: Change Simulated Servo Torque Constant ( $\frac{mNm}{amp}$)]()
+
+[Executive Call 24: Change Simulated Servo Winding Resistance (ohms)]()
+
+[Executive Call 25: Change Simulated Servo Counts Per Revolution]()
+
+[Executive Call 26: Change Simulated Servo Inertia ( $kgm^2$)]()
+
 ##Executive Call Detailed Descriptions
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
@@ -347,18 +393,20 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the integral gain has been modified to $X$.
 
-### **Executive Calls 13: Deadhead Home Servo**
+### **Executive Calls 13-15: RESERVED**
+
+### **Executive Calls 16: Deadhead Home Servo**
 
 This executive call causes the controller to change to velocity control mode and move the axis positive or negative depending on the supporting input until the axis hits a physical end endstop. After hitting the physical endstop, the controller will ramp the voltage until hitting the *deadhead_home_voltage_limit* at which point the quadrature position will be set to zero, the controller is reset to the previous mode. The desires state variable queue is cleared.
 
 
-### **Executive Calls 14: Set/Get Deadhead Home Voltage Limit**
+### **Executive Calls 17: Set/Get Deadhead Home Voltage Limit**
 
-### **Executive Calls 15: Set/Get Deadhead Home Timeout**
+### **Executive Calls 18: Set/Get Deadhead Home Timeout**
 
-### **Executive Calls 16: Set/Get Deadhead Home Velocity**
+### **Executive Calls 19: Set/Get Deadhead Home Velocity**
 
-### **Executive Calls 17-19: RESERVED**
+
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
 
@@ -396,7 +444,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating in $X$ with a $0$ or $1$ whether the simulated servo has been enabled.
 
-### **Executive Call 21: Change Simulated Servo Update Interval**
+### **Executive Call 21: Set/Get Simulated Servo Update Interval**
 
 This call modifies the RAM variable value *simulated_servo_update_interval_us*, which corresponds to the period of the simulated servo solver update rate in microseconds.
 
@@ -423,7 +471,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated servo update interval has been modified to $X$.
 
-### **Executive Call 22: Change Simulated Servo Voltage ($mV$)**
+### **Executive Call 22: Set/Get Simulated Motor Voltage ($mV$)**
 
 simulated_source_voltage
 
@@ -431,7 +479,7 @@ simulated_source_voltage
 
 simulated_servo_torque_constant_mNm_per_ampere
 
-### **Executive Call 24: Change Simulated Servo Winding Resistance ($ohms$)**
+### **Executive Call 24: Change Simulated Servo Winding Resistance (ohms)**
 
 simulated_servo_winding_resistance_ohms
 
@@ -440,6 +488,6 @@ simulated_servo_winding_resistance_ohms
 simulated_servo_counts_per_revolution
 
 
-### **Executive Call 26: Change Simulated Servo Intertia ($kgm^2$)**
+### **Executive Call 26: Change Simulated Servo Inertia ( $kgm^2$)**
 
 simulated_servo_inertia_kg_m^2
