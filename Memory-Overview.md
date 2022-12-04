@@ -32,7 +32,7 @@ Changing most of these values will temporarily halt motion control. While some p
 
 gear_ratio
 
-simulated_servo_update_interval_dms
+simulated_servo_update_interval_us
 
 simulated_source_voltage
 
