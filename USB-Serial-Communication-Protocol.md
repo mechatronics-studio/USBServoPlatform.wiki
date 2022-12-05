@@ -22,9 +22,9 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-3-add-multiple-desired-state-variables-in-axis-output-units-to-the-desired-state-variable-queue)
 
-[Executive Call 4-5: RESERVED]()
+[Executive Call 4-5: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-4-5-reserved)
 
-[Executive Call 6: Set/Get Servo Enable]()
+[Executive Call 6: Set/Get Servo Enable](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-6-setget-servo-enable)
 
 [Executive Call 7: Get/Set Servo Loop Interval (decimilliseconds)]()
 
@@ -207,9 +207,13 @@ This call will enable or disable the main servo loop. This executive call accept
 
 Sending any argument other than $0$ or $-1$ is equivalent to $1$.
 
-After receiving this call, if the argument differs from the core0 copy of the *servo_enable* RAM Variable, this call modifies the RAM value *servo_enable* and then accordingly instructs Core1 to start or end the servo control loop. 
+After receiving this call, if the argument differs from the core0 copy of the *servo_enable* RAM Variable, the following occur:
+* The core0 RAM variable copy of *control_mode* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *servo_enable* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
 
-The value of this call also modifies the behavior of the LED indicator as outlined in [LED Status Indicator](https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator)
+The value of this call also modifies the behavior of the LED indicator as outlined in [LED Status Indicator](https://github.com/mechatronics-studio/USBServoPlatform/wiki/LED-Status-Indicator).
 
 If the supporting argument is $-1$, then the *servo_enable* is queried instead of being set and the following is returned:
 
