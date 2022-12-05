@@ -16,11 +16,11 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 0: Add Single Integers to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-0-add-single-integers-to-the-desired-state-variable-queue)
 
-[Executive Call 1: Add Multiple Integers to the Desired State Variable Queue]()
+[Executive Call 1: Add Multiple Integers to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-1-add-multiple-integers-to-the-desired-state-variable-queue)
 
-[Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue]()
+[Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-2-add-desired-state-variable-in-axis-output-units-to-the-desired-state-variable-queue)
 
-[Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue]()
+[Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-3-add-multiple-desired-state-variables-in-axis-output-units-to-the-desired-state-variable-queue)
 
 [Executive Call 4-5: RESERVED]()
 
@@ -82,7 +82,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
 
-This executive call has one supporting input, an integer value to be added to the Desired State Variable Queue.
+This executive call has one supporting input, an integer value to be added to the Desired State Variable Queue (typically counts or counts/sec depending on the control mode).
 
     0 3910
 
@@ -100,7 +100,7 @@ indicating that the integer X was added to the Desired State Variable Queue.
 
 ### **Executive Call 1: Add Multiple Integers to the Desired State Variable Queue**
 
-This executive call's first supporting input specifies the number of integers to be added to the Desired State Variable Queue. The next supporting inputs are the integers to be added to the motion buffer.
+This executive call's first supporting input specifies the number of integers to be added to the Desired State Variable Queue (typically counts or counts/sec depending on the control mode). The following supporting inputs are the integers to be added to the Desired State Variable Queue.
 
 Example 1:
 
@@ -110,7 +110,7 @@ Example 2:
 
     1 3 4929 2904 103049
 
-If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and the device will indicate a failed executive call 1 by returning
+If the Desired State Variable Queue is too full to hold all of the integers to be added none of the integers will be added and the device will indicate a failed executive call 1 by returning
 
     E1
 
@@ -129,7 +129,7 @@ indicating that $Y$ integers were added to the Desired State Variable Queue.
 
 ### **Executive Call 2: Add Desired State Variable in Axis Output Units to the Desired State Variable Queue**
 
-This executive call has one supporting input, a floating point value which corresponds to the desired axis state in axis output units. This value is multiplied by the *gear_ratio* RAM variable and added as an integer to the Desired State Variable Queue identically to executive call 0.
+This executive call has one supporting input, a floating point value which corresponds to the desired axis state in axis output state units (inches, inches/sec, etc.). This value is multiplied by the *gear_ratio* RAM variable to obtain the desired state variable with respect to counts rather than axis output units and then added to the Desired State Variable Queue. The following example adds a state variable in axis output units (in this case inches) of 1.36. 
 
     2 1.36
 
@@ -158,7 +158,7 @@ indicating that the desired state variable in axis output units X was multiplied
 
 ### **Executive Call 3: Add Multiple Desired State Variables in Axis Output Units to the Desired State Variable Queue**
 
-This executive call's first supporting input specifies the number of desired states to be added to the Desired State Variable Queue. This executive call has multiple supporting input, a set of floating point values which corresponds to the desired axis states in axis output units. These value are multiplied by the *gear_ratio* RAM variable and added as integers to the Desired State Variable Queue identically to executive call 1.
+This executive call's first supporting input specifies the number of desired states to be added to the Desired State Variable Queue. The following supporting inputs correspond to the desired axis states in axis output state units (inches, inches/sec, etc.). These values are multiplied by the *gear_ratio* RAM variable to obtain the desired state variables with respect to counts rather than axis output units aand then added to the Desired State Variable Queue.
 
 Example 1:
 
