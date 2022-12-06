@@ -353,7 +353,7 @@ This executive call accepts a single supporting argument which is the desired pr
 
     10 100
 
-The proportional gain corresponds to $\frac{millivolts_to_motor}{count_of_error}$.
+The proportional gain corresponds to $\frac{millivolts\ to\ motor}{count\ of\ error}$.
 
 If the supporting argument is $-1$, then the *proportional_gain* is queried instead of being set and the following is returned:
 
@@ -381,7 +381,7 @@ This executive call accepts a single supporting argument which is the desired de
 
     11 100
 
-The derivative gain corresponds to $\frac{millivolts_to_motor}{(\frac{count_of_error}{second})}$.
+The derivative gain corresponds to $\frac{millivolts\ to\ motor}{(\frac{count\ of\ error}{second})}$.
 
 If the supporting argument is $-1$, then the *derivative_gain* is queried instead of being set and the following is returned:
 
