@@ -205,7 +205,7 @@ This call will enable or disable the main servo loop. This executive call accept
 
     6 1
 
-Sending any argument other than $0$ or $-1$ is equivalent to $1$.
+Sending any argument other than $1$ or $-1$ is equivalent to $0$.
 
 After receiving this call, if the argument differs from the core0 copy of the *servo_enable* RAM Variable, the following occur:
 * The core0 RAM variable copy of *control_mode* is modified to the input supporting argument
