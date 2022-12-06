@@ -40,7 +40,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 13-15: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-13-15-reserved)
 
-[Executive Call 16: Deadhead Home Servo Blocking]()
+[Executive Call 16: Deadhead Home Servo Blocking](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-16-deadhead-home-servo)
 
 [Executive Call 17: Set/Get Deadhead Home Voltage Limit]()
 
@@ -433,22 +433,32 @@ where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Calls 16: Deadhead Home Servo**
 
-This executive call causes the controller to change to velocity control mode and move the axis positive or negative depending on the supporting input until the axis hits a physical end endstop. After hitting the physical endstop, the controller will ramp the voltage until hitting the *deadhead_home_voltage_limit* at which point the quadrature position will be set to zero, the controller is reset to the previous mode. The desires state variable queue is cleared.
+This executive call is used to calibrate the zero position of the quadrature encoder at the physical end of travel of the servo axis.
 
+This executive call accepts a single supporting argument which assigns which direction the axis should dead head ($1$ for Forward$, $-1$ for reverse). The below example deadheads the servo in the forward direction:
+
+    16 1
+
+Any positive number is equivalent to $1$ and any negative number is equivalent to $-1$. A supporting argument of $0$ is ignored.
+
+After receiving this call, the following occur:
+* The servo loop is disabled
+* The Control Mode is modified to $2$ (Absolute Velocity Mode, Counts)
+* The Desired State Variable Queue is purged and emptied.
+* The servo loop is enabled
+* The Deadhead Home Velocity RAM Variable is inserted into the Desired State Variable Queue
+* Either of the two conditions listed below complete the homing process:
+- The axis his a physical stop, stopping motion and causing the control voltage to increase until it meets the Deadhead Home Voltage Limit RAM Variable.
+- A duration equal to the Deadhead Home Timeout passes.
+* The servo is disabled. The desired state is set to zero. The quadrature counter is reset. 
+* The control_mode is reset to its value before deadhead homing.
+* The servo_enable is reset to its value before deadhead homing.
 
 ### **Executive Calls 17: Set/Get Deadhead Home Voltage Limit**
 
 ### **Executive Calls 18: Set/Get Deadhead Home Timeout**
 
 ### **Executive Calls 19: Set/Get Deadhead Home Velocity**
-
-
-
-These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
-
-    EX Executive Call Not Valid
-
-where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 20: Enable Simulated Servo**
 
