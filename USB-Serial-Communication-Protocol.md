@@ -454,6 +454,16 @@ After receiving this call, the following occur:
 * The control_mode is reset to its value before deadhead homing.
 * The servo_enable is reset to its value before deadhead homing.
 
+If the debug flag for this executive call is set to 1
+
+    DEADHEAD HOME ENDSTOP \n
+
+will be returned if the home was completed due to the control motor voltage exceeding *deadhead_home_voltage_limit* or
+
+    DEADHEAD HOME TIMEOUT \n
+
+if the home was completed after a duration of *deadhead_home_timeout*.
+
 ### **Executive Calls 17: Set/Get Deadhead Home Voltage Limit**
 
 ### **Executive Calls 18: Set/Get Deadhead Home Timeout**
