@@ -409,7 +409,7 @@ This executive call accepts a single supporting argument which is the desired in
 
     12 100
 
-The integral gain corresponds to $\frac{millivolts_to_motor}{\int{counts_of_error dt_c}}$.
+The integral gain corresponds to $\frac{millivolts\ to\ motor}{\int{counts\ of\ error dt_c}}$.
 
 If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
 
