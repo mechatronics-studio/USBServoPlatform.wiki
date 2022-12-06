@@ -172,9 +172,9 @@ Example 2:
 
     1 3 1.43 1.44 1.55
 
-If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and the device will indicate a failed executive call 1 by returning
+If the motion buffer is too full to hold all of the integers to be added none of the integers will be added to the motion buffer and the device will indicate a failed executive call 3 by returning
 
-    E1
+    E3
 
 
 If the debug flag for this executive call is set to 1 the device will return
