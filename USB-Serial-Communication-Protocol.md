@@ -26,7 +26,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 6: Set/Get Servo Enable](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-6-setget-servo-enable)
 
-[Executive Call 7: Get/Set Servo Loop Interval (decimilliseconds)]()
+[Executive Call 7: Get/Set Servo Loop Interval (decimilliseconds)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-7-getset-servo-loop-interval-decimilliseconds)
 
 [Executive Call 8: Set/Get Desired State Variable Update Interval Multiplier]()
 
@@ -235,7 +235,11 @@ This executive call accepts a single supporting argument which is an integer cor
 
     7 10
 
-After receiving this call, if the argument differs from the core0 copy of the *servo_update_interval_us* RAM Variable, this call modifies the core0 RAM variable copy of *servo_update_interval_us* and then instructs core1 to end its servo loop, update its own internal copy of *servo_update_interval_us* and then, if *servo_enable* is $1$, instructs core1 to start its servo loop. 
+After receiving this call, if the argument differs from the core0 copy of the *servo_enable* RAM Variable, the following occur:
+* The core0 RAM variable copy of *servo_update_interval_us* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *servo_update_interval_us* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
 
 The frequency of the servo control loop is given by:
 
@@ -257,7 +261,7 @@ where $X$ is the value of *servo_update_interval_us*.
 
 If the debug flag for this executive call is set to 1
 
-    SERVO LOOP INTERVAL MODIFIED TO X MICROSECONDS \n
+    SERVO LOOP INTERVAL SET TO X MICROSECONDS \n
 
 will be returned indicating that the loop interval has been modified to $X$ microseconds.
 
