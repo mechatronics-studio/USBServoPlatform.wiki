@@ -30,7 +30,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 8: Set/Get Desired State Variable Update Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-8-setget-desired-state-variable-update-interval-multiplier)
 
-[Executive Call 9: Set/Get Motion Control Mode]()
+[Executive Call 9: Set/Get Motion Control Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-9-setget-motion-control-mode)
 
 [Executive Call 10: Set/Get Proportional Gain]()
 
@@ -293,13 +293,13 @@ If the debug flag for this executive call is set to 1
 
     DESIRED_STATE_UPDATE_INTERVAL SET TO X \n
 
-will be returned indicating that the desired state update interval multiplier has been modified to $X$.
+will be returned indicating that the desired state update interval multiplier has been set to $X$.
 
 ### **Executive Call 9: Set/Get Motion Control Mode**
 
 This call modifies the RAM variable value *control_mode*, which determines the state variable to be controlled.
 
-This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *control_mode* to 0:
+This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *control_mode* to 1 (Absolute Position Mode, Counts):
 
     9 1
 
@@ -318,9 +318,9 @@ where $X$ is the value of *control_mode*.
 
 If the debug flag for this executive call is set to 1
 
-    CONTROL MODE MODIFIED TO X \n
+    CONTROL MODE SET TO X \n
 
-will be returned indicating that the control mode has been modified to $X$.
+will be returned indicating that the control mode has been set to $X$.
 
 The following control modes are available:
 
@@ -331,17 +331,13 @@ The following control modes are available:
 
 In the counts absolute position mode, the Desired State Variable Queue is assumed to be filled with axis positions in counts, corresponding to the counts of the quadrature encoder on the motor.
 
-The desired and actual counts is stored in a 32 bit signed integer. The maximum storable actual and desired counts are $\pm 2,147,483,647$. At a motor speed of 5000RPM with a 4000 counts per revolution quadrature encoder, this corresponds to 107 minutes of continuous revolution before rolling over. If very long durations of continuous motion are needed, the absolute velocity mode is likely a more appropriate candidate for the application.
-
-At the frequency given by the *servo_update_interval_us* and *desired_state_update_interval_multiplier*, core1 removes positions from the Desired State Variable Queue and updates the desired state for the main control loop.
+The desired and actual counts is stored in a 32 bit signed integer. The maximum storable actual and desired counts are $\pm 2,147,483,647$. At a motor speed of 5000RPM with a 4000 counts per revolution quadrature encoder, this corresponds to 107 minutes of continuous revolution before rolling over. Rollover behavior is not handled. If very long durations of continuous motion are needed, the absolute velocity mode is likely a more appropriate candidate for the application.
  
 #### **Absolute Velocity Mode, Counts**
 
 In the counts absolute velocity mode, the Desired State Variable Queue is assumed to be filled with axis velocities in counts/second, corresponding to the counts of the quadrature encoder on the motor.
 
-At the frequency given by the *servo_update_interval_us* and *desired_state_update_interval_multiplier*, core1 removes velocities from the Desired State Variable Queue and updates the desired state for the main control loop.
-
-In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds. Because of this, any direct position information is very likely to be inaccurate. 
+In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds. Because of this, any absolute position information is very likely to be inaccurate. 
 
 ### **Executive Call 10: Set/Get Proportional Gain**
 
