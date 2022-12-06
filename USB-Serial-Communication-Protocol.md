@@ -32,11 +32,11 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 9: Set/Get Motion Control Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-9-setget-motion-control-mode)
 
-[Executive Call 10: Set/Get Proportional Gain]()
+[Executive Call 10: Set/Get Proportional Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-10-setget-proportional-gain)
 
-[Executive Call 11: Set/Get Derivative Gain]()
+[Executive Call 11: Set/Get Derivative Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-11-setget-derivative-gain)
 
-[Executive Call 12: Set/Get Integral Gain]()
+[Executive Call 12: Set/Get Integral Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-12-setget-integral-gain)
 
 [Executive Call 13-15: RESERVED]()
 
@@ -353,7 +353,7 @@ This executive call accepts a single supporting argument which is the desired pr
 
     10 100
 
-The proportional gain corresponds to $\frac{millivolts to motor}{count of error}$.
+The proportional gain corresponds to $\frac{millivolts_to_motor}{count_of_error}$.
 
 If the supporting argument is $-1$, then the *proportional_gain* is queried instead of being set and the following is returned:
 
@@ -363,9 +363,9 @@ where $X$ is the value of *proportional_gain*.
 
 If the debug flag for this executive call is set to 1
 
-    PROPORTIONAL_GAIN MODIFIED TO X \n
+    PROPORTIONAL_GAIN SET TO X \n
 
-will be returned indicating that the proportional gain has been modified to $X$.
+will be returned indicating that the proportional gain has been set to $X$.
 
 ### **Executive Call 11: Set/Get Derivative Gain**
 
@@ -381,7 +381,7 @@ This executive call accepts a single supporting argument which is the desired de
 
     11 100
 
-The derivative gain corresponds to $\frac{millivolts to motor}{(\frac{count of error}{s})}$.
+The derivative gain corresponds to $\frac{millivolts_to_motor}{(\frac{count_of_error}{second})}$.
 
 If the supporting argument is $-1$, then the *derivative_gain* is queried instead of being set and the following is returned:
 
@@ -391,9 +391,9 @@ where $X$ is the value of *derivative_gain*.
 
 If the debug flag for this executive call is set to 1
 
-    DERIVATIVE_GAIN MODIFIED TO X \n
+    DERIVATIVE_GAIN SET TO X \n
 
-will be returned indicating that the derivative gain has been modified to $X$.
+will be returned indicating that the derivative gain has been set to $X$.
 
 ### **Executive Call 12: Set/Get Integral Gain**
 
@@ -409,7 +409,7 @@ This executive call accepts a single supporting argument which is the desired in
 
     12 100
 
-The integral gain corresponds to $\frac{millivolts to motor}{\int{counts of error dt_c}}$.
+The integral gain corresponds to $\frac{millivolts_to_motor}{\int{counts_of_error dt_c}}$.
 
 If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
 
@@ -419,9 +419,9 @@ where $X$ is the value of *integral_gain*.
 
 If the debug flag for this executive call is set to 1
 
-    INTEGRAL_GAIN MODIFIED TO X \n
+    INTEGRAL_GAIN SET TO X \n
 
-will be returned indicating that the integral gain has been modified to $X$.
+will be returned indicating that the integral gain has been set to $X$.
 
 ### **Executive Calls 13-15: RESERVED**
 
