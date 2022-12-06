@@ -78,6 +78,10 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 35: Set/Get Telemetry Reporting Mode]()
 
+[Executive Call 36: Set Debug Flag]()
+
+[Executive Call 37: Set Multiple Debug Flags]()
+
 ## Executive Call Detailed Descriptions
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
