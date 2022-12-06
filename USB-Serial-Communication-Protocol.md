@@ -223,7 +223,7 @@ where $X$ is the value of *servo_enable*, ( $0- disabled$ or $1- enabled$).
 
 If the debug flag for this executive call is set to 1
 
-    SERVO ENABLE MODIFIED TO X \n
+    SERVO ENABLE SET TO X \n
 
 will be returned indicating that the servo has been enabled or disabled ( $0- disabled$ or $1- enabled$).
 
