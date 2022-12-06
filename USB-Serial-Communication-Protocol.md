@@ -201,7 +201,7 @@ where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 6: Set/Get Servo Enable**
 
-This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which is whether the servo is enabled or not ( $0- disabled$ or $1- enabled$). The below example enables the servo loop.
+This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which determines whether the servo is enabled or not ( $0- disabled$ or $1- enabled$). The below example enables the servo loop.
 
     6 1
 
