@@ -435,7 +435,7 @@ where $X$ identifies the invalid executive call that was sent.
 
 This executive call is used to calibrate the zero position of the quadrature encoder at the physical end of travel of the servo axis.
 
-This executive call accepts a single supporting argument which assigns which direction the axis should dead head ($1$ for Forward$, $-1$ for reverse). The below example deadheads the servo in the forward direction:
+This executive call accepts a single supporting argument which assigns which direction the axis should dead head ( $1$ for Forward, $-1$ for reverse). The below example deadheads the servo in the forward direction:
 
     16 1
 
