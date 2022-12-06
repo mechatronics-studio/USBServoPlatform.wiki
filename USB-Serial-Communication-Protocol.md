@@ -448,8 +448,8 @@ After receiving this call, the following occur:
 * The servo loop is enabled
 * The Deadhead Home Velocity RAM Variable is inserted into the Desired State Variable Queue
 * Either of the two conditions listed below complete the homing process:
-- The axis his a physical stop, stopping motion and causing the control voltage to increase until it meets the Deadhead Home Voltage Limit RAM Variable.
-- A duration equal to the Deadhead Home Timeout passes.
+    - The axis his a physical stop, stopping motion and causing the control voltage to increase until it meets the Deadhead Home Voltage Limit RAM Variable.
+    - A duration equal to the Deadhead Home Timeout passes.
 * The servo is disabled. The desired state is set to zero. The quadrature counter is reset. 
 * The control_mode is reset to its value before deadhead homing.
 * The servo_enable is reset to its value before deadhead homing.
