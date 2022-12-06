@@ -38,7 +38,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 12: Set/Get Integral Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-12-setget-integral-gain)
 
-[Executive Call 13-15: RESERVED]()
+[Executive Call 13-15: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-13-15-reserved)
 
 [Executive Call 16: Deadhead Home Servo Blocking]()
 
@@ -424,6 +424,12 @@ If the debug flag for this executive call is set to 1
 will be returned indicating that the integral gain has been set to $X$.
 
 ### **Executive Calls 13-15: RESERVED**
+
+These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
+
+    EX Executive Call Not Valid
+
+where $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Calls 16: Deadhead Home Servo**
 
