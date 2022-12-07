@@ -42,35 +42,37 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 16: Deadhead Home Servo Blocking](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-16-deadhead-home-servo)
 
-[Executive Call 17: Set/Get Deadhead Home Voltage Limit]()
+[Executive Call 17: Set/Get Deadhead Home Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-17-setget-deadhead-home-voltage-limit)
 
-[Executive Call 18: Set/Get Deadhead Home Timeout]()
+[Executive Call 18: Set/Get Deadhead Home Timeout](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-18-setget-deadhead-home-timeout)
 
-[Executive Call 19: Set/Get Deadhead Home Velocity]()
+[Executive Call 19: Set/Get Deadhead Home Velocity](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-19-setget-deadhead-home-velocity)
 
-[Executive Call 20: Enable Simulated Servo]()
+[Executive Calls 20: Set/Get Deadhead Home Velocity in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-19-setget-deadhead-home-velocity-in-axis-output-units)
 
-[Executive Call 21: Change Simulated Servo Update Interval]()
+[Executive Call 21: Enable Simulated Servo]()
 
-[Executive Call 22: Set/Get Simulated Motor Voltage (mV)]()
+[Executive Call 22: Change Simulated Servo Update Interval]()
 
-[Executive Call 23: Change Simulated Servo Torque Constant (mNm/amp)]()
+[Executive Call 23: Set/Get Simulated Motor Voltage (mV)]()
 
-[Executive Call 24: Change Simulated Servo Winding Resistance (ohms)]()
+[Executive Call 24: Change Simulated Servo Torque Constant (mNm/amp)]()
 
-[Executive Call 25: Change Simulated Servo Counts Per Revolution]()
+[Executive Call 25: Change Simulated Servo Winding Resistance (ohms)]()
 
-[Executive Call 26: Change Simulated Servo Inertia (kg*m^2)]()
+[Executive Call 26: Change Simulated Servo Counts Per Revolution]()
 
-[Executive Call 27: Set/Get Simulated Gear Ratio (counts/axis_output_units)]()
+[Executive Call 27: Change Simulated Servo Inertia (kg*m^2)]()
 
-[Executive Call 28: Set/Get Physical Gear Ratio (counts/axis_output_units)]()
+[Executive Call 28: Set/Get Simulated Gear Ratio (counts/axis_output_units)]()
 
-[Executive Call 29: Measure Motor Power Supply Voltage (mV)]()
+[Executive Call 29: Set/Get Physical Gear Ratio (counts/axis_output_units)]()
 
-[Executive Call 30: Set/Get Static Motor Power Supply Voltage (mV)]()
+[Executive Call 30: Measure Motor Power Supply Voltage (mV)]()
 
-[Executive Call 31: Set/Get Device Name]()
+[Executive Call 31: Set/Get Static Motor Power Supply Voltage (mV)]()
+
+[Executive Call 32: Set/Get Device Name]()
 
 [Executive Call 33: Set/Get Quadrature Position]()
 
@@ -435,7 +437,7 @@ where $X$ identifies the invalid executive call that was sent.
 
 This executive call is used to calibrate the zero position of the quadrature encoder at the physical end of travel of the servo axis.
 
-This executive call accepts a single supporting argument which assigns which direction the axis should dead head ( $1$ for Forward, $-1$ for reverse). The below example deadheads the servo in the forward direction:
+This executive call accepts a single supporting argument which assigns which direction the axis should dead head ( $1$ for Forward, $-1$ for Reverse). The below example deadheads the servo in the forward direction:
 
     16 1
 
@@ -448,9 +450,9 @@ After receiving this call, the following occur:
 * The servo loop is enabled
 * The Deadhead Home Velocity RAM Variable is inserted into the Desired State Variable Queue
 * Either of the two conditions listed below complete the homing process:
-    - The axis his a physical stop, stopping motion and causing the control voltage to increase until it meets the Deadhead Home Voltage Limit RAM Variable.
+    - The axis hits a physical stop, stopping motion and causing the control voltage to increase until it meets the Deadhead Home Voltage Limit RAM Variable.
     - A duration equal to the Deadhead Home Timeout passes.
-* The servo is disabled. The desired state is set to zero. The quadrature counter is reset. 
+* The servo loop is disabled. A zero is inserted into the Desired State Variable Queue. The quadrature counter is reset. 
 * The control_mode is reset to its value before deadhead homing.
 * The servo_enable is reset to its value before deadhead homing.
 
@@ -466,11 +468,105 @@ if the home was completed after a duration of *deadhead_home_timeout*.
 
 ### **Executive Calls 17: Set/Get Deadhead Home Voltage Limit**
 
+This call modifies the RAM variable value *deadhead_home_voltage_limit*, which corresponds to the voltage threshold at which the homing sequence is complete.
+
+After receiving this call, if the argument differs from the core0 copy of the *deadhead_home_voltage_limit* RAM Variable, the core0 RAM variable copy of *deadhead_home_voltage_limit* is modified to the input supporting argument.
+
+This executive call accepts a single supporting argument which is the desired deadhead home voltage limit in millivolts. The below example sets the *deadhead_home_voltage_limit* to 10V:
+
+    17 10000
+
+If the supporting argument is $-1$, then the *deadhead_home_voltage_limit* is queried instead of being set and the following is returned:
+
+    DEADHEAD_HOME_VOLTAGE_LIMIT X \n
+
+where $X$ is the value of *deadhead_home_voltage_limit*.
+
+If the debug flag for this executive call is set to 1
+
+    DEADHEAD_HOME_VOLTAGE_LIMIT SET TO X \n
+
+will be returned indicating that the deadhead home voltage limit has been set to $X$.
+
 ### **Executive Calls 18: Set/Get Deadhead Home Timeout**
+
+This call modifies the RAM variable value *deadhead_home_timeout*, which corresponds to the duration after which the homing sequence is complete.
+
+After receiving this call, if the argument differs from the core0 copy of the *deadhead_home_timeout* RAM Variable, the core0 RAM variable copy of *deadhead_home_timeout* is modified to the input supporting argument.
+
+This executive call accepts a single supporting argument which is the desired deadhead home timeout period limit in seconds. The below example sets the *deadhead_home_timeout* to 10 seconds:
+
+    18 10
+
+If the supporting argument is $-1$, then the *deadhead_home_timeout* is queried instead of being set and the following is returned:
+
+    DEADHEAD_HOME_TIMEOUT X \n
+
+where $X$ is the value of *deadhead_home_timeout*.
+
+If the debug flag for this executive call is set to 1
+
+    DEADHEAD_HOME_TIMEOUT SET TO X \n
+
+will be returned indicating that the deadhead home timeout period has been set to $X$.
 
 ### **Executive Calls 19: Set/Get Deadhead Home Velocity**
 
-### **Executive Call 20: Enable Simulated Servo**
+This call modifies the RAM variable value *deadhead_home_velocity*, which corresponds to the speed at which deadhead homing is performed.
+
+After receiving this call, if the argument differs from the core0 copy of the *deadhead_home_velocity* RAM Variable, the core0 RAM variable copy of *deadhead_home_velocity* is modified to the input supporting argument.
+
+This executive call accepts a single supporting argument which is the desired deadhead home velocity in counts/seconds. The below example sets the *deadhead_home_velocity* to 400 counts per second:
+
+    19 400
+
+If the supporting argument is $-1$, then the *deadhead_home_velocity* is queried instead of being set and the following is returned:
+
+    DEADHEAD_HOME_VELOCITY X \n
+
+where $X$ is the value of *deadhead_home_timeout*.
+
+If the debug flag for this executive call is set to 1
+
+    DEADHEAD_HOME_VELOCITY SET TO X \n
+
+will be returned indicating that the deadhead home velocity has been set to $X$.
+
+### **Executive Calls 20: Set/Get Deadhead Home Velocity in Axis Output Units**
+
+This call modifies the RAM variable value *deadhead_home_velocity*, which corresponds to the speed at which deadhead homing is performed.
+
+After receiving this call, the supporting argument is multiplied by the *gear_ratio* RAM Variable and if the argument differs from the core0 copy of the *deadhead_home_velocity* RAM Variable, the core0 RAM variable copy of *deadhead_home_velocity* is modified to the input supporting argument multiplied by the *gear_ratio* RAM Variable.
+
+This executive call accepts a single supporting floating point argument which is the desired deadhead home velocity in axis_output_units per second. If the axis output units were inches, the below example sets the *deadhead_home_velocity* to 3.2 inches per second:
+
+    19 3.2
+
+If the supporting argument is $-1$, then the *deadhead_home_velocity* in axis output units is queried instead of being set and the following is returned:
+
+    DEADHEAD_HOME_VELOCITY X \n
+
+where $X$ is the value of *deadhead_home_timeout* in axis_output_units per second.
+
+If the debug flag for this executive call is set to 1
+
+    DEADHEAD_HOME_VELOCITY SET TO X \n
+
+will be returned in axis_output_units per second indicating that the deadhead home velocity has been set to $X$.
+
+If the debug flag for this executive call is set to 2
+
+    DEADHEAD_HOME_VELOCITY SET TO X \n
+
+will be returned in counts per second indicating that the deadhead home velocity has been set to $X$.
+
+If the debug flag for this executive call is set to 3
+
+    DEADHEAD_HOME_VELOCITY SET TO X Z \n
+
+will be returned where X is deadhead home velocity in axis_output_units per second and Z is the deadhead home velocity in counts per second.
+
+### **Executive Call 21: Enable Simulated Servo**
 
 This call modifies the RAM variable value *simulated_servo_enable*, which corresponds to whether the physical servo or the simulated servo is enabled ( $0- disabled, 1- enabled$). If the simulated servo is enabled, the physical motor hardware is ignored and not controlled.
 
@@ -500,7 +596,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating in $X$ with a $0$ or $1$ whether the simulated servo has been enabled.
 
-### **Executive Call 21: Set/Get Simulated Servo Update Interval**
+### **Executive Call 22: Set/Get Simulated Servo Update Interval**
 
 This call modifies the RAM variable value *simulated_servo_update_interval_us*, which corresponds to the period of the simulated servo solver update rate in microseconds.
 
@@ -527,23 +623,23 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated servo update interval has been modified to $X$.
 
-### **Executive Call 22: Set/Get Simulated Motor Voltage ($mV$)**
+### **Executive Call 23: Set/Get Simulated Motor Voltage ($mV$)**
 
 simulated_source_voltage
 
-### **Executive Call 23: Change Simulated Servo Torque Constant ($\frac{mNm}{amp}$)**
+### **Executive Call 24: Change Simulated Servo Torque Constant ($\frac{mNm}{amp}$)**
 
 simulated_servo_torque_constant_mNm_per_ampere
 
-### **Executive Call 24: Change Simulated Servo Winding Resistance (ohms)**
+### **Executive Call 25: Change Simulated Servo Winding Resistance (ohms)**
 
 simulated_servo_winding_resistance_ohms
 
-### **Executive Call 25: Change Simulated Servo Counts Per Revolution**
+### **Executive Call 26: Change Simulated Servo Counts Per Revolution**
 
 simulated_servo_counts_per_revolution
 
 
-### **Executive Call 26: Change Simulated Servo Inertia ( $kgm^2$)**
+### **Executive Call 27: Change Simulated Servo Inertia ( $kgm^2$)**
 
 simulated_servo_inertia_kg_m^2
