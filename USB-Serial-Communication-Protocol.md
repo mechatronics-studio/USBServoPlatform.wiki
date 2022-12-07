@@ -48,7 +48,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 19: Set/Get Deadhead Home Velocity](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-19-setget-deadhead-home-velocity)
 
-[Executive Calls 20: Set/Get Deadhead Home Velocity in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-19-setget-deadhead-home-velocity-in-axis-output-units)
+[Executive Calls 20: Set/Get Deadhead Home Velocity in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-20-setget-deadhead-home-velocity-in-axis-output-units)
 
 [Executive Call 21: Enable Simulated Servo]()
 
