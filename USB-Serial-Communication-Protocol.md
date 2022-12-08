@@ -873,11 +873,67 @@ will be returned indicating that the device name has been set to $X$.
 
 ### **Executive Call 33: Set/Get Position in Counts**
 
+This call manually adjusts the encoder quadrature counter.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the number of counts to adjust the quadrature counter to. The below example sets the quadrature counter to 300000 counts:
+
+    33 300000
+
+The maximum counts on the quadrature counter are dictated by the limits of a signed 32-bit integer, $\pm 2,147,483,647$.
+
+If *simulated_servo_enable* is 1, then the simulated quadrature counter is modified, otherwise, the quadrature counter in the programmable io block that decodes the encoder signal is modified. Note that changing the quadrature counter does not change the desired state variable. Motion will occur if the servo is enabled and the desired state variable differs from the new quadrature position. 
+
+After receiving this call, Core1 is instructed to update its quadrature encoder to the number given in the supporting argument. 
+
+If the supporting argument is $-1$, then the quadrature counter is queried instead of being set and the following is returned:
+
+    QUADRATURE_POSITION_COUNTS X \n
+
+where $X$ is the value of the quadrature counter in counts.
+
+If the debug flag for this executive call is set to 1
+
+    QUADRATURE_POSITION_COUNTS SET TO X \n
+
+will be returned indicating that the quadrature counter has been set to $X$.
+
 ### **Executive Call 34: Set/Get Position in Axis Output Units**
+
+This call manually adjusts the encoder quadrature counter.
+
+This executive call accepts a single supporting argument which is a float corresponding to the position to adjust the quadrature counter to in axis output units (inches, millimeters, etc). The below example sets the quadrature counter to 2.4 axis output units:
+
+    34 2.4
+
+If *simulated_servo_enable* is 1, then the simulated quadrature counter is modified, otherwise, the quadrature counter in the programmable io block that decodes the encoder signal is modified. Note that changing the quadrature counter does not change the desired state variable. Motion will occur if the servo is enabled and the desired state variable differs from the new quadrature position. 
+
+After receiving this call, the supporting argument received is multiplied by the *simulated_gear_ratio* if *simulated_servo_enable* is 1 or the *gear_ratio* otherwise. Core1 is instructed to update its quadrature encoder to the supporting argument multiplied by the appropriate gear ratio.
+
+If the supporting argument is $-1$, then the quadrature counter is queried in axis output units instead of being set and the following is returned:
+
+    QUADRATURE_POSITION_AXIS_OUTPUT_UNITS X \n
+
+where $X$ is the value of the quadrature counter in axis output units.
+
+If the debug flag for this executive call is set to 1
+
+    QUADRATURE_POSITION_AXIS_OUTPUT_UNITS SET TO X \n
+
+will be returned indicating that the quadrature counter has been set to $X$ in axis output units.
+
+If the debug flag for this executive call is set to 2
+
+    QUADRATURE_POSITION SET TO X AOU Y COUNTS \n
+
+will be returned indicating that the quadrature position has been set to $X$ axis output units and $Y$ counts.
 
 ### **Executive Call 35: Clear Desired State Variable Queue**
 
 ### **Executive Call 36: Set/Get Telemetry Reporting Mode**
+
+Report Time and Voltage
+
+Report Desired Position, Actual Position, and Time
 
 ### **Executive Call 37: Set/Get Debug Flag**
 
