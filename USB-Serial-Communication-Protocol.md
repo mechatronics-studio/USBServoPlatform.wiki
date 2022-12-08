@@ -82,9 +82,11 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 36: Set/Get Telemetry Reporting Mode]()
 
-[Executive Call 37: Set Debug Flag]()
+[Executive Call 37: Set/Get Set/Get Telemetry Reporting Interval Multiplier]()
 
-[Executive Call 38: Set Multiple Debug Flags]()
+[Executive Call 38: Set Debug Flag]()
+
+[Executive Call 39: Set Multiple Debug Flags]()
 
 ## Executive Call Detailed Descriptions
 
@@ -945,11 +947,16 @@ will be returned indicating that the desired state variable queue has been clear
 
 ### **Executive Call 36: Set/Get Telemetry Reporting Mode**
 
+This call modifies the telemetry reporting mode which determines the structured output returned.
+
 Report Time and Voltage
 
 Report Desired Position, Actual Position, and Time
 
-### **Executive Call 37: Set/Get Debug Flag**
+### **Executive Call 37: Set/Get Telemetry Reporting Interval Multiplier**
+
+
+### **Executive Call 38: Set/Get Debug Flag**
 
 This call sets the state for a single debug flag. 
 
@@ -971,7 +978,7 @@ If the debug flag for this executive call is set to 1
 
 where $X$ is the executive call and $Y$ is the value the debug flag was set to.
 
-### **Executive Call 38: Set Multiple Debug Flags**
+### **Executive Call 39: Set Multiple Debug Flags**
 
 This call sets the values for multiple debug flags.
 
