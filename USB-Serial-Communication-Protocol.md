@@ -74,15 +74,17 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 32: Set/Get Device Name]()
 
-[Executive Call 33: Set/Get Quadrature Position]()
+[Executive Call 33: Set/Get Position in Counts]()
 
-[Executive Call 34: Clear Desired State Variable Queue]()
+[Executive Call 34: Set/Get Position in Axis Output Units]()
 
-[Executive Call 35: Set/Get Telemetry Reporting Mode]()
+[Executive Call 35: Clear Desired State Variable Queue]()
 
-[Executive Call 36: Set Debug Flag]()
+[Executive Call 36: Set/Get Telemetry Reporting Mode]()
 
-[Executive Call 37: Set Multiple Debug Flags]()
+[Executive Call 37: Set Debug Flag]()
+
+[Executive Call 38: Set Multiple Debug Flags]()
 
 ## Executive Call Detailed Descriptions
 
@@ -734,7 +736,7 @@ will be returned indicating that the simulated motor winding resistance has been
 
 This call modifies the RAM variable value *simulated_servo_inertia_kg_m2*, which corresponds to the simulated servo motor's encoder count density.
 
-This executive call accepts a single supporting argument which is aa float corresponding to the simulated motor's inertia in kilograms*meters^2. The below example sets the *simulated_servo_inertia_kg_m2* to 0.032 kg*m^2:
+This executive call accepts a single supporting argument which is a float corresponding to the simulated motor's inertia in kilograms*meters^2. The below example sets the *simulated_servo_inertia_kg_m2* to 0.032 kg*m^2:
 
     27 0.032
 
@@ -756,3 +758,127 @@ If the debug flag for this executive call is set to 1
     SIMULATED_SERVO_INERTIA_KG_M2 SET TO X \n
 
 will be returned indicating that the simulated motor winding resistance has been set to $X$ kg*m^2.
+
+### **Executive Call 28: Set/Get Simulated Servo Gear Ratio**
+
+This call modifies the RAM variable value *simulated_servo_gear_ratio*, which corresponds to the simulated servo's ratio of counts per axis output units (inches, millimeters, etc.).
+
+This executive call accepts a single supporting argument which is a float corresponding to the simulated servo's ratio of counts per axis output units (inches, millimeters, etc.). The below example sets the *simulated_servo_gear_ratio* to 5294.4:
+
+    28 5294.4
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_gear_ratio* RAM Variable, the core0 RAM variable *simulated_servo_gear_ratio* is modified to the input supporting argument.
+
+If the supporting argument is $-1$, then the *simulated_servo_gear_ratio* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_GEAR_RATIO X \n
+
+where $X$ is the value of *simulated_servo_gear_ratio*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED_SERVO_GEAR_RATIO SET TO X \n
+
+will be returned indicating that the simulated servo gear ratio has been set to $X$.
+
+### **Executive Call 29: Set/Get Gear Ratio**
+
+This call modifies the RAM variable value *gear_ratio*, which corresponds to the servo's ratio of counts per axis output units (inches, millimeters, etc.).
+
+This executive call accepts a single supporting argument which is a float corresponding to the servo's ratio of counts per axis output units (inches, millimeters, etc.). The below example sets the *gear_ratio* to 5294.4:
+
+    29 5294.4
+
+After receiving this call, if the argument differs from the core0 copy of the *gear_ratio* RAM Variable, the core0 RAM variable *gear_ratio* is modified to the input supporting argument.
+
+If the supporting argument is $-1$, then the *gear_ratio* is queried instead of being set and the following is returned:
+
+    GEAR_RATIO X \n
+
+where $X$ is the value of *gear_ratio*.
+
+If the debug flag for this executive call is set to 1
+
+    GEAR_RATIO SET TO X \n
+
+will be returned indicating that the gear ratio has been set to $X$.
+
+### **Executive Call 30: Measure Motor Power Supply Voltage**
+
+This call causes the motor power supply voltage to be measured and returned in millivolts. The executive call does not accept any supporting arguments. 
+
+    30
+
+For example, if the motor power supply were currently 1300 millivolts
+
+    MOTOR_POWER_SUPPLY_VOLTAGE 1300
+
+would be returned.
+
+### **Executive Call 31: Set/Get Static motor Power Supply Voltage**
+
+This call modifies the RAM variable value *static_motor_power_supply_voltage*, which corresponds to fixing the motor power supply voltage to a pre-defined value rather than using the on-board voltage measurement circuit.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the motor power supply voltage in millivolts. The below example sets the *static_motor_power_supply_voltage* to 24V:
+
+    31 24000
+
+If this variable is set to a positive number, it is used in place of the on-board voltage measurement circuit. If this variable is set to a negative number it is ignored.
+
+After receiving this call, if the argument differs from the core0 copy of the *static_motor_power_supply_voltage* RAM Variable, the following occur:
+* The core0 RAM variable copy of *static_motor_power_supply_voltage* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *static_motor_power_supply_voltage* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
+
+If the supporting argument is $-1$, then the *static_motor_power_supply_voltage* is queried instead of being set and the following is returned:
+
+    STATIC_MOTOR_POWER_SUPPLY_VOLTAGE X \n
+
+where $X$ is the value of *static_motor_power_supply_voltage*.
+
+If the debug flag for this executive call is set to 1
+
+    STATIC_MOTOR_POWER_SUPPLY_VOLTAGE SET TO X \n
+
+will be returned indicating that the gear ratio has been set to $X$.
+
+### **Executive Call 32: Set/Get Device Name**
+
+This call modifies the RAM variable value *device_name*, which corresponds to the permanent identifier for the device.
+
+This executive call accepts a single supporting argument which is a string corresponding to the desired device name. The below example sets the *device_name* to "ROBOT_ARM_LEFT":
+
+    32 ROBOT_ARM_LEFT
+
+After receiving this call, if the argument differs from the core0 copy of the *device_name* RAM Variable, the core0 RAM variable *device_name* and the flash variable *device_name* are modified to the input supporting argument.
+
+Spaces are not permitted in the device name. The device name is limited to 25 characters. If supporting argument is greater than 25 characters 
+
+    E32 DEVICE_NAME_EXCEEDS_25_CHARACTER_LIMIT
+
+will be returned indicating that the device name was too long and the device name will not be changed.
+
+If the supporting argument is $-1$, then the *device_name* is queried instead of being set and the following is returned:
+
+    DEVICE_NAME X \n
+
+where $X$ is the string *device_name*.
+
+If the debug flag for this executive call is set to 1
+
+    DEVICE_NAME SET TO X \n
+
+will be returned indicating that the device name has been set to $X$.
+
+### **Executive Call 33: Set/Get Position in Counts**
+
+### **Executive Call 34: Set/Get Position in Axis Output Units**
+
+### **Executive Call 35: Clear Desired State Variable Queue**
+
+### **Executive Call 36: Set/Get Telemetry Reporting Mode**
+
+### **Executive Call 37: Set/Get Debug Flag**
+
+### **Executive Call 38: Set Multiple Debug Flags**
