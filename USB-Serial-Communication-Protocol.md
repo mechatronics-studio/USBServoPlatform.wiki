@@ -56,13 +56,13 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 23: Set/Get Simulated Motor Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-23-setget-simulated-motor-voltage)
 
-[Executive Call 24: Change Simulated Servo Torque Constant (mNm/amp)]()
+[Executive Call 24: Change Simulated Servo Torque Constant](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-24-change-simulated-servo-torque-constant)
 
-[Executive Call 25: Change Simulated Servo Winding Resistance (ohms)]()
+[Executive Call 25: Change Simulated Servo Winding Resistance](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-25-change-simulated-servo-winding-resistance)
 
-[Executive Call 26: Change Simulated Servo Counts Per Revolution]()
+[Executive Call 26: Change Simulated Servo Counts Per Revolution](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-26-change-simulated-servo-counts-per-revolution)
 
-[Executive Call 27: Change Simulated Servo Inertia (kg*m^2)]()
+[Executive Call 27: Change Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-27-change-simulated-servo-inertia)
 
 [Executive Call 28: Set/Get Simulated Gear Ratio (counts/axis_output_units)]()
 
