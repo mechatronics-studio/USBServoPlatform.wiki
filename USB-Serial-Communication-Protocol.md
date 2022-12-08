@@ -540,7 +540,7 @@ After receiving this call, the supporting argument is multiplied by the *gear_ra
 
 This executive call accepts a single supporting floating point argument which is the desired deadhead home velocity in axis_output_units per second. If the axis output units were inches, the below example sets the *deadhead_home_velocity* to 3.2 inches per second:
 
-    19 3.2
+    20 3.2
 
 If the supporting argument is $-1$, then the *deadhead_home_velocity* in axis output units is queried instead of being set and the following is returned:
 
@@ -602,16 +602,15 @@ This call modifies the RAM variable value *simulated_servo_update_interval_us*, 
 
 This executive call accepts a single supporting argument which is an integer corresponding to the desired simulated servo solver update time step in decimilliseconds (tenths of a millisecond). Pay close attention to the units of the supporting argument, decimilliseconds, which was chosen to help prevent unrealistic choices of simulated servo motor solver time step. The below example sets the *simulated_servo_update_interval_us* $dt_s$ to 1 decimillisecond:
 
-    21 1
+    22 1
 
 After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_update_interval_us* RAM Variable, the following occur:
 * The core0 RAM variable copy of *simulated_servo_update_interval_us* is modified to the input supporting argument
-* Core1 is instructed to end its servo loop and simulated servo loop
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
 * Core1 updates its own internal copy of the *simulated_servo_update_interval_us* RAM Variable.
 * If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
-* If *servo_enable* is 1 and *simulated_servo_enable* is $0$, core 1 is instructed to start its servo loop.
 
-If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
+If the supporting argument is $-1$, then the *simulated_servo_update_interval_us* is queried instead of being set and the following is returned:
 
     SIMULATED_SERVO_UPDATE_INTERVAL_US X \n
 
@@ -619,13 +618,35 @@ where $X$ is the value of *simulated_servo_update_interval_us*.
 
 If the debug flag for this executive call is set to 1
 
-    SIMULATED SERVO UPDATE INTERVAL US MODIFIED TO X \n
+    SIMULATED SERVO UPDATE INTERVAL US SET TO X \n
 
 will be returned indicating that the simulated servo update interval has been modified to $X$.
 
-### **Executive Call 23: Set/Get Simulated Motor Voltage ($mV$)**
+### **Executive Call 23: Set/Get Simulated Motor Voltage (mV)**
 
-simulated_source_voltage
+This call modifies the RAM variable value *simulated_servo_voltage_source*, which corresponds to the simulated 
+
+This executive call accepts a single supporting argument which is an integer corresponding to the desired simulated servo solver update time step in decimilliseconds (tenths of a millisecond). Pay close attention to the units of the supporting argument, decimilliseconds, which was chosen to help prevent unrealistic choices of simulated servo motor solver time step. The below example sets the *simulated_servo_update_interval_us* $dt_s$ to 1 decimillisecond:
+
+    22 1
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_update_interval_us* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_update_interval_us* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_update_interval_us* RAM Variable.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_update_interval_us* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_UPDATE_INTERVAL_US X \n
+
+where $X$ is the value of *simulated_servo_update_interval_us*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED SERVO UPDATE INTERVAL US SET TO X \n
+
+will be returned indicating that the simulated servo update interval has been modified to $X$.
 
 ### **Executive Call 24: Change Simulated Servo Torque Constant ($\frac{mNm}{amp}$)**
 
