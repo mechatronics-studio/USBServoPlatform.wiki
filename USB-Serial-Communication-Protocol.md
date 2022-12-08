@@ -48,7 +48,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 19: Set/Get Deadhead Home Velocity](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-19-setget-deadhead-home-velocity)
 
-[Executive Calls 20: Set/Get Deadhead Home Velocity in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-20-setget-deadhead-home-velocity-in-axis-output-units)
+[Executive Call 20: Set/Get Deadhead Home Velocity in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-20-setget-deadhead-home-velocity-in-axis-output-units)
 
 [Executive Call 21: Enable Simulated Servo]()
 
@@ -568,7 +568,7 @@ will be returned where X is deadhead home velocity in axis_output_units per seco
 
 ### **Executive Call 21: Enable Simulated Servo**
 
-This call modifies the RAM variable value *simulated_servo_enable*, which corresponds to whether the physical servo or the simulated servo is enabled ( $0- disabled, 1- enabled$). If the simulated servo is enabled, the physical motor hardware is ignored and not controlled.
+This call modifies the RAM variable value *simulated_servo_enable*, which corresponds to whether the simulated servo is enabled. ( $0- disabled, 1- enabled$). If the simulated servo is enabled, the physical motor hardware is ignored and not controlled.
 
 After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_enable* RAM Variable, the following occur:
 * The core0 RAM variable copy of *simulated_servo_enable* is modified to the input supporting argument
@@ -576,11 +576,11 @@ After receiving this call, if the argument differs from the core0 copy of the *s
 * Core1 is instructed to update its own internal copy of the *simulated_servo_enable* RAM Variable.
 * If *simulated_servo_enable* is $1$, the simulated servo loop is started on Core1.
 * If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
-* If *servo_enable* is 1 and *simulated_servo_enable* is $0$, core 1 is instructed to start its servo loop.
+* If *servo_enable* is 1 and *simulated_servo_enable* is $0$, core 1 is instructed to start its standard servo loop (to control physical servo hardware)
 
 This executive call accepts a single supporting argument which is whether the simulated servo is enabled. The below example enables the simulated servo by setting *simulated_servo_enable* to 1:
 
-    20 1
+    21 1
 
 If the supporting argument is any number other than $0$ or $-1$ the simulated servo is enabled.
 
