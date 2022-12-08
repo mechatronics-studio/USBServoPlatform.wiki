@@ -622,7 +622,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated servo update interval has been modified to $X$.
 
-### **Executive Call 23: Set/Get Simulated Motor Voltage (mV)**
+### **Executive Call 23: Set/Get Simulated Motor Voltage**
 
 This call modifies the RAM variable value *simulated_servo_voltage_mv*, which corresponds to the simulated motor's power source voltage.
 
@@ -648,7 +648,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated motor voltage has been modified to $X$ mV.
 
-### **Executive Call 24: Change Simulated Servo Torque Constant ($\frac{mNm}{amp}$)**
+### **Executive Call 24: Change Simulated Servo Torque Constant**
 
 This call modifies the RAM variable value *simulated_servo_torque_constant_mNm_per_amp*, which corresponds to the simulated motor's torque constant.
 
@@ -675,7 +675,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated motor voltage has been modified to $X$ mNm per amp.
 
-### **Executive Call 25: Change Simulated Servo Winding Resistance (ohms)**
+### **Executive Call 25: Change Simulated Servo Winding Resistance**
 
 This call modifies the RAM variable value *simulated_servo_winding_resistance_ohms*, which corresponds to the simulated motor's winding resistance.
 
