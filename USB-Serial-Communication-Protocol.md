@@ -929,6 +929,20 @@ will be returned indicating that the quadrature position has been set to $X$ axi
 
 ### **Executive Call 35: Clear Desired State Variable Queue**
 
+This call clears the Desired State Variable Queue.
+
+This executive call does not accept any single supporting arguments. The below example clears the Desired State Variable Queue:
+
+    35
+
+After receiving this call, core0 removes all desired state variables from the desired state variable queue.
+
+If the debug flag for this executive call is set to 1
+
+    DESIRED_STATE_VARIABLE_QUEUE CLEARED \n
+
+will be returned indicating that the desired state variable queue has been cleared.
+
 ### **Executive Call 36: Set/Get Telemetry Reporting Mode**
 
 Report Time and Voltage
@@ -937,4 +951,44 @@ Report Desired Position, Actual Position, and Time
 
 ### **Executive Call 37: Set/Get Debug Flag**
 
+This call sets the state for a single debug flag. 
+
+This executive call accepts two supporting arguments. The first supporting argument is an integer which references the executive call whos debug flag will be set/get. The second supporting argument is the value to change the debug flag to. The below example sets the debug flag for executive call 35 to 1:
+
+    37 35 1
+
+After receiving this call, core0 modifies the appropriate entry in the debug flag array to the supporting argument.
+
+If the second supporting argument is $-1$, then the executive call's debug flag is queried instead of being set and the following is returned:
+
+    EXEC_CALL X DEBUG_FLAG Y \n
+
+where $X$ is the executive call and $Y$ is the value of the debug flag.
+
+If the debug flag for this executive call is set to 1
+
+    EXEC_CALL X DEBUG_FLAG SET TO Y \n
+
+where $X$ is the executive call and $Y$ is the value the debug flag was set to.
+
 ### **Executive Call 38: Set Multiple Debug Flags**
+
+This call sets the values for multiple debug flags.
+
+This executive call accepts multiple supporting arguments. The first supporting argument is the number of debug flags to set. The remaining arguments are call/flag value pairs that fulfill the same function described in executive call 37. The below example sets the debug flag for executive calls 1, 2, and 35 to 1:
+
+    38 3 1 1 2 1 35 1
+
+After receiving this call, core0 modifies the appropriate entries in the debug flag array to the supporting arguments
+
+If any flag supporting arguments are $-1$, then the corresponding executive call's debug flag is queried instead of being set and the following is returned:
+
+    EXEC_CALL X DEBUG_FLAG Y \n
+
+where $X$ is the executive call and $Y$ is the value of the debug flag.
+
+If the debug flag for this executive call is set to 1, a set of debug statements are returned, each following the form
+
+    EXEC_CALL X DEBUG_FLAG SET TO Y \n
+
+where $X$ is the executive call and $Y$ is the value the debug flag was set to.
