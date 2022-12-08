@@ -50,11 +50,11 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 20: Set/Get Deadhead Home Velocity in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-calls-20-setget-deadhead-home-velocity-in-axis-output-units)
 
-[Executive Call 21: Enable Simulated Servo]()
+[Executive Call 21: Enable Simulated Servo](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-21-enable-simulated-servo)
 
-[Executive Call 22: Change Simulated Servo Update Interval]()
+[Executive Call 22: Change Simulated Servo Update Interval](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-22-setget-simulated-servo-update-interval)
 
-[Executive Call 23: Set/Get Simulated Motor Voltage (mV)]()
+[Executive Call 23: Set/Get Simulated Motor Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-23-setget-simulated-motor-voltage)
 
 [Executive Call 24: Change Simulated Servo Torque Constant (mNm/amp)]()
 
@@ -624,43 +624,135 @@ will be returned indicating that the simulated servo update interval has been mo
 
 ### **Executive Call 23: Set/Get Simulated Motor Voltage (mV)**
 
-This call modifies the RAM variable value *simulated_servo_voltage_source*, which corresponds to the simulated 
+This call modifies the RAM variable value *simulated_servo_voltage_mv*, which corresponds to the simulated motor's power source voltage.
 
-This executive call accepts a single supporting argument which is an integer corresponding to the desired simulated servo solver update time step in decimilliseconds (tenths of a millisecond). Pay close attention to the units of the supporting argument, decimilliseconds, which was chosen to help prevent unrealistic choices of simulated servo motor solver time step. The below example sets the *simulated_servo_update_interval_us* $dt_s$ to 1 decimillisecond:
+This executive call accepts a single supporting argument which is an integer corresponding to the simulated motor voltage in millivolts. The below example sets the *simulated_servo_voltage_mv* to 24V:
 
-    22 1
+    23 24000
 
-After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_update_interval_us* RAM Variable, the following occur:
-* The core0 RAM variable copy of *simulated_servo_update_interval_us* is modified to the input supporting argument
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_voltage_mv* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_voltage_mv* is modified to the input supporting argument
 * If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
-* Core1 updates its own internal copy of the *simulated_servo_update_interval_us* RAM Variable.
+* Core1 updates its own internal copy of the *simulated_servo_voltage_mv* RAM Variable.
 * If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
 
-If the supporting argument is $-1$, then the *simulated_servo_update_interval_us* is queried instead of being set and the following is returned:
+If the supporting argument is $-1$, then the *simulated_servo_voltage_mv* is queried instead of being set and the following is returned:
 
-    SIMULATED_SERVO_UPDATE_INTERVAL_US X \n
+    SIMULATED_SERVO_VOLTAGE_mV X \n
 
-where $X$ is the value of *simulated_servo_update_interval_us*.
+where $X$ is the value of *simulated_servo_voltage_mv*.
 
 If the debug flag for this executive call is set to 1
 
-    SIMULATED SERVO UPDATE INTERVAL US SET TO X \n
+    SIMULATED SERVO VOLTAGE mV SET TO X \n
 
-will be returned indicating that the simulated servo update interval has been modified to $X$.
+will be returned indicating that the simulated motor voltage has been modified to $X$ mV.
 
 ### **Executive Call 24: Change Simulated Servo Torque Constant ($\frac{mNm}{amp}$)**
 
-simulated_servo_torque_constant_mNm_per_ampere
+This call modifies the RAM variable value *simulated_servo_torque_constant_mNm_per_amp*, which corresponds to the simulated motor's torque constant.
+
+This executive call accepts a single supporting argument which is a float corresponding to the simulated motor torque constant in millinewton meters per ampere. The below example sets the *simulated_servo_torque_constant_mNm_per_amp* to 0.040:
+
+    24 0.040
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_torque_constant_mNm_per_amp* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_torque_constant_mNm_per_amp* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_torque_constant_mNm_per_amp* RAM Variable.
+* Core1 computes and updates the simulated forward constant and simulated damping constant.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_voltage_mv* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_TORQUE_CONSTANT_mNm_per_amp X \n
+
+where $X$ is the value of *simulated_servo_voltage_mv*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED SERVO TORQUE CONSTANT (mNm per amp) SET TO X \n
+
+will be returned indicating that the simulated motor voltage has been modified to $X$ mNm per amp.
 
 ### **Executive Call 25: Change Simulated Servo Winding Resistance (ohms)**
 
-simulated_servo_winding_resistance_ohms
+This call modifies the RAM variable value *simulated_servo_winding_resistance_ohms*, which corresponds to the simulated motor's winding resistance.
+
+This executive call accepts a single supporting argument which is a float corresponding to the simulated motor's winding resistance in ohms. The below example sets the *simulated_servo_winding_resistance_ohms* to 4.2 ohms:
+
+    25 4.2
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_winding_resistance_ohms* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_winding_resistance_ohms* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_winding_resistance_ohms* RAM Variable.
+* Core1 computes and updates the simulated forward constant and simulated damping constant.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_winding_resistance_ohms* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_RESISTANCE_OHMS X \n
+
+where $X$ is the value of *simulated_servo_winding_resistance_ohms*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED_SERVO_RESISTANCE_OHMS SET TO X \n
+
+will be returned indicating that the simulated motor winding resistance has been set to $X$ ohms.
 
 ### **Executive Call 26: Change Simulated Servo Counts Per Revolution**
 
-simulated_servo_counts_per_revolution
+This call modifies the RAM variable value *simulated_servo_counts_per_revolution*, which corresponds to the simulated servo motor's encoder count density.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the simulated motor encoder's counts per revolution. The below example sets the *simulated_servo_counts_per_revolution* to 500 counts per revolution:
+
+    26 500
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_counts_per_revolution* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_counts_per_revolution* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_counts_per_revolution* RAM Variable.
+* Core1 computes and updates the simulated forward constant and simulated damping constant.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_counts_per_revolution* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_COUNTS_PER_REVOLUTION X \n
+
+where $X$ is the value of *simulated_servo_counts_per_revolution*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED_SERVO_COUNTS_PER_REVOLUTION SET TO X \n
+
+will be returned indicating that the simulated motor winding resistance has been set to $X$ counts per revolution.
 
 
-### **Executive Call 27: Change Simulated Servo Inertia ( $kgm^2$)**
+### **Executive Call 27: Change Simulated Servo Inertia**
 
-simulated_servo_inertia_kg_m^2
+This call modifies the RAM variable value *simulated_servo_inertia_kg_m2*, which corresponds to the simulated servo motor's encoder count density.
+
+This executive call accepts a single supporting argument which is aa float corresponding to the simulated motor's inertia in kilograms*meters^2. The below example sets the *simulated_servo_inertia_kg_m2* to 0.032 kg*m^2:
+
+    27 0.032
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_inertia_kg_m2* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_inertia_kg_m2* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_inertia_kg_m2* RAM Variable.
+* Core1 computes and updates the simulated forward constant and simulated damping constant.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_inertia_kg_m2* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_INERTIA_KG_M2 X \n
+
+where $X$ is the value of *simulated_servo_inertia_kg_m2*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED_SERVO_INERTIA_KG_M2 SET TO X \n
+
+will be returned indicating that the simulated motor winding resistance has been set to $X$ kg*m^2.
