@@ -64,29 +64,29 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 27: Change Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-27-change-simulated-servo-inertia)
 
-[Executive Call 28: Set/Get Simulated Gear Ratio (counts/axis_output_units)]()
+[Executive Call 28: Set/Get Simulated Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-28-setget-simulated-servo-gear-ratio)
 
-[Executive Call 29: Set/Get Physical Gear Ratio (counts/axis_output_units)]()
+[Executive Call 29: Set/Get Physical Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-29-setget-gear-ratio)
 
-[Executive Call 30: Measure Motor Power Supply Voltage (mV)]()
+[Executive Call 30: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-30-measure-motor-power-supply-voltage)
 
-[Executive Call 31: Set/Get Static Motor Power Supply Voltage (mV)]()
+[Executive Call 31: Set/Get Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-31-setget-static-motor-power-supply-voltage)
 
-[Executive Call 32: Set/Get Device Name]()
+[Executive Call 32: Set/Get Device Name](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-32-setget-device-name)
 
-[Executive Call 33: Set/Get Position in Counts]()
+[Executive Call 33: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-33-setget-position-in-counts)
 
-[Executive Call 34: Set/Get Position in Axis Output Units]()
+[Executive Call 34: Set/Get Position in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-34-setget-position-in-axis-output-units)
 
-[Executive Call 35: Clear Desired State Variable Queue]()
+[Executive Call 35: Clear Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-35-clear-desired-state-variable-queue)
 
-[Executive Call 36: Set/Get Telemetry Reporting Mode]()
+[Executive Call 36: Set/Get Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-36-setget-telemetry-reporting-mode)
 
-[Executive Call 37: Set/Get Set/Get Telemetry Reporting Interval Multiplier]()
+[Executive Call 37: Set/Get Set/Get Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-37-setget-telemetry-reporting-interval-multiplier)
 
-[Executive Call 38: Set Debug Flag]()
+[Executive Call 38: Set Debug Flag](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-38-setget-debug-flag)
 
-[Executive Call 39: Set Multiple Debug Flags]()
+[Executive Call 39: Set Multiple Debug Flags](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
 
 ## Executive Call Detailed Descriptions
 
