@@ -947,20 +947,73 @@ will be returned indicating that the desired state variable queue has been clear
 
 ### **Executive Call 36: Set/Get Telemetry Reporting Mode**
 
-This call modifies the telemetry reporting mode which determines the structured output returned for the purposes of tuning the controller and verifying axis output. Telemetry reporting is formatted as */*test*/*
+This call modifies the telemetry reporting mode which determines the structured output returned for the purposes of tuning the controller and verifying axis output.
 
-Report Time and Voltage
+This executive call accepts a single supporting argument which is an integer that defines the desired telemetry reporting mode. Telemetry reporting is formatted as a comma separated list of outputs bookended on either side by a slash and asterisk. 
 
-Report Desired Position, Actual Position, and Time
+This executive call accepts a single supporting argument which specifies the telemetry reporting mode. The below example sets the *telemetry_reporting_mode* RAM variable to 1:
+
+    36 1
+
+Sending any argument other than a valid mode number or $-1$ is equivalent to $0$.
+
+An example report conforming to mode 1 (Time and Voltage Measurement) is provided below:
+
+    /*100,12450*/
+
+After receiving this call, if the argument differs from the core0 copy of the *telemetry_reporting_mode* RAM Variable, the following occur:
+* The core0 RAM variable copy of *telemetry_reporting_mode* is modified to the input supporting argument
+* Core1 is instructed to update its internal copy of *telemetry_reporting_mode* and begin communicating the appropriate information back to core0 during the servo loop.
+
+#### Mode 0, Telemetry Reporting Off
+
+#### Mode 1, Time and Voltage Measurement
+
+#### Mode 2, Time, Actual Position
+
+#### Mode 3, Time, Desired Position, Actual Position, Control Voltage
+
+If the supporting argument is $-1$, then the *telemetry_reporting_mode* is queried instead of being set and the following is returned:
+
+    TELEMETRY_REPORTING_MODE X \n
+
+where $X$ is the value of *telemetry_reporting_mode*.
+
+If the debug flag for this executive call is set to 1
+
+    TELEMETRY_REPORTING_MODE SET TO X \n
+
+will be returned indicating that the telemetry reporting mode has been set to $X$.
 
 ### **Executive Call 37: Set/Get Telemetry Reporting Interval Multiplier**
 
+This call will modify the Telemetry Reporting Interval Multiplier. This executive call accepts a single supporting argument which specifies the number of servo loops between each telemetry report. The below example sets the *telemetry_reporting_interval_multiplier* RAM variable to 10:
+
+    37 10
+
+Sending any argument other than a positive number or $-1$ is equivalent to $1$.
+
+After receiving this call, if the argument differs from the core0 copy of the *telemetry_reporting_interval_multiplier* RAM Variable, the following occur:
+* The core0 RAM variable copy of *telemetry_reporting_interval_multiplier* is modified to the input supporting argument
+* Core1 is instructed to update its internal copy of *telemetry_reporting_interval_multiplier*
+
+If the supporting argument is $-1$, then the *servo_enable* is queried instead of being set and the following is returned:
+
+    TELEMETRY_REPORTING_INTERVAL_MULTIPLIER X \n
+
+where $X$ is the value of *telemetry_reporting_interval_multiplier*.
+
+If the debug flag for this executive call is set to 1
+
+    TELEMETRY_REPORTING_INTERVAL_MULTIPLIER SET TO X \n
+
+will be returned indicating that the telemetry reporting interval multiplier has been set to $X$.
 
 ### **Executive Call 38: Set/Get Debug Flag**
 
 This call sets the state for a single debug flag. 
 
-This executive call accepts two supporting arguments. The first supporting argument is an integer which references the executive call whos debug flag will be set/get. The second supporting argument is the value to change the debug flag to. The below example sets the debug flag for executive call 35 to 1:
+This executive call accepts two supporting arguments. The first supporting argument is an integer which references the executive call who's debug flag will be set/get. The second supporting argument is the value to change the debug flag to. The below example sets the debug flag for executive call 35 to 1:
 
     37 35 1
 
