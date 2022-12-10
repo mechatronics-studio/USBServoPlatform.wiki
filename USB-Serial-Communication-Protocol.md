@@ -947,7 +947,7 @@ will be returned indicating that the desired state variable queue has been clear
 
 ### **Executive Call 36: Set/Get Telemetry Reporting Mode**
 
-This call modifies the telemetry reporting mode which determines the structured output returned.
+This call modifies the telemetry reporting mode which determines the structured output returned for the purposes of tuning the controller and verifying axis output. Telemetry reporting is formatted as */*test*/*
 
 Report Time and Voltage
 
