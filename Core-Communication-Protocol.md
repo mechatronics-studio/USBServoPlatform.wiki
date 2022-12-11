@@ -92,74 +92,37 @@ These executive calls currently do nothing. No supporting arguments are permitte
 
 where $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 6: Set/Get Servo Enable**
+### **Executive Call 6: Set Servo Enable**
 
 This call will enable or disable the main servo loop. This executive call accepts a single supporting argument which determines whether the servo is enabled or not ( $0- disabled$ or $1- enabled$).
 
 Sending any argument other than $1$ or $-1$ is equivalent to $0$.
 
-After receiving this call, if the argument differs from the core1 copy of the *servo_enable* RAM Variable, the core1 RAM variable copy of *servo_enable* is modified to the input supporting argument and the servo loop is appropriately enabled or disabled.
+After receiving this call, if the argument differs from the core1 copy of the *servo_enable* RAM Variable, the core1 RAM variable copy of *servo_enable* is modified to the input supporting argument and the servo loop is appropriately enabled or disabled utilizing the state variable designated by the core1 copy of the *control_mode* RAM Variable. 
 
-### **Executive Call 7: Get/Set Servo Loop Interval (decimilliseconds)**
+### **Executive Call 7: Set Servo Loop Interval (decimilliseconds)**
 
 This call modifies the core1 copy of the RAM variable value *servo_update_interval_us*, which sets the period of the main servo loop, $dt_c$, in microseconds.
 
 This executive call accepts a single supporting argument which is an integer corresponding to the desired servo loop interval in decimilliseconds (tenths of a millisecond).
 
-After receiving this call, if the argument differs from the core1 copy of the *servo_update_interval_us* RAM Variable, core1 updates it's own copy of *servo_update_interval_us*  to the input supporting argument.
+After receiving this call, if the argument differs from the core1 copy of the *servo_update_interval_us* RAM Variable, core1 updates its own copy of *servo_update_interval_us*  to the input supporting argument.
 
-### **Executive Call 8: Set/Get Desired State Variable Update Interval Multiplier**
+### **Executive Call 8: Set Desired State Variable Update Interval Multiplier**
 
-This call modifies the RAM variable value *desired_state_update_interval_multiplier*, which sets the number of main servo loops that are called before the next desired state is removed from the Desired State Variable Queue.
+This call modifies the core1 copy of the RAM variable value *desired_state_update_interval_multiplier*, which sets the number of main servo loops that are called before the next desired state is removed from the Desired State Variable Queue.
 
-This executive call accepts a single supporting argument which is the desired number of main servo loops to be called before the next state variable is removed from the Desired State Variable Queue. The below example sets the *desired_state_update_interval_multiplier* to 1000, which if the main servo loop interval was 1 millisecond, would correspond to a 1 second update update interval between removal of desired state variables from the Desired State Variable Queue.
+This executive call accepts a single supporting argument which is the desired number of main servo loops to be called before the next state variable is removed from the Desired State Variable Queue.
 
-    8 1000
+After receiving this call, if the argument differs from the core1 copy of the *desired_state_update_interval_multiplier* RAM Variable, the core1 RAM variable copy of *desired_state_update_interval_multiplier* is modified to the input supporting argument. 
 
-After receiving this call, if the argument differs from the core0 copy of the *desired_state_update_interval_multiplier* RAM Variable, the following occur:
-* The core0 RAM variable copy of *desired_state_update_interval_multiplier* is modified to the input supporting argument
-* Core1 is instructed to end its servo loop
-* Core1 updates its own internal copy of the *desired_state_update_interval_multiplier* RAM Variable.
-* If *servo_enable* is $1$, core1 starts its servo loop. 
+### **Executive Call 9: Set Motion Control Mode**
 
-If the supporting argument is $-1$, then the *desired_state_update_interval_multiplier* is queried instead of being set and the following is returned:
+This call modifies the core1 copy of the RAM variable value *control_mode*, which determines the state variable to be controlled.
 
-    DESIRED_STATE_UPDATE_INTERVAL_MULTIPLIER X \n
+This executive call accepts a single supporting argument which is the desired control mode.
 
-where $X$ is the value of *desired_state_update_interval_multiplier*.
-
-If the debug flag for this executive call is set to 1
-
-    DESIRED_STATE_UPDATE_INTERVAL SET TO X \n
-
-will be returned indicating that the desired state update interval multiplier has been set to $X$.
-
-### **Executive Call 9: Set/Get Motion Control Mode**
-
-This call modifies the RAM variable value *control_mode*, which determines the state variable to be controlled.
-
-This executive call accepts a single supporting argument which is the desired control mode. The below example sets the *control_mode* to 1 (Absolute Position Mode, Counts):
-
-    9 1
-
-After receiving this call, if the argument differs from the core0 copy of the *control_mode* RAM Variable, the following occur:
-* The core0 RAM variable copy of *control_mode* is modified to the input supporting argument
-* Core1 is instructed to end its servo loop
-* Core1 updates its own internal copy of the *control_mode* RAM Variable.
-* The Desired State Variable Queue is purged and emptied.
-* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
-
-If the supporting argument is $-1$, then the *control_mode* is queried instead of being set and the following is returned:
-
-    CONTROL_MODE X \n
-
-where $X$ is the value of *control_mode*.
-
-If the debug flag for this executive call is set to 1
-
-    CONTROL MODE SET TO X \n
-
-will be returned indicating that the control mode has been set to $X$.
+After receiving this call, if the argument differs from the core1 copy of the *control_mode* RAM Variable, the core1 RAM variable copy of *control_mode* is modified to the input supporting argument.
 
 The following control modes are available:
 
@@ -169,98 +132,30 @@ The following control modes are available:
 #### **Absolute Position Mode, Counts**
 
 In the counts absolute position mode, the Desired State Variable Queue is assumed to be filled with axis positions in counts, corresponding to the counts of the quadrature encoder on the motor.
-
-The desired and actual counts is stored in a 32 bit signed integer. The maximum storable actual and desired counts are $\pm 2,147,483,647$. At a motor speed of 5000RPM with a 4000 counts per revolution quadrature encoder, this corresponds to 107 minutes of continuous revolution before rolling over. Rollover behavior is not handled. If very long durations of continuous motion are needed, the absolute velocity mode is likely a more appropriate candidate for the application.
  
 #### **Absolute Velocity Mode, Counts**
 
 In the counts absolute velocity mode, the Desired State Variable Queue is assumed to be filled with axis velocities in counts/second, corresponding to the counts of the quadrature encoder on the motor.
 
-In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds. Because of this, any absolute position information is very likely to be inaccurate. 
+In velocity control mode, the hardware quadrature counter is reset to $0$ every $60$ seconds.
 
-### **Executive Call 10: Set/Get Proportional Gain**
+### **Executive Call 10: Set Proportional Gain**
 
-This call modifies the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller.
+This call modifies the core1 copy of the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller.
 
-After receiving this call, if the argument differs from the core0 copy of the *proportional_gain* RAM Variable, the following occur:
-* The core0 RAM variable copy of *proportional_gain* is modified to the input supporting argument
-* Core1 is instructed to end its servo loop
-* Core1 updates its own internal copy of the *proportional_gain* RAM Variable.
-* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
+After receiving this call, if the argument differs from the core1 copy of the core1 copy of the  *proportional_gain* RAM Variable, the core1 RAM variable copy of *proportional_gain* is modified to the input supporting argument.
 
-This executive call accepts a single supporting argument which is the desired proportional gain. The below example sets the *proportional_gain* to 100:
+### **Executive Call 11: Set Derivative Gain**
 
-    10 100
+This call modifies the core1 copy of the RAM variable value *derivative_gain*, which corresponds to the derivative gain of the controller.
 
-The proportional gain corresponds to $\frac{millivolts\ to\ motor}{count\ of\ error}$.
+After receiving this call, if the argument differs from the core1 copy of the core1 copy of the  * derivative_gain* RAM Variable, the core1 RAM variable copy of * derivative_gain* is modified to the input supporting argument.
 
-If the supporting argument is $-1$, then the *proportional_gain* is queried instead of being set and the following is returned:
+### **Executive Call 12: Set Integral Gain**
 
-    PROPORTIONAL_GAIN X \n
+This call modifies the core1 copy of the RAM variable value *integral_gain*, which corresponds to the integral gain of the controller.
 
-where $X$ is the value of *proportional_gain*.
-
-If the debug flag for this executive call is set to 1
-
-    PROPORTIONAL_GAIN SET TO X \n
-
-will be returned indicating that the proportional gain has been set to $X$.
-
-### **Executive Call 11: Set/Get Derivative Gain**
-
-This call modifies the RAM variable value *derivative_gain*, which corresponds to the proportional gain of the controller.
-
-After receiving this call, if the argument differs from the core0 copy of the *derivative_gain* RAM Variable, the following occur:
-* The core0 RAM variable copy of *derivative_gain* is modified to the input supporting argument
-* Core1 is instructed to end its servo loop
-* Core1 updates its own internal copy of the *derivative_gain* RAM Variable.
-* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
-
-This executive call accepts a single supporting argument which is the desired derivative gain. The below example sets the *derivative_gain* to 100:
-
-    11 100
-
-The derivative gain corresponds to $\frac{millivolts\ to\ motor}{(\frac{count\ of\ error}{second})}$.
-
-If the supporting argument is $-1$, then the *derivative_gain* is queried instead of being set and the following is returned:
-
-    DERIVATIVE_GAIN X \n
-
-where $X$ is the value of *derivative_gain*.
-
-If the debug flag for this executive call is set to 1
-
-    DERIVATIVE_GAIN SET TO X \n
-
-will be returned indicating that the derivative gain has been set to $X$.
-
-### **Executive Call 12: Set/Get Integral Gain**
-
-This call modifies the RAM variable value *integral_gain*, which corresponds to the integral gain of the controller.
-
-After receiving this call, if the argument differs from the core0 copy of the *integral_gain* RAM Variable, the following occur:
-* The core0 RAM variable copy of *integral_gain* is modified to the input supporting argument
-* Core1 is instructed to end its servo loop
-* Core1 updates its own internal copy of the *integral_gain* RAM Variable.
-* If *servo_enable* is $1$, core1 is instructed to start its servo loop.
-
-This executive call accepts a single supporting argument which is the desired integral gain. The below example sets the *integral_gain* to 100:
-
-    12 100
-
-The integral gain corresponds to $\frac{millivolts\ to\ motor}{\int{(counts\ of\ error)\ dt_c}}$.
-
-If the supporting argument is $-1$, then the *integral_gain* is queried instead of being set and the following is returned:
-
-    INTEGRAL_GAIN X \n
-
-where $X$ is the value of *integral_gain*.
-
-If the debug flag for this executive call is set to 1
-
-    INTEGRAL_GAIN SET TO X \n
-
-will be returned indicating that the integral gain has been set to $X$.
+After receiving this call, if the argument differs from the core1 copy of the core1 copy of the  * integral_gain* RAM Variable, the core1 RAM variable copy of * integral_gain* is modified to the input supporting argument.
 
 ### **Executive Calls 13-15: RESERVED**
 
