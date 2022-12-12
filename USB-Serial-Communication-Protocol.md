@@ -88,7 +88,15 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 39: Set Multiple Debug Flags](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
 
-[Executive Call 40: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
+[Executive Call 40: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-40-setget-error-voltage-limit)
+
+[Executive Call 41: Set/Get Error Counts Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-41-setget-error-counts-limit)
+
+[Executive Call 42: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-42-setget-error-counts-limit-in-axis-output-units)
+
+[Executive Call 43: Set/Get Error Counts Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-43-setget-error-counts-velocity-limit)
+
+[Executive Call 44: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-44-setget-error-counts-limit-in-axis-output-units)
 
 ## Executive Call Detailed Descriptions
 
@@ -1054,8 +1062,6 @@ If the debug flag for this executive call is set to 1, a set of debug statements
     EXEC_CALL X DEBUG_FLAG SET TO Y \n
 
 where $X$ is the executive call and $Y$ is the value the debug flag was set to.
-
-[Executive Call 40: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
 
 ### **Executive Call 40: Set/Get Error Voltage Limit**
 
