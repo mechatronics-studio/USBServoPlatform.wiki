@@ -84,6 +84,14 @@ Core1 does not directly interface with the USB Serial Port and therefore cannot 
 
 [Executive Call 38-39: RESERVED]()
 
+[Executive Call 40: Set Error Voltage Limit]()
+
+[Executive Call 41: Set Counts Error Limit]()
+
+[Executive Call 41: Set Counts Velocity Error Limit]()
+
+[Executive Call 43-44: RESERVED()
+
 ## Executive Call Detailed Descriptions
 
 ### **Executive Calls 0-5: RESERVED**
@@ -779,3 +787,27 @@ If the debug flag for this executive call is set to 1, a set of debug statements
     EXEC_CALL X DEBUG_FLAG SET TO Y \n
 
 where $X$ is the executive call and $Y$ is the value the debug flag was set to.
+
+### **Executive Call 40: Set Error Voltage Limit**
+
+This call modifies the core1 copy of the RAM variable *error_voltage_limit*, which sets the control voltage at which to halt the servo loop and respond with an error back to Core0.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the halting control voltage.
+
+After receiving this call, if the argument differs from the core1 copy of the *error_voltage_limit* RAM Variable, core1 updates its own copy of *error_voltage_limit*  to the input supporting argument.
+
+### **Executive Call 41: Set Counts Error Limit**
+
+This call modifies the core1 copy of the RAM variable *error_counts_limit*, which sets the counts error at which to halt the servo loop and respond with an error back to Core0. This error limit is only applicable when the desired state variable is counts.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the halting counts error.
+
+After receiving this call, if the argument differs from the core1 copy of the *error_counts_limit* RAM Variable, core1 updates its own copy of *error_counts_limit* to the input supporting argument.
+
+### **Executive Call 42: Set Counts Velocity Error Limit**
+
+This call modifies the core1 copy of the RAM variable *error_counts_velocity_limit*, which sets the counts velocity error at which to halt the servo loop and respond with an error back to Core0.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the halting counts velocity error.
+
+After receiving this call, if the argument differs from the core1 copy of the *error_counts_velocity_limit* RAM Variable, core1 updates its own copy of *error_counts_velocity_limit*  to the input supporting argument.
