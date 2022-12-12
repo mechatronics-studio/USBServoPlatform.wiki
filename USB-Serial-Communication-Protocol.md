@@ -437,7 +437,7 @@ These executive calls currently do nothing. No supporting arguments are permitte
 
 where $X$ identifies the invalid executive call that was sent.
 
-### **Executive Calls 16: Deadhead Home Servo**
+### **Executive Call 16: Deadhead Home Servo**
 
 This executive call is used to calibrate the zero position of the quadrature encoder at the physical end of travel of the servo axis.
 
