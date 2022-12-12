@@ -88,6 +88,8 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 39: Set Multiple Debug Flags](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
 
+[Executive Call 40: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
+
 ## Executive Call Detailed Descriptions
 
 ### **Executive Call 0: Add Single Integers to the Desired State Variable Queue**
@@ -1052,3 +1054,157 @@ If the debug flag for this executive call is set to 1, a set of debug statements
     EXEC_CALL X DEBUG_FLAG SET TO Y \n
 
 where $X$ is the executive call and $Y$ is the value the debug flag was set to.
+
+[Executive Call 40: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
+
+### **Executive Call 40: Set/Get Error Voltage Limit**
+
+This call modifies the RAM variable value *error_voltage_limit*, which corresponds to the control voltage at which the servo will halt and throw an error.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the control voltage at which an error should be thrown. The below example sets the *error_voltage_limit* to 24V:
+
+    31 24000
+
+Negative values are not permitted and are automatically negated so they are positive. If no voltage limit is desired (typical for coarse position control where the control voltage is regularly 100% of the available motor control voltage), it should be set to a very large number (like 999999).
+
+After receiving this call, if the argument differs from the core0 copy of the *error_voltage_limit* RAM Variable, the following occur:
+* The core0 RAM variable copy of *error_voltage_limit* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *error_voltage_limit* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
+
+If the supporting argument is $-1$, then the *error_voltage_limit* is queried instead of being set and the following is returned:
+
+    ERROR_VOLTAGE_LIMIT X \n
+
+where $X$ is the value of *error_voltage_limit*.
+
+If the debug flag for this executive call is set to 1
+
+    ERROR_VOLTAGE_LIMIT SET TO X \n
+
+will be returned indicating that the gear ratio has been set to $X$.
+
+### **Executive Call 41: Set/Get Error Counts Limit**
+
+This call modifies the RAM variable value *error_counts_limit*, which corresponds to the counts error at which the servo will halt and throw an error. This error limit only applies in positional control modes.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the counts at which an error should be thrown. The below example sets the *error_counts_limit* to 100:
+
+    31 100
+
+Negative values are not permitted and are automatically negated so they are positive. If no counts error limit is desired (typical for large position changes between desired state variables), it should be set to a very large number (like 999999999).
+
+After receiving this call, if the argument differs from the core0 copy of the *error_counts_limit* RAM Variable, the following occur:
+* The core0 RAM variable copy of *error_counts_limit* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *error_counts_limit* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
+
+If the supporting argument is $-1$, then the *error_counts_limit* is queried instead of being set and the following is returned:
+
+    ERROR_COUNTS_LIMIT X \n
+
+where $X$ is the value of *error_counts_limit*.
+
+If the debug flag for this executive call is set to 1
+
+    ERROR_COUNTS_LIMIT SET TO X \n
+
+will be returned indicating that the counts error limit has been set to $X$.
+
+### **Executive Call 42: Set/Get Error Counts Limit in Axis Output Units**
+
+This call modifies the RAM variable value *error_counts_limit*, which corresponds to the counts error at which the servo will halt and throw an error. This error limit only applies in positional control modes.
+
+This executive call accepts a single supporting argument which is a floating point number corresponding to the axis output units error at which an error should be thrown. The supporting argument is multiplied by the *gear_ratio* to convert it to counts and then placed into the *error_counts_limit*. RAM Variable. The below example sets the *error_counts_limit* to 1.34 axis output units:
+
+    31 1.34
+
+Negative values are not permitted and are automatically negated so they are positive.
+
+After receiving this call, if the argument differs from the core0 copy of the *error_counts_limit* RAM Variable, the following occur:
+* The core0 RAM variable copy of *error_counts_limit* is modified to the input supporting argument multiplied by the *gear_ratio* RAM Variable.
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *error_counts_limit* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
+
+If the supporting argument is $-1$, then the *error_counts_limit* is queried in axis output units instead of being set and the following is returned:
+
+    ERROR_AXIS_OUTPUT_UNITS_LIMIT X \n
+
+where $X$ is the value of *error_counts_limit* divided by the *GEAR_RATIO* RAM Variable.
+
+If the debug flag for this executive call is set to 1
+
+    ERROR_AXIS_OUTPUT_UNITS_LIMIT SET TO X \n
+
+will be returned indicating that the error limit has been set to $X$ in axis output units.
+
+If the debug flag for this executive call is set to 2
+
+    ERROR_LIMIT SET TO X Z \n
+
+will be returned indicating that the error limit $X$ in axis output units was multiplied by the gear ratio to obtain $Z$ which was set as the *error_counts_limit*.
+
+### **Executive Call 43: Set/Get Error Counts Velocity Limit**
+
+This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
+
+This executive call accepts a single supporting argument which is an integer corresponding to the counts velocity error at which an error should be thrown. The below example sets the *error_counts_velocity_limit* to 10:
+
+    31 10
+
+Negative values are not permitted and are automatically negated so they are positive. If no counts velocity error limit is desired (typical for large velocity changes between desired state variables), it should be set to a very large number (like 999999999).
+
+After receiving this call, if the argument differs from the core0 copy of the *error_counts_velocity_limit* RAM Variable, the following occur:
+* The core0 RAM variable copy of *error_counts_velocity_limit* is modified to the input supporting argument
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *error_counts_velocity_limit* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
+
+If the supporting argument is $-1$, then the *error_counts_velocity_limit* is queried instead of being set and the following is returned:
+
+    ERROR_COUNTS_VELOCITY_LIMIT X \n
+
+where $X$ is the value of *error_counts_velocity_limit*.
+
+If the debug flag for this executive call is set to 1
+
+    ERROR_COUNTS_VELOCITY_LIMIT SET TO X \n
+
+will be returned indicating that the counts velocity error limit has been set to $X$.
+
+### **Executive Call 44: Set/Get Error Counts Limit in Axis Output Units**
+
+This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
+
+This executive call accepts a single supporting argument which is a floating point number corresponding to the axis output units velocity error at which an error should be thrown. The supporting argument is multiplied by the *gear_ratio* to convert it to counts and then placed into the *error_counts_velocity_limit* RAM Variable. The below example sets the *error_counts_velocity_limit* to 1.34 axis output units:
+
+    31 1.34
+
+Negative values are not permitted and are automatically negated so they are positive.
+
+After receiving this call, if the argument differs from the core0 copy of the *error_counts_velocity_limit* RAM Variable, the following occur:
+* The core0 RAM variable copy of *error_counts_velocity_limit* is modified to the input supporting argument multiplied by the *gear_ratio* RAM Variable.
+* Core1 is instructed to end its servo loop
+* Core1 updates its own internal copy of the *error_counts_velocity_limit* RAM Variable.
+* If *servo_enable* is $1$, core1 starts its servo loop. 
+
+If the supporting argument is $-1$, then the *error_counts_velocity_limit* is queried in axis output units instead of being set and the following is returned:
+
+    ERROR_AXIS_OUTPUT_UNITS_VELOCITY_LIMIT X \n
+
+where $X$ is the value of *error_counts_velocity_limit* divided by the *GEAR_RATIO* RAM Variable.
+
+If the debug flag for this executive call is set to 1
+
+    ERROR_AXIS_OUTPUT_UNITS_VELOCITY_LIMIT SET TO X \n
+
+will be returned indicating that the error velocity limit has been set to $X$ in axis output units.
+
+If the debug flag for this executive call is set to 2
+
+    ERROR_LIMIT SET TO X Z \n
+
+will be returned indicating that the error velocity limit $X$ in axis output units was multiplied by the gear ratio to obtain $Z$ which was set as the *error_counts_velocity_limit*.
