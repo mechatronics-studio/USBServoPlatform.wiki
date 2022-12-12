@@ -90,7 +90,7 @@ Core1 does not directly interface with the USB Serial Port and therefore cannot 
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
-where $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
+$0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
 ### **Executive Call 6: Set Servo Enable**
 
@@ -159,13 +159,12 @@ After receiving this call, if the argument differs from the core1 copy of the co
 
 ### **Executive Calls 13-15: RESERVED**
 
-These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause the device to return:
 
-    EX Executive Call Not Valid
+These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
-where $X$ identifies the invalid executive call that was sent.
+$0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Calls 16: Deadhead Home Servo**
+### **Executive Call 16: Deadhead Home Servo**
 
 This executive call is used to calibrate the zero position of the quadrature encoder at the physical end of travel of the servo axis.
 
