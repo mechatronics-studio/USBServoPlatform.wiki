@@ -829,29 +829,29 @@ would be returned.
 
 ### **Executive Call 31: Set/Get Static motor Power Supply Voltage**
 
-This call modifies the RAM variable value *static_motor_power_supply_voltage*, which corresponds to fixing the motor power supply voltage to a pre-defined value rather than using the on-board voltage measurement circuit.
+This call modifies the RAM variable value *static_motor_power_supply_voltage_mv*, which corresponds to fixing the motor power supply voltage to a pre-defined value rather than using the on-board voltage measurement circuit.
 
-This executive call accepts a single supporting argument which is an integer corresponding to the motor power supply voltage in millivolts. The below example sets the *static_motor_power_supply_voltage* to 24V:
+This executive call accepts a single supporting argument which is an integer corresponding to the motor power supply voltage in millivolts. The below example sets the *static_motor_power_supply_voltage_mv* to 24V:
 
     31 24000
 
 If this variable is set to a positive number, it is used in place of the on-board voltage measurement circuit. If this variable is set to a negative number it is ignored.
 
-After receiving this call, if the argument differs from the core0 copy of the *static_motor_power_supply_voltage* RAM Variable, the following occur:
-* The core0 RAM variable copy of *static_motor_power_supply_voltage* is modified to the input supporting argument
+After receiving this call, if the argument differs from the core0 copy of the *static_motor_power_supply_voltage_mv* RAM Variable, the following occur:
+* The core0 RAM variable copy of *static_motor_power_supply_voltage_mv* is modified to the input supporting argument
 * Core1 is instructed to end its servo loop
-* Core1 updates its own internal copy of the *static_motor_power_supply_voltage* RAM Variable.
+* Core1 updates its own internal copy of the *static_motor_power_supply_voltage_mv* RAM Variable.
 * If *servo_enable* is $1$, core1 starts its servo loop. 
 
-If the supporting argument is $-1$, then the *static_motor_power_supply_voltage* is queried instead of being set and the following is returned:
+If the supporting argument is $-1$, then the *static_motor_power_supply_voltage_mv* is queried instead of being set and the following is returned:
 
-    STATIC_MOTOR_POWER_SUPPLY_VOLTAGE X \n
+    STATIC_MOTOR_POWER_SUPPLY_VOLTAGE_MV X \n
 
-where $X$ is the value of *static_motor_power_supply_voltage*.
+where $X$ is the value of *static_motor_power_supply_voltage_mv*.
 
 If the debug flag for this executive call is set to 1
 
-    STATIC_MOTOR_POWER_SUPPLY_VOLTAGE SET TO X \n
+    STATIC_MOTOR_POWER_SUPPLY_VOLTAGE_MV SET TO X \n
 
 will be returned indicating that the gear ratio has been set to $X$.
 
