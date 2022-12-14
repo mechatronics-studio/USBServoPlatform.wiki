@@ -99,7 +99,7 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 42: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-42-reserved)
 
-[Executive Call 43: Set Counts Velocity Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-42-set-counts-velocity-error-limit)
+[Executive Call 43: Set Counts Velocity Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-43-set-counts-velocity-error-limit)
 
 [Executive Call 44: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-44-reserved)
 
