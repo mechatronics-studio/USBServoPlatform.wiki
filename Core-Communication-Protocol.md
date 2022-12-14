@@ -14,7 +14,16 @@ Desired State Variables are transferred to Core1 via the Desired State Variable 
 
 ## Reporting Telemetry from Core1
 
-Servo state information, also called telemetry, is transferred from Core1 to Core0 via the Telemetry Queue. At an interval specified by the 
+Servo state information, also called telemetry, is transferred from Core1 to Core0 via the Telemetry Queue. At an interval specified by the *servo_update_interval_us* and the *telemetry_reporting_interval_multiplier* RAM Variables, Core1 places a set of state variables corresponding to the current time into the Telemetry Queue. Core0 polls the telemetry queue and when it contains a set of data, transmits the telemetry via USB back to the host.
+
+The following information is always placed into the Telemetry Queue:
+* Time since servo was enabled (decimilliseconds)
+* Desired state variable 
+* Actual state variable
+* Motor Supply Voltage
+* Control Effort (millivolts) 
+
+The telemetry information communicated by Core0 back to the host is set by the *telemetry_reporting_mode* RAM Variable.
 
 ## Core General Communication Transmission and Response Protocol
 
