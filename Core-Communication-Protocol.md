@@ -63,7 +63,7 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 21: Enable Simulated Servo](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-21-enable-simulated-servo)
 
-[Executive Call 22: Set Simulated Servo Update Interval](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-22-setget-simulated-servo-update-interval)
+[Executive Call 22: Set Simulated Servo Update Interval](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-22-set-simulated-servo-update-interval)
 
 [Executive Call 23: Set Simulated Motor Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-23-setget-simulated-motor-voltage)
 
