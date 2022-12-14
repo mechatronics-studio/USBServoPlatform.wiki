@@ -22,6 +22,7 @@ The following information is always placed into the Telemetry Queue:
 * Actual state variable
 * Motor Supply Voltage
 * Control Effort (millivolts) 
+* Error Status (0 if no error, otherwise contains a number corresponding to the executive call that sets the limits of the servo error that occurred).
 
 The telemetry information communicated by Core0 back to the host is set by the *telemetry_reporting_mode* RAM Variable.
 
