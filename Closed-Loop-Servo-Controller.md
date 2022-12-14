@@ -77,3 +77,5 @@ $$F_{pw} = \frac{V_{fwd}}{V_{mps}}(65,536)$$
 All the necessary prerequisites are in place to implement computed torque control (feed forward) but these features are not yet implemented.
 
 ## Servo Error Out
+
+If the servo voltage exceeds the value specified by *error_voltage_limit* or if the error exceeds *error_counts_limit* (in position mode) or *error_counts_velocity_limit* (in velocity mode), the servo loop will halt and the error will be transmitted to core0 via the telemetry queue. 
