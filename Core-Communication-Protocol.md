@@ -59,21 +59,21 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 12: Set Integral Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-12-set-integral-gain)
 
-[Executive Call 13-20: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-13-15-reserved)
+[Executive Call 13-20: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-13-20-reserved)
 
-[Executive Call 21: Enable Simulated Servo]()
+[Executive Call 21: Enable Simulated Servo](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-21-enable-simulated-servo)
 
-[Executive Call 22: Set Simulated Servo Update Interval]()
+[Executive Call 22: Set Simulated Servo Update Interval](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-22-setget-simulated-servo-update-interval)
 
-[Executive Call 23: Set Simulated Motor Voltage]()
+[Executive Call 23: Set Simulated Motor Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-23-setget-simulated-motor-voltage)
 
-[Executive Call 24: Set Simulated Servo Torque Constant]()
+[Executive Call 24: Set Simulated Servo Torque Constant](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-24-change-simulated-servo-torque-constant)
 
-[Executive Call 25: Set Simulated Servo Winding Resistance]()
+[Executive Call 25: Set Simulated Servo Winding Resistance](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-25-change-simulated-servo-winding-resistance)
 
-[Executive Call 26: Set Simulated Servo Counts Per Revolution]()
+[Executive Call 26: Set Simulated Servo Counts Per Revolution](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-26-change-simulated-servo-counts-per-revolution)
 
-[Executive Call 27: Set Simulated Servo Inertia]()
+[Executive Call 27: Set Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-27-change-simulated-servo-inertia)
 
 [Executive Call 28-29: RESERVED]()
 
