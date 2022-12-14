@@ -65,15 +65,15 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 22: Set Simulated Servo Update Interval](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-22-set-simulated-servo-update-interval)
 
-[Executive Call 23: Set Simulated Motor Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-23-setget-simulated-motor-voltage)
+[Executive Call 23: Set Simulated Motor Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-23-set-simulated-motor-voltage)
 
-[Executive Call 24: Set Simulated Servo Torque Constant](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-24-change-simulated-servo-torque-constant)
+[Executive Call 24: Set Simulated Servo Torque Constant](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-24-set-simulated-servo-torque-constant)
 
-[Executive Call 25: Set Simulated Servo Winding Resistance](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-25-change-simulated-servo-winding-resistance)
+[Executive Call 25: Set Simulated Servo Winding Resistance](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-25-set-simulated-servo-winding-resistance)
 
-[Executive Call 26: Set Simulated Servo Counts Per Revolution](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-26-change-simulated-servo-counts-per-revolution)
+[Executive Call 26: Set Simulated Servo Counts Per Revolution](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-26-set-simulated-servo-counts-per-revolution)
 
-[Executive Call 27: Set Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-27-change-simulated-servo-inertia)
+[Executive Call 27: Set Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-27-set-simulated-servo-inertia)
 
 [Executive Call 28-29: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-28-29-reserved)
 
@@ -87,9 +87,9 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 34-35: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-34-35-reserved)
 
-[Executive Call 36: Set Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-36-setget-telemetry-reporting-mode)
+[Executive Call 36: Set Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-36-set-telemetry-reporting-mode)
 
-[Executive Call 37: Set Set Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-37-setget-telemetry-reporting-interval-multiplier)
+[Executive Call 37: Set Set Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-37-set-telemetry-reporting-interval-multiplier)
 
 [Executive Call 38-39: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-38-39-reserved)
 
@@ -196,7 +196,7 @@ This call modifies the core1 copy of the RAM variable value *simulated_servo_vol
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_voltage_mv* RAM Variable, the core1 RAM variable copy of *simulated_servo_voltage_mv* is modified to the input supporting argument.
 
-### **Executive Call 24: Change Simulated Servo Torque Constant**
+### **Executive Call 24: Set Simulated Servo Torque Constant**
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_torque_constant_mNm_per_amp*, which corresponds to the simulated motor's torque constant.
 
@@ -204,7 +204,7 @@ This executive call's supporting argument is an integer corresponding to the sim
 
 After receiving this call, if the argument differs from the core1 copy of the core1 copy of the *simulated_servo_torque_constant_mNm_per_amp* RAM Variable, the core1 RAM variable copy of *simulated_servo_torque_constant_mNm_per_amp* is modified to the input supporting argument.
 
-### **Executive Call 25: Change Simulated Servo Winding Resistance**
+### **Executive Call 25: Set Simulated Servo Winding Resistance**
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_winding_resistance_ohms*, which corresponds to the simulated motor's winding resistance.
 
@@ -212,13 +212,13 @@ This executive call's supporting argument is an integer corresponding to the sim
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_winding_resistance_ohms* RAM Variable, the core1 RAM variable copy of *simulated_servo_winding_resistance_ohms* is modified to the input supporting argument.
 
-### **Executive Call 26: Change Simulated Servo Counts Per Revolution**
+### **Executive Call 26: Set Simulated Servo Counts Per Revolution**
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_counts_per_revolution*, which corresponds to the simulated servo motor's encoder count density.
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_counts_per_revolution* RAM Variable, the core1 RAM variable copy of *simulated_servo_counts_per_revolution* is modified to the input supporting argument.
 
-### **Executive Call 27: Change Simulated Servo Inertia**
+### **Executive Call 27: Set Simulated Servo Inertia**
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_inertia_kg_m2*, which corresponds to the simulated servo motor's encoder count density.
 
@@ -268,7 +268,7 @@ These executive calls currently do nothing. No supporting arguments are permitte
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 36: Set/Get Telemetry Reporting Mode**
+### **Executive Call 36: Set Telemetry Reporting Mode**
 
 This call modifies the core1 copy of the RAM Variable *telemetry_reporting_mode*, which determines the structured output returned for the purposes of tuning the controller and verifying axis output.
 
@@ -286,7 +286,7 @@ Any telemetry mode other than 1, 2, or 3 is equivalent to 0.
 
 After receiving this call, if the argument differs from the core1 copy of the core1 copy of the *telemetry_reporting_mode* RAM Variable, the core1 RAM variable copy of *telemetry_reporting_mode* is modified to the input supporting argument.
 
-### **Executive Call 37: Set/Get Telemetry Reporting Interval Multiplier**
+### **Executive Call 37: Set Telemetry Reporting Interval Multiplier**
 
 This call modifies the core1 copy of the RAM Variable *telemetry_reporting_interval_multiplier*, which corresponds to the number of servo loops between each telemetry report back to core0. the Telemetry Reporting Interval Multiplier.
 
