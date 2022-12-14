@@ -59,9 +59,7 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 12: Set Integral Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-12-set-integral-gain)
 
-[Executive Call 13-15: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-13-15-reserved)
-
-[Executive Call 16-20: RESERVED]()
+[Executive Call 13-20: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-13-15-reserved)
 
 [Executive Call 21: Enable Simulated Servo]()
 
@@ -176,145 +174,11 @@ This call modifies the core1 copy of the RAM variable value *integral_gain*, whi
 
 After receiving this call, if the argument differs from the core1 copy of the core1 copy of the  * integral_gain* RAM Variable, the core1 RAM variable copy of * integral_gain* is modified to the input supporting argument.
 
-### **Executive Calls 13-15: RESERVED**
-
+### **Executive Calls 13-20: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
-
-### **Executive Call 16: Deadhead Home Servo**
-
-This executive call is used to calibrate the zero position of the quadrature encoder at the physical end of travel of the servo axis.
-
-This executive call accepts a single supporting argument which assigns which direction the axis should dead head ( $1$ for Forward, $-1$ for Reverse). The below example deadheads the servo in the forward direction:
-
-    16 1
-
-Any positive number is equivalent to $1$ and any negative number is equivalent to $-1$. A supporting argument of $0$ is ignored.
-
-After receiving this call, the following occur:
-* The servo loop is disabled
-* The Control Mode is modified to $2$ (Absolute Velocity Mode, Counts)
-* The Desired State Variable Queue is purged and emptied.
-* The servo loop is enabled
-* The Deadhead Home Velocity RAM Variable is inserted into the Desired State Variable Queue
-* Either of the two conditions listed below complete the homing process:
-    - The axis hits a physical stop, stopping motion and causing the control voltage to increase until it meets the Deadhead Home Voltage Limit RAM Variable.
-    - A duration equal to the Deadhead Home Timeout passes.
-* The servo loop is disabled. A zero is inserted into the Desired State Variable Queue. The quadrature counter is reset. 
-* The control_mode is reset to its value before deadhead homing.
-* The servo_enable is reset to its value before deadhead homing.
-
-If the debug flag for this executive call is set to 1
-
-    DEADHEAD HOME ENDSTOP \n
-
-will be returned if the home was completed due to the control motor voltage exceeding *deadhead_home_voltage_limit* or
-
-    DEADHEAD HOME TIMEOUT \n
-
-if the home was completed after a duration of *deadhead_home_timeout*.
-
-### **Executive Calls 17: Set/Get Deadhead Home Voltage Limit**
-
-This call modifies the RAM variable value *deadhead_home_voltage_limit*, which corresponds to the voltage threshold at which the homing sequence is complete.
-
-After receiving this call, if the argument differs from the core0 copy of the *deadhead_home_voltage_limit* RAM Variable, the core0 RAM variable copy of *deadhead_home_voltage_limit* is modified to the input supporting argument.
-
-This executive call accepts a single supporting argument which is the desired deadhead home voltage limit in millivolts. The below example sets the *deadhead_home_voltage_limit* to 10V:
-
-    17 10000
-
-If the supporting argument is $-1$, then the *deadhead_home_voltage_limit* is queried instead of being set and the following is returned:
-
-    DEADHEAD_HOME_VOLTAGE_LIMIT X \n
-
-where $X$ is the value of *deadhead_home_voltage_limit*.
-
-If the debug flag for this executive call is set to 1
-
-    DEADHEAD_HOME_VOLTAGE_LIMIT SET TO X \n
-
-will be returned indicating that the deadhead home voltage limit has been set to $X$.
-
-### **Executive Calls 18: Set/Get Deadhead Home Timeout**
-
-This call modifies the RAM variable value *deadhead_home_timeout*, which corresponds to the duration after which the homing sequence is complete.
-
-After receiving this call, if the argument differs from the core0 copy of the *deadhead_home_timeout* RAM Variable, the core0 RAM variable copy of *deadhead_home_timeout* is modified to the input supporting argument.
-
-This executive call accepts a single supporting argument which is the desired deadhead home timeout period limit in seconds. The below example sets the *deadhead_home_timeout* to 10 seconds:
-
-    18 10
-
-If the supporting argument is $-1$, then the *deadhead_home_timeout* is queried instead of being set and the following is returned:
-
-    DEADHEAD_HOME_TIMEOUT X \n
-
-where $X$ is the value of *deadhead_home_timeout*.
-
-If the debug flag for this executive call is set to 1
-
-    DEADHEAD_HOME_TIMEOUT SET TO X \n
-
-will be returned indicating that the deadhead home timeout period has been set to $X$.
-
-### **Executive Calls 19: Set/Get Deadhead Home Velocity**
-
-This call modifies the RAM variable value *deadhead_home_velocity*, which corresponds to the speed at which deadhead homing is performed.
-
-After receiving this call, if the argument differs from the core0 copy of the *deadhead_home_velocity* RAM Variable, the core0 RAM variable copy of *deadhead_home_velocity* is modified to the input supporting argument.
-
-This executive call accepts a single supporting argument which is the desired deadhead home velocity in counts/seconds. The below example sets the *deadhead_home_velocity* to 400 counts per second:
-
-    19 400
-
-If the supporting argument is $-1$, then the *deadhead_home_velocity* is queried instead of being set and the following is returned:
-
-    DEADHEAD_HOME_VELOCITY X \n
-
-where $X$ is the value of *deadhead_home_timeout*.
-
-If the debug flag for this executive call is set to 1
-
-    DEADHEAD_HOME_VELOCITY SET TO X \n
-
-will be returned indicating that the deadhead home velocity has been set to $X$.
-
-### **Executive Calls 20: Set/Get Deadhead Home Velocity in Axis Output Units**
-
-This call modifies the RAM variable value *deadhead_home_velocity*, which corresponds to the speed at which deadhead homing is performed.
-
-After receiving this call, the supporting argument is multiplied by the *gear_ratio* RAM Variable and if the argument differs from the core0 copy of the *deadhead_home_velocity* RAM Variable, the core0 RAM variable copy of *deadhead_home_velocity* is modified to the input supporting argument multiplied by the *gear_ratio* RAM Variable.
-
-This executive call accepts a single supporting floating point argument which is the desired deadhead home velocity in axis_output_units per second. If the axis output units were inches, the below example sets the *deadhead_home_velocity* to 3.2 inches per second:
-
-    20 3.2
-
-If the supporting argument is $-1$, then the *deadhead_home_velocity* in axis output units is queried instead of being set and the following is returned:
-
-    DEADHEAD_HOME_VELOCITY X \n
-
-where $X$ is the value of *deadhead_home_timeout* in axis_output_units per second.
-
-If the debug flag for this executive call is set to 1
-
-    DEADHEAD_HOME_VELOCITY SET TO X \n
-
-will be returned in axis_output_units per second indicating that the deadhead home velocity has been set to $X$.
-
-If the debug flag for this executive call is set to 2
-
-    DEADHEAD_HOME_VELOCITY SET TO X \n
-
-will be returned in counts per second indicating that the deadhead home velocity has been set to $X$.
-
-If the debug flag for this executive call is set to 3
-
-    DEADHEAD_HOME_VELOCITY SET TO X Z \n
-
-will be returned where X is deadhead home velocity in axis_output_units per second and Z is the deadhead home velocity in counts per second.
 
 ### **Executive Call 21: Enable Simulated Servo**
 
