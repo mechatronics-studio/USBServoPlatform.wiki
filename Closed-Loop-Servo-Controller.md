@@ -74,4 +74,6 @@ Note that the input to the motor driver is a pulse width fraction (between $0$ a
 
 $$F_{pw} = \frac{V_{fwd}}{V_{mps}}(65,536)$$
 
-All the necessary prerequisites are in place to implement computed torque control and feed forward but these features are not yet implemented.
+All the necessary prerequisites are in place to implement computed torque control (feed forward) but these features are not yet implemented.
+
+## Servo Error Out
