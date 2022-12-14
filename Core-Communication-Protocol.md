@@ -43,31 +43,25 @@ The general communication transmission and response protocol is used for the com
 
 ## Executive Call Table of Contents
 
-[Executive Call 0-5 RESERVED]()
+[Executive Call 0-5 RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-0-5-reserved)
 
-[Executive Call 6: Set Servo Enable]()
+[Executive Call 6: Set Servo Enable](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-6-set-servo-enable)
 
-[Executive Call 7: Set Servo Loop Interval]()
+[Executive Call 7: Set Servo Loop Interval](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-7-set-servo-loop-interval-decimilliseconds)
 
-[Executive Call 8: Set Desired State Variable Update Interval Multiplier]()
+[Executive Call 8: Set Desired State Variable Update Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-8-set-desired-state-variable-update-interval-multiplier)
 
-[Executive Call 9: Set Motion Control Mode]()
+[Executive Call 9: Set Motion Control Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-9-set-motion-control-mode)
 
-[Executive Call 10: Set Proportional Gain]()
+[Executive Call 10: Set Proportional Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-10-set-proportional-gain)
 
-[Executive Call 11: Set Derivative Gain]()
+[Executive Call 11: Set Derivative Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-11-set-derivative-gain)
 
-[Executive Call 12: Set Integral Gain]()
+[Executive Call 12: Set Integral Gain](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-12-set-integral-gain)
 
-[Executive Call 13-15: RESERVED]()
+[Executive Call 13-15: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-13-15-reserved)
 
-[Executive Call 16: Deadhead Home Servo Blocking]()
-
-[Executive Call 17: Set/Get Deadhead Home Voltage Limit]()
-
-[Executive Call 18: Set/Get Deadhead Home Timeout]()
-
-[Executive Call 19-20: RESERVED]()
+[Executive Call 16-20: RESERVED]()
 
 [Executive Call 21: Enable Simulated Servo]()
 
