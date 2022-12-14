@@ -14,15 +14,19 @@ Core1 does not directly interface with the USB Serial Port and therefore cannot 
 
 ## Core General Communication Transmission and Response Protocol
 
-* Commands are structured in two parts, an executive call followed by supporting inputs. All supporting inputs are integers.
+The general communication transmission and response protocol is used for the communication of general instructions from Core0 to Core1, primarily settings and configuration variables. 
+
+* Commands are structured in two parts, an executive call followed by a single supporting input, which is always an integer.
 
 * All executive calls are integers and interpreted in a switch/case jump table.
 
-* Executive call numbers are intended to parallel executive calls made over USB.
+* Executive call numbers are intended to parallel executive calls made over USB, mainly for code readability.
 
-* After carrying out each instruction sent by Core0, Core1 responds back with the executive call followed by a $1$, verifying that the call was received and executed.
+* After carrying out each instruction sent by Core0, Core1 responds back via the Core1 Response Queue with the executive call followed by a $1$, verifying that the call was received and executed.
 
 * All executive calls are processed and performed in the order they are received.
+
+* Executive calls are low priority, not real time, and do not interrupt Core1's function loops. Instead, Core1 polls this communication exchange when it is free of its other tasks.
 
 ## Executive Call Table of Contents
 
