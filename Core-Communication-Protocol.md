@@ -10,7 +10,11 @@ Core1 does not directly interface with the USB Serial Port and therefore cannot 
 
 ## Transferring Desired States to Core1
 
+Desired State Variables are transferred to Core1 via the Desired State Variable Queue. At an interval specified by the *servo_update_interval_us* and the *desired_state_update_interval_multiplier* RAM Variables, Core1 pops desired states off of the Desired State Variable Queue and places them into Core1's *desired_state_variable* RAM variable. If the Desired State Variable Queue is empty, Core1's *desired_state_variable* RAM variable is not modified.
+
 ## Reporting Telemetry from Core1
+
+Servo state information, also called telemetry, is transferred from Core1 to Core0 via the Telemetry Queue. At an interval specified by the 
 
 ## Core General Communication Transmission and Response Protocol
 
