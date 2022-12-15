@@ -23,3 +23,12 @@ Due to its speed, peripheral selection, affordability, availability, and accessi
 Core0 of the RP2040 is assigned to executive functions, namely USB Communication and trajectory planning. 
 
 Core1 of the RP2040 is assigned to updating the main servo control loop, solving a fixed time differential equation of a simulated servo motor, and passing servo control diagnostics data back to Core0.
+
+  - Schematics and Layout
+  - Motion Processor
+  - External Connections
+  - Motor Driver
+  - Voltage Measurement
+  - Quadrature Encoder
+  - Motor
+  - LED
