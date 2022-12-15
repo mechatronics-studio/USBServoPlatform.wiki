@@ -2,6 +2,14 @@
 * [Home][home]
 * [Theory of Operation][theory_of_operations]
 * [System Modules][system_modules]
+  - [Simulated Servo Motor][simulated_servo_motor]
+  - [USB Serial Communication Protocol][usb_communication_protocol]
+  - [Core Communication Protocol][core_communication_protocol]
+  - [Closed Loop Servo Controller][closed_loop_controller]
+  - [LED Status Indicator][led_status_indicator]
+  - Motor Source Voltage Measurement
+  - Quadrature Decoder
+  - Simple Trajectory Generator
 * [Hardware Overview][hardware_overview]
   - Schematics and Layout
   - Motion Processor
@@ -12,15 +20,6 @@
   - Motor
   - LED
 * [Memory Overview][memory_overview]
-* Firmware Modules
-  - [Simulated Servo Motor][simulated_servo_motor]
-  - [USB Serial Communication Protocol][usb_communication_protocol]
-  - [Core Communication Protocol][core_communication_protocol]
-  - [Closed Loop Servo Controller][closed_loop_controller]
-  - [LED Status Indicator][led_status_indicator]
-  - Motor Source Voltage Measurement
-  - Quadrature Decoder
-  - Simple Trajectory Generator
 * [FAQ][faq]
 
 [home]: https://github.com/mechatronics-studio/USBServoPlatform/wiki/Home
