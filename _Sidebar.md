@@ -10,7 +10,7 @@
   - Motor Source Voltage Measurement
   - Quadrature Decoder
   - Simple Trajectory Generator
-  - Simple Servo Interface
+  - RC Servo Interface
   - Step/Direction Interface
 * [Hardware Overview][hardware_overview]
 * [Memory Overview][memory_overview]
