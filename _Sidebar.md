@@ -11,14 +11,6 @@
   - Quadrature Decoder
   - Simple Trajectory Generator
 * [Hardware Overview][hardware_overview]
-  - Schematics and Layout
-  - Motion Processor
-  - External Connections
-  - Motor Driver
-  - Voltage Measurement
-  - Quadrature Encoder
-  - Motor
-  - LED
 * [Memory Overview][memory_overview]
 * [FAQ][faq]
 
