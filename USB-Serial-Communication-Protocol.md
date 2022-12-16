@@ -10,7 +10,9 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 * Each executive call has a corresponding debug flag RAM variable. Debug flag values other than $0$ cause a particular output to be returned from the core0 processor via USB when that executive call is sent to the device. Each executive call has it's own behavior for certain flag values and some executive calls might have multiple debug flags available. Any debug flag value which is not defined is equivalent to $0$. It is possible to set many debug flags (though only one per executive call), which will have the effect of clogging up the console with a lot of data. For clarity, only the debug flags that are needed should be enabled.
 
-* All executive calls are processed and performed in the order they are received. Most executive calls complete extremely quickly though some calls (like deadhead homing) can block for significant amounts of time (>100ms) and are denoted by a "Blocking" in the command name. 
+* All executive calls are processed and performed in the order they are received. Most executive calls complete extremely quickly though some calls (like deadhead homing) can block for significant amounts of time (>100ms) and are denoted by a "Blocking" in the command name.
+
+* Invalid numbers (ex. A float where an integer is expected or a random "A" in the middle of a number, like 104A32) are interpreted as 0. 
 
 ## Executive Call Table of Contents
 
