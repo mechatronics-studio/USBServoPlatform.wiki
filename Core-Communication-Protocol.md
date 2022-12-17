@@ -128,7 +128,7 @@ After receiving this call, if the argument differs from the core1 copy of the *s
 
 ### **Executive Call 8: Set Desired State Variable Update Interval Multiplier**
 
-This call modifies the core1 copy of the RAM variable value *desired_state_update_interval_multiplier*, which sets the number of main servo loops that are called before the next desired state is removed from the Desired State Variable Queue.
+This call modifies the core1 copy of the RAM variable value *desired_state_update_interval_multiplier*, which sets the number of main servo loops that are called before the next desired state is removed from the Desired State Variable Queue. This value cannot be negative and will be negated if a negative value is provided. this value cannot be zero and will be set to 1 if a zero value is provided.
 
 After receiving this call, if the argument differs from the core1 copy of the *desired_state_update_interval_multiplier* RAM Variable, the core1 RAM variable copy of *desired_state_update_interval_multiplier* is modified to the input supporting argument. 
 
