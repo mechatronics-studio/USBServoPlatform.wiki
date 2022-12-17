@@ -136,7 +136,7 @@ After receiving this call, if the argument differs from the core1 copy of the *d
 
 This call modifies the core1 copy of the RAM variable value *control_mode*, which determines the state variable to be controlled.
 
-After receiving this call, if the argument differs from the core1 copy of the *control_mode* RAM Variable, the core1 RAM variable copy of *control_mode* is modified to the input supporting argument.
+After receiving this call, if the argument differs from the core1 copy of the *control_mode* RAM Variable, the core1 RAM variable copy of *control_mode* is modified to the input supporting argument and the servo loop is modified to the appropriate servo loop for the specified control mode.
 
 The following control modes are available:
 
