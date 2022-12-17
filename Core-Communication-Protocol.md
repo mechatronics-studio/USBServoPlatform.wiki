@@ -136,11 +136,11 @@ After receiving this call, if the argument differs from the core1 copy of the *d
 
 This call modifies the core1 copy of the RAM variable value *control_mode*, which determines the state variable to be controlled.
 
-After receiving this call, if the argument differs from the core1 copy of the *control_mode* RAM Variable, the core1 RAM variable copy of *control_mode* is modified to the input supporting argument and the servo loop is modified to the appropriate servo loop for the specified control mode.
+After receiving this call, if the argument differs from the core1 copy of the *control_mode* RAM Variable, the core1 RAM variable copy of *control_mode* is modified to the input supporting argument and the servo loop is modified to the appropriate servo loop for the specified control mode. If any invalid control mode is received, the default control mode is assumed.
 
 The following control modes are available:
 
-1. Absolute Position Mode, Counts
+1. Absolute Position Mode, Counts (default)
 2. Absolute Velocity Mode, Counts
 
 #### **Absolute Position Mode, Counts**
