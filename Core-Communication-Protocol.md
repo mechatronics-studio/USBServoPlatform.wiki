@@ -223,7 +223,7 @@ After receiving this call, if the argument differs from the core1 copy of the *s
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_inertia_kg_m2*, which corresponds to the simulated servo motor's encoder count density.
 
-This executive call's supporting argument is an integer corresponding to the simulated motor's inertia in grams*cm^2.
+This executive call's supporting argument is an integer corresponding to the simulated motor's inertia in milligrams*cm^2.
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_inertia_kg_m2* RAM Variable, the core1 RAM variable copy of *simulated_servo_inertia_kg_m2* is modified to the input supporting argument.
 
