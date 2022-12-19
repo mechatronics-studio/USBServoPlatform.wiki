@@ -72,9 +72,9 @@ $$\Delta{\theta_c} = \dot{\theta_c}\delta t_s$$
 
 This is compactly represented by the state space equation:
 
-$$\bar{\theta_c}_{t_s+\delta t_s} = \begin{bmatrix}
-\theta \\
-\dot{\theta} \\
+$$\bar{\theta}_{c, t_s+\delta t_s} = \begin{bmatrix}
+\theta_c \\
+\dot{\theta_c} \\
 \end{bmatrix}_{t_s+\delta t_s} = \begin{bmatrix}
 1 & \delta t_s & \\
 0 & (1-B) \\
