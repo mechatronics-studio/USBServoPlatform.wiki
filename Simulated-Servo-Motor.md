@@ -16,7 +16,7 @@ $k$- Motor Torque and Back EMF Constant $(Nm/ampere$ & $V/(rad/s)$
 
 $b$- Damping Drag Coefficient $(Nm/(rad/s))$
 
-$F_f$- Kinetic Friction Torque
+$\tau_f$- Kinetic Friction Torque
 
 $i$- Motor Winding Current
 
