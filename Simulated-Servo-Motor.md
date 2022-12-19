@@ -12,7 +12,7 @@ $\ddot{\theta}$- Angular Acceleration $(rad/sec^2)$
 
 $J$- Rotational Inertia $(kg m^2)$
 
-$k$- Motor Torque and Back EMF Constant 
+$k$- Motor Torque and Back EMF Constant ($Nm/ampere$ & $V/(rad/s)$
 
 $b$- Damping Drag Coeffficent
 
