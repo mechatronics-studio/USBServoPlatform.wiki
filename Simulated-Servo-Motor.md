@@ -16,15 +16,15 @@ $k$- Motor Torque and Back EMF Constant $(Nm/ampere$ & $V/(rad/s)$
 
 $b$- Damping Drag Coefficient $(Nm/(rad/s))$
 
-$\tau_f$- Kinetic Friction Torque
+$\tau_f$- Kinetic Friction Torque $(Nm)$
 
-$i$- Motor Winding Current
+$i$- Motor Winding Current $(amperes)$
 
-$V_{fwd}$- Forward Voltage from the Motor Driver
+$V_{fwd}$- Forward Voltage from the Motor Driver $(volts)
 
-$V_{bemf}$- Backward Voltage from the Motor's Angular Velocity
+$V_{bemf}$- Backward Voltage from the Motor's Angular Velocity ($volts)
 
-$R$- Motor Winding Resistance
+$R$- Motor Winding Resistance $(ohms)$
 
 This is a very standard model of a real servo motor. Notably, we ignore static friction (stiction) and we do not consider the electrical dynamics of the motor (we assume that the time response of the motor windings is orders of magnitude faster than the time response of the mechanical system). With a few simplifications, the equations can be made quick to solve in real time:
 
