@@ -14,7 +14,7 @@ $J$- Rotational Inertia $(kg m^2)$
 
 $k$- Motor Torque and Back EMF Constant $(Nm/ampere$ & $V/(rad/s)$
 
-$b$- Damping Drag Coeffficent
+$b$- Damping Drag Coefficient $(Nm/(rad/s))$
 
 $F_f$- Kinetic Friction Force
 
