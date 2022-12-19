@@ -20,9 +20,9 @@ $\tau_f$- Kinetic Friction Torque $(Nm)$
 
 $i$- Motor Winding Current $(amperes)$
 
-$V_{fwd}$- Forward Voltage from the Motor Driver $(volts)
+$V_{fwd}$- Forward Voltage from the Motor Driver $(volts)$
 
-$V_{bemf}$- Backward Voltage from the Motor's Angular Velocity ($volts)
+$V_{bemf}$- Backward Voltage from the Motor's Angular Velocity $(volts)$
 
 $R$- Motor Winding Resistance $(ohms)$
 
