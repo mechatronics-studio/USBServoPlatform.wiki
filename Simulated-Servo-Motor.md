@@ -36,6 +36,18 @@ $$J\ddot{\theta} = k\frac{V_{fwd}}{R}- k^2\frac{\dot{\theta}}{R} - b\dot{\theta}
 
 $$\ddot{\theta} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta}-(\frac{\tau_f}{J})sign\dot{\theta}$$
 
+The current rotational units are in terms of radians, whereas we would prefer to be working directly in encoder counts units as these are the units of the position instrumentation:
+
+$$\theta_counts = \theta_c = G(\theta)(\frac{1}{2\pi}) (\frac{counts}{revolution})(radians)(\frac{revolution}{radians})$$
+
+$$\theta = \frac{2 \pi \theta_c}{G}$$
+
+Substituting in:
+
+$$\ddot{\theta_c}\frac{2\pi}{G} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}\frac{2\pi}{G}-(\frac{\tau_f}{J})sign\dot{\theta_c}\frac{2\pi}{G}$$
+
+$$\ddot{\theta_c} = (\frac{kG}{2\piJR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{\tau_f}{J})sign\dot{\theta_c}$$
+
 If this differential equation were solved using forward propagation and with fixed time step $\delta t_s$, the change in velocity from the current step to the next is given by:
 
 $$\Delta\dot{\theta} = ((\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta}-(\frac{\tau_f}{J})sign(\dot{\theta}))(\delta t_s)$$
