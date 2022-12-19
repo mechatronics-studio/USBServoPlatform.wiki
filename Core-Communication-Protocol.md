@@ -179,7 +179,7 @@ $0$ indicates the command was not accepted and $X$ identifies the invalid execut
 
 ### **Executive Call 21: Enable Simulated Servo**
 
-This call modifies the core1 copy of the RAM variable value *simulated_servo_enable*, which corresponds to whether the simulated servo is enabled. ( $0- disabled, 1- enabled$). If the simulated servo is enabled, the physical motor hardware is ignored and not controlled.
+This call modifies the core1 copy of the RAM variable value *simulated_servo_enable*, which corresponds to whether the simulated servo is enabled. ( $0- disabled, 1- enabled$). If the simulated servo was previously disabled and now enabled, the simulated servo state variables are reset to zero. If the simulated servo is enabled, the physical motor hardware is ignored and not controlled.
 
 If the supporting argument is any number other than $0$ the simulated servo is enabled.
 
