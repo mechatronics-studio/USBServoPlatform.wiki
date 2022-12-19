@@ -4,11 +4,11 @@ The dynamics of a real servo motor are simulated per the differential equation:
 
 $$J\ddot{\theta} = ki - b\dot{\theta}-F_fsign(\dot{\theta}),\ \ \ \ \ i = \frac{V_{fwd} - V_{bemf}}{R},\ \ \ \ \ V_{bemf} = k\dot{\theta}$$
 
-$\theta$- Angular Position
+$\theta$- Angular Position $(rad)$
 
-$\dot{\theta}$- Angular Velocity
+$\dot{\theta}$- Angular Velocity $(rad/sec)$
 
-$\ddot{\theta}$- Angular Acceleration
+$\ddot{\theta}$- Angular Acceleration $(rad/sec^2)$
 
 $J$- Rotational Inertia
 
