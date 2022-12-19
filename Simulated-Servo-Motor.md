@@ -50,13 +50,13 @@ $$\ddot{\theta_c} = (\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})
 
 If this differential equation were solved using forward propagation and with fixed time step $\delta t_s$, the change in velocity from the current step to the next is given by:
 
-$$\Delta\dot{\theta} = ((\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta}-(\frac{\tau_f}{J})sign(\dot{\theta}))(\delta t_s)$$
+$$\Delta\dot{\theta_c} = ((\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{\tau_f}{J})sign(\dot{\theta_c}))(\delta t_s)$$
 
-$$\Delta\dot{\theta} = (\frac{kG\delta t_s}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\delta t_s\ \dot{\theta}-(\frac{\tau_f\delta t_s}{J})sign(\dot{\theta})$$
+$$\Delta\dot{\theta_c} = (\frac{kG\delta t_s}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\delta t_s\ \dot{\theta_c}-(\frac{\tau_f\delta t_s}{J})sign(\dot{\theta_c})$$
 
-Note that only the input $V_{fwd}$ and state variable $\dot{\theta}$ change during the solution of the differential equation, the rest are constants. Therefore the coefficients to the input and state variables can be precomputed:
+Note that only the input $V_{fwd}$ and state variable $\dot{\theta_c}$ change during the solution of the differential equation, the rest are constants. Therefore the coefficients to the input and state variables can be precomputed:
 
-$$\Delta\dot{\theta} = \underbrace{(\frac{kG\delta t_s}{2\pi JR})}_{A}\ V_{fwd} - \underbrace{(\frac{k^2}{JR} + \frac{b}{J})\delta t_s}_{B}\ \dot{\theta}-\underbrace{(\frac{\tau_f\delta t_s}{J})}_{C}sign(\dot{\theta})$$
+$$\Delta\dot{\theta_c} = \underbrace{(\frac{kG\delta t_s}{2\pi JR})}_{A}\ V_{fwd} - \underbrace{(\frac{k^2}{JR} + \frac{b}{J})\delta t_s}_{B}\ \dot{\theta_c}-\underbrace{(\frac{\tau_f\delta t_s}{J})}_{C}sign(\dot{\theta_c})$$
 
 $A$- Forward Constant
 
@@ -64,15 +64,15 @@ $B$- Damping Constant
 
 $C$- Friction Constant
 
-$$\Delta\dot{\theta} = A V_{fwd} - B\dot{\theta}-Csign(\dot{\theta})$$
+$$\Delta\dot{\theta_c} = A V_{fwd} - B\dot{\theta_c}-Csign(\dot{\theta_c})$$
 
 The change in position for the simulated servo motor is forward integrated per:
 
-$$\Delta{\theta} = \dot{\theta}\delta t_s$$
+$$\Delta{\theta_c} = \dot{\theta_c}\delta t_s$$
 
 This is compactly represented by the state space equation:
 
-$$\bar{\theta}_{t_s+\delta t_s} = \begin{bmatrix}
+$$\bar{\theta_c}_{t_s+\delta t_s} = \begin{bmatrix}
 \theta \\
 \dot{\theta} \\
 \end{bmatrix}_{t_s+\delta t_s} = \begin{bmatrix}
@@ -80,11 +80,11 @@ $$\bar{\theta}_{t_s+\delta t_s} = \begin{bmatrix}
 0 & (1-B) \\
 \end{bmatrix}\begin{bmatrix}
 \theta \\
-\dot{\theta} \\
+\dot{\theta_c} \\
 \end{bmatrix}_{t_s} + \begin{bmatrix}
 0 \\
 A
 \end{bmatrix}V_{fwd}-\begin{bmatrix}
 0 \\
 C
-\end{bmatrix}sign(\dot{\theta})$$
+\end{bmatrix}sign(\dot{\theta_c})$$
