@@ -46,7 +46,7 @@ Substituting in:
 
 $$\ddot{\theta_c}\frac{2\pi}{G} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}\frac{2\pi}{G}-(\frac{\tau_f}{J})sign\dot{\theta_c}\frac{2\pi}{G}$$
 
-$$\ddot{\theta_c} = (\frac{kG}{2\piJR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{\tau_f}{J})sign\dot{\theta_c}$$
+$$\ddot{\theta_c} = (\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{\tau_f}{J})sign\dot{\theta_c}$$
 
 If this differential equation were solved using forward propagation and with fixed time step $\delta t_s$, the change in velocity from the current step to the next is given by:
 
