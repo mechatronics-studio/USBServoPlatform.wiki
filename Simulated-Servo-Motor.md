@@ -2,7 +2,7 @@ A simple simulated servo motor allows for software verification and trajectory v
 
 The dynamics of a real servo motor are simulated per the differential equation:
 
-$$J\ddot{\theta} = ki - b\dot{\theta}-\Tau_fsign(\dot{\theta}),\ \ \ \ \ i = \frac{V_{fwd} - V_{bemf}}{R},\ \ \ \ \ V_{bemf} = k\dot{\theta}$$
+$$J\ddot{\theta} = ki - b\dot{\theta}-\tau_fsign(\dot{\theta}),\ \ \ \ \ i = \frac{V_{fwd} - V_{bemf}}{R},\ \ \ \ \ V_{bemf} = k\dot{\theta}$$
 
 $\theta$- Angular Position $(rad)$
 
