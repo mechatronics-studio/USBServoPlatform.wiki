@@ -76,37 +76,37 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 27: Set Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-27-set-simulated-servo-inertia)
 
-[Executive Call 28: Set Simulated Servo Damping Coefficient]()
+[Executive Call 28: Set Simulated Servo Damping Coefficient](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol/#executive-call-28-set-simulated-servo-damping-coefficient)
 
-[Executive Call 29: Set Simulated Servo Friction Torque]()
+[Executive Call 29: Set Simulated Servo Friction Torque](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol/#executive-call-29-set-simulated-servo-kinetic-friction-torque)
 
-[Executive Call 30-31: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-28-29-reserved)
+[Executive Call 30-31: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-30-31-reserved)
 
-[Executive Call 32: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-30-measure-motor-power-supply-voltage)
+[Executive Call 32: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-32-measure-motor-power-supply-voltage)
 
-[Executive Call 33: Set Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-31-set-static-motor-power-supply-voltage)
+[Executive Call 33: Set Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-33-set-static-motor-power-supply-voltage)
 
-[Executive Call 34: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-32-reserved)
+[Executive Call 34: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-34-reserved)
 
-[Executive Call 35: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-33-set-position-in-counts)
+[Executive Call 35: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-35-set-position-in-counts)
 
-[Executive Call 36-37: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-34-35-reserved)
+[Executive Call 36-37: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-36-37-reserved)
 
-[Executive Call 38: Set Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-36-set-telemetry-reporting-mode)
+[Executive Call 38: Set Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-38-set-telemetry-reporting-mode)
 
-[Executive Call 39: Set Set Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-37-set-telemetry-reporting-interval-multiplier)
+[Executive Call 39: Set Set Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-39-set-telemetry-reporting-interval-multiplier)
 
-[Executive Call 40-41: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-38-39-reserved)
+[Executive Call 40-41: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-40-41-reserved)
 
-[Executive Call 42: Set Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-40-set-error-voltage-limit)
+[Executive Call 42: Set Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-42-set-error-voltage-limit)
 
-[Executive Call 43: Set Counts Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-41-set-counts-error-limit)
+[Executive Call 43: Set Counts Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-43-set-counts-error-limit)
 
-[Executive Call 44: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-42-reserved)
+[Executive Call 44: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-44-reserved)
 
-[Executive Call 45: Set Counts Velocity Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-43-set-counts-velocity-error-limit)
+[Executive Call 45: Set Counts Velocity Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-45-set-counts-velocity-error-limit)
 
-[Executive Call 46: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-44-reserved)
+[Executive Call 46: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-46-reserved)
 
 ## Executive Call Detailed Descriptions
 
