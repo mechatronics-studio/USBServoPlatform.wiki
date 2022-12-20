@@ -30,13 +30,13 @@ The telemetry information communicated by Core0 back to the host is set by the *
 
 The general communication transmission and response protocol is used for the communication of general instructions from Core0 to Core1, primarily settings and configuration variables. 
 
-* Commands are structured in two parts, an executive call followed by a single supporting input, which is always an integer.
+* Commands are structured in two parts, an executive call followed by two supporting inputs, an integer followed by a float. Core1 interprets the supporting inputs based on context.
 
 * All executive calls are integers and interpreted in a switch/case jump table.
 
 * Executive call numbers are intended to parallel executive calls made over USB, mainly for code readability.
 
-* After carrying out each instruction sent by Core0, Core1 responds back via the Core1 Response Queue with the executive call followed by a $1$, verifying that the call was received and executed.
+* After carrying out each instruction sent by Core0, Core1 responds back via the Core1 Response Queue with the executive call followed by a $1$, verifying that the call was received and executed (the float supporting argument is set to -1, always)
 
 * All executive calls are processed and performed in the order they are received.
 
