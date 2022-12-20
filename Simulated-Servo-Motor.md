@@ -44,19 +44,21 @@ $$\theta = \frac{2 \pi \theta_c}{G}$$
 
 Substituting in:
 
-$$\ddot{\theta_c}\frac{2\pi}{G} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}\frac{2\pi}{G}-(\frac{\tau_f}{J})sign\dot{\theta_c}\frac{2\pi}{G}$$
+$$\ddot{\theta_c}\frac{2\pi}{G} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}\frac{2\pi}{G}-(\frac{\tau_f}{J})sign(\dot{\theta_c}\frac{2\pi}{G})$$
 
-$$\ddot{\theta_c} = (\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{\tau_f}{J})sign\dot{\theta_c}$$
+$$\ddot{\theta_c}\frac{2\pi}{G} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}\frac{2\pi}{G}-(\frac{\tau_f}{J})sign(\dot{\theta_c})$$
+
+$$\ddot{\theta_c} = (\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{G\tau_f}{2\pi J})sign\dot{\theta_c}$$
 
 If this differential equation were solved using forward propagation and with fixed time step $\delta t_s$, the change in velocity from the current step to the next is given by:
 
-$$\Delta\dot{\theta_c} = ((\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{\tau_f}{J})sign(\dot{\theta_c}))(\delta t_s)$$
+$$\Delta\dot{\theta_c} = ((\frac{kG}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta_c}-(\frac{G\tau_f}{2\pi J})sign(\dot{\theta_c}))(\delta t_s)$$
 
-$$\Delta\dot{\theta_c} = (\frac{kG\delta t_s}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\delta t_s\ \dot{\theta_c}-(\frac{\tau_f\delta t_s}{J})sign(\dot{\theta_c})$$
+$$\Delta\dot{\theta_c} = (\frac{kG\delta t_s}{2\pi JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\delta t_s\ \dot{\theta_c}-(\frac{G\tau_f\delta t_s}{2\pi J})sign(\dot{\theta_c})$$
 
 Note that only the input $V_{fwd}$ and state variable $\dot{\theta_c}$ change during the solution of the differential equation, the rest are constants. Therefore the coefficients to the input and state variables can be precomputed:
 
-$$\Delta\dot{\theta_c} = \underbrace{(\frac{kG\delta t_s}{2\pi JR})}_{A}\ V_{fwd} - \underbrace{(\frac{k^2}{JR} + \frac{b}{J})\delta t_s}_{B}\ \dot{\theta_c}-\underbrace{(\frac{\tau_f\delta t_s}{J})}_{C}sign(\dot{\theta_c})$$
+$$\Delta\dot{\theta_c} = \underbrace{(\frac{kG\delta t_s}{2\pi JR})}_{A}\ V_{fwd} - \underbrace{(\frac{k^2}{JR} + \frac{b}{J})\delta t_s}_{B}\ \dot{\theta_c}-\underbrace{(\frac{G\tau_f\delta t_s}{2\pi J})}_{C}sign(\dot{\theta_c})$$
 
 $A$- Forward Constant
 
