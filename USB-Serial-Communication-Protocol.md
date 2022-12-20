@@ -66,39 +66,43 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 27: Change Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-27-change-simulated-servo-inertia)
 
-[Executive Call 28: Set/Get Simulated Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-28-setget-simulated-servo-gear-ratio)
+[Executive Call 28: Change Simulated Servo Drag Coefficient](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-28-change-simulated-servo-inertia)
 
-[Executive Call 29: Set/Get Physical Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-29-setget-gear-ratio)
+[Executive Call 29: Change Simulated Servo Friction Torque](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-29-change-simulated-servo-inertia)
 
-[Executive Call 30: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-30-measure-motor-power-supply-voltage)
+[Executive Call 30: Set/Get Simulated Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-30-setget-simulated-servo-gear-ratio)
 
-[Executive Call 31: Set/Get Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-31-setget-static-motor-power-supply-voltage)
+[Executive Call 31: Set/Get Physical Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-31-setget-gear-ratio)
 
-[Executive Call 32: Set/Get Device Name](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-32-setget-device-name)
+[Executive Call 32: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-32-measure-motor-power-supply-voltage)
 
-[Executive Call 33: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-33-setget-position-in-counts)
+[Executive Call 33: Set/Get Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-33-setget-static-motor-power-supply-voltage)
 
-[Executive Call 34: Set/Get Position in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-34-setget-position-in-axis-output-units)
+[Executive Call 34: Set/Get Device Name](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-34-setget-device-name)
 
-[Executive Call 35: Clear Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-35-clear-desired-state-variable-queue)
+[Executive Call 35: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-35-setget-position-in-counts)
 
-[Executive Call 36: Set/Get Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-36-setget-telemetry-reporting-mode)
+[Executive Call 36: Set/Get Position in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-36-setget-position-in-axis-output-units)
 
-[Executive Call 37: Set/Get Set/Get Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-37-setget-telemetry-reporting-interval-multiplier)
+[Executive Call 37: Clear Desired State Variable Queue](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-37-clear-desired-state-variable-queue)
 
-[Executive Call 38: Set Debug Flag](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-38-setget-debug-flag)
+[Executive Call 38: Set/Get Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-38-setget-telemetry-reporting-mode)
 
-[Executive Call 39: Set Multiple Debug Flags](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-set-multiple-debug-flags)
+[Executive Call 39: Set/Get Set/Get Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-setget-telemetry-reporting-interval-multiplier)
 
-[Executive Call 40: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-40-setget-error-voltage-limit)
+[Executive Call 40: Set Debug Flag](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-40-setget-debug-flag)
 
-[Executive Call 41: Set/Get Error Counts Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-41-setget-error-counts-limit)
+[Executive Call 41: Set Multiple Debug Flags](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-41-set-multiple-debug-flags)
 
-[Executive Call 42: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-42-setget-error-counts-limit-in-axis-output-units)
+[Executive Call 42: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-42-setget-error-voltage-limit)
 
-[Executive Call 43: Set/Get Error Counts Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-43-setget-error-counts-velocity-limit)
+[Executive Call 43: Set/Get Error Counts Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-43-setget-error-counts-limit)
 
 [Executive Call 44: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-44-setget-error-counts-limit-in-axis-output-units)
+
+[Executive Call 45: Set/Get Error Counts Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-45-setget-error-counts-velocity-limit)
+
+[Executive Call 46: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-counts-limit-in-axis-output-units)
 
 ## Executive Call Detailed Descriptions
 
@@ -748,7 +752,7 @@ will be returned indicating that the simulated motor winding resistance has been
 
 ### **Executive Call 27: Change Simulated Servo Inertia**
 
-This call modifies the RAM variable value *simulated_servo_inertia_kg_m2*, which corresponds to the simulated servo motor's encoder count density.
+This call modifies the RAM variable value *simulated_servo_inertia_kg_m2*, which corresponds to the simulated servo motor's inertia.
 
 This executive call accepts a single supporting argument which is a float corresponding to the simulated motor's inertia in kilograms*meters^2. The below example sets the *simulated_servo_inertia_kg_m2* to 0.032 kg*m^2:
 
@@ -773,13 +777,67 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated motor winding resistance has been set to $X$ kg*m^2.
 
-### **Executive Call 28: Set/Get Simulated Servo Gear Ratio**
+### **Executive Call 28: Change Simulated Servo Damping Coefficient**
+
+This call modifies the RAM variable value *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad*, which corresponds to the simulated servo motor's damping coefficient.
+
+This executive call accepts a single supporting argument which is a float corresponding to the simulated motor's damping coefficient in Nm/(rad/s). The below example sets the * simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* to 0.032 Nm/(rad/s):
+
+    28 0.032
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* RAM Variable.
+* Core1 computes and updates the simulated forward constant and simulated damping constant.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_DAMPING_COEFFICIENT_NM_SEC_PER_RAD X \n
+
+where $X$ is the value of * simulated_servo_damping_drag_coefficient_Nm_sec_per_rad*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED_SERVO_DAMPING_COEFFICIENT_NM_SEC_PER_RAD SET TO X \n
+
+will be returned indicating that the simulated motor damping coefficient has been set to $X$ Nm/(rad/s).
+
+### **Executive Call 29: Change Simulated Servo Inertia**
+
+This call modifies the RAM variable value *simulated_servo_kinetic_friction_torque_Nm*, which corresponds to the simulated servo motor's static torque drag.
+
+This executive call accepts a single supporting argument which is a float corresponding to the simulated motor's static torque drag in Nm. The below example sets the *simulated_servo_kinetic_friction_torque_Nm* to 0.032 Nm:
+
+    29 0.032
+
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_kinetic_friction_torque_Nm* RAM Variable, the following occur:
+* The core0 RAM variable copy of *simulated_servo_kinetic_friction_torque_Nm* is modified to the input supporting argument
+* If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
+* Core1 updates its own internal copy of the *simulated_servo_kinetic_friction_torque_Nm* RAM Variable.
+* Core1 computes and updates the simulated forward constant and simulated damping constant.
+* If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
+
+If the supporting argument is $-1$, then the *simulated_servo_kinetic_friction_torque_Nm* is queried instead of being set and the following is returned:
+
+    SIMULATED_SERVO_STATIC_FRICTION_TORQUE_NM X \n
+
+where $X$ is the value of * simulated_servo_kinetic_friction_torque_Nm*.
+
+If the debug flag for this executive call is set to 1
+
+    SIMULATED_SERVO_STATIC_FRICTION_TORQUE_NM SET TO X \n
+
+will be returned indicating that the simulated static friction torque has been set to $X$ Nm.
+
+### **Executive Call 30: Set/Get Simulated Servo Gear Ratio**
 
 This call modifies the RAM variable value *simulated_servo_gear_ratio*, which corresponds to the simulated servo's ratio of counts per axis output units (inches, millimeters, etc.).
 
 This executive call accepts a single supporting argument which is a float corresponding to the simulated servo's ratio of counts per axis output units (inches, millimeters, etc.). The below example sets the *simulated_servo_gear_ratio* to 5294.4:
 
-    28 5294.4
+    30 5294.4
 
 After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_gear_ratio* RAM Variable, the core0 RAM variable *simulated_servo_gear_ratio* is modified to the input supporting argument.
 
@@ -795,13 +853,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated servo gear ratio has been set to $X$.
 
-### **Executive Call 29: Set/Get Gear Ratio**
+### **Executive Call 31: Set/Get Gear Ratio**
 
 This call modifies the RAM variable value *gear_ratio*, which corresponds to the servo's ratio of counts per axis output units (inches, millimeters, etc.).
 
 This executive call accepts a single supporting argument which is a float corresponding to the servo's ratio of counts per axis output units (inches, millimeters, etc.). The below example sets the *gear_ratio* to 5294.4:
 
-    29 5294.4
+    31 5294.4
 
 After receiving this call, if the argument differs from the core0 copy of the *gear_ratio* RAM Variable, the core0 RAM variable *gear_ratio* is modified to the input supporting argument.
 
@@ -817,11 +875,11 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the gear ratio has been set to $X$.
 
-### **Executive Call 30: Measure Motor Power Supply Voltage**
+### **Executive Call 32: Measure Motor Power Supply Voltage**
 
 This call causes the motor power supply voltage to be measured and returned in millivolts. The executive call does not accept any supporting arguments. 
 
-    30
+    32
 
 For example, if the motor power supply were currently 1300 millivolts
 
@@ -829,13 +887,13 @@ For example, if the motor power supply were currently 1300 millivolts
 
 would be returned.
 
-### **Executive Call 31: Set/Get Static motor Power Supply Voltage**
+### **Executive Call 33: Set/Get Static motor Power Supply Voltage**
 
 This call modifies the RAM variable value *static_motor_power_supply_voltage_mv*, which corresponds to fixing the motor power supply voltage to a pre-defined value rather than using the on-board voltage measurement circuit.
 
 This executive call accepts a single supporting argument which is an integer corresponding to the motor power supply voltage in millivolts. The below example sets the *static_motor_power_supply_voltage_mv* to 24V:
 
-    31 24000
+    33 24000
 
 If this variable is set to a positive number, it is used in place of the on-board voltage measurement circuit. If this variable is set to a negative number it is ignored.
 
@@ -857,13 +915,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the gear ratio has been set to $X$.
 
-### **Executive Call 32: Set/Get Device Name**
+### **Executive Call 34: Set/Get Device Name**
 
 This call modifies the RAM variable value *device_name*, which corresponds to the permanent identifier for the device.
 
 This executive call accepts a single supporting argument which is a string corresponding to the desired device name. The below example sets the *device_name* to "ROBOT_ARM_LEFT":
 
-    32 ROBOT_ARM_LEFT
+    34 ROBOT_ARM_LEFT
 
 After receiving this call, if the argument differs from the core0 copy of the *device_name* RAM Variable, the core0 RAM variable *device_name* and the flash variable *device_name* are modified to the input supporting argument.
 
@@ -885,13 +943,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the device name has been set to $X$.
 
-### **Executive Call 33: Set/Get Position in Counts**
+### **Executive Call 35: Set/Get Position in Counts**
 
 This call manually adjusts the encoder quadrature counter.
 
 This executive call accepts a single supporting argument which is an integer corresponding to the number of counts to adjust the quadrature counter to. The below example sets the quadrature counter to 300000 counts:
 
-    33 300000
+    35 300000
 
 The maximum counts on the quadrature counter are dictated by the limits of a signed 32-bit integer, $\pm 2,147,483,647$.
 
@@ -911,13 +969,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the quadrature counter has been set to $X$.
 
-### **Executive Call 34: Set/Get Position in Axis Output Units**
+### **Executive Call 36: Set/Get Position in Axis Output Units**
 
 This call manually adjusts the encoder quadrature counter.
 
 This executive call accepts a single supporting argument which is a float corresponding to the position to adjust the quadrature counter to in axis output units (inches, millimeters, etc). The below example sets the quadrature counter to 2.4 axis output units:
 
-    34 2.4
+    36 2.4
 
 If *simulated_servo_enable* is 1, then the simulated quadrature counter is modified, otherwise, the quadrature counter in the programmable io block that decodes the encoder signal is modified. Note that changing the quadrature counter does not change the desired state variable. Motion will occur if the servo is enabled and the desired state variable differs from the new quadrature position. 
 
@@ -941,13 +999,13 @@ If the debug flag for this executive call is set to 2
 
 will be returned indicating that the quadrature position has been set to $X$ axis output units and $Y$ counts.
 
-### **Executive Call 35: Clear Desired State Variable Queue**
+### **Executive Call 37: Clear Desired State Variable Queue**
 
 This call clears the Desired State Variable Queue.
 
 This executive call does not accept any single supporting arguments. The below example clears the Desired State Variable Queue:
 
-    35
+    37
 
 After receiving this call, core0 removes all desired state variables from the desired state variable queue.
 
@@ -957,7 +1015,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the desired state variable queue has been cleared.
 
-### **Executive Call 36: Set/Get Telemetry Reporting Mode**
+### **Executive Call 38: Set/Get Telemetry Reporting Mode**
 
 This call modifies the telemetry reporting mode which determines the structured output returned for the purposes of tuning the controller and verifying axis output.
 
@@ -965,7 +1023,7 @@ This executive call accepts a single supporting argument which is an integer tha
 
 This executive call accepts a single supporting argument which specifies the telemetry reporting mode. The below example sets the *telemetry_reporting_mode* RAM variable to 1:
 
-    36 1
+    38 1
 
 Sending any argument other than a valid mode number or $-1$ is equivalent to $0$.
 
@@ -997,11 +1055,11 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the telemetry reporting mode has been set to $X$.
 
-### **Executive Call 37: Set/Get Telemetry Reporting Interval Multiplier**
+### **Executive Call 39: Set/Get Telemetry Reporting Interval Multiplier**
 
 This call will modify the Telemetry Reporting Interval Multiplier. This executive call accepts a single supporting argument which specifies the number of servo loops between each telemetry report. The below example sets the *telemetry_reporting_interval_multiplier* RAM variable to 10:
 
-    37 10
+    39 10
 
 Sending any argument other than a positive number or $-1$ is equivalent to $1$.
 
@@ -1021,13 +1079,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the telemetry reporting interval multiplier has been set to $X$.
 
-### **Executive Call 38: Set/Get Debug Flag**
+### **Executive Call 40: Set/Get Debug Flag**
 
 This call sets the state for a single debug flag. 
 
 This executive call accepts two supporting arguments. The first supporting argument is an integer which references the executive call who's debug flag will be set/get. The second supporting argument is the value to change the debug flag to. The below example sets the debug flag for executive call 35 to 1:
 
-    37 35 1
+    40 35 1
 
 After receiving this call, core0 modifies the appropriate entry in the debug flag array to the supporting argument.
 
@@ -1043,13 +1101,13 @@ If the debug flag for this executive call is set to 1
 
 where $X$ is the executive call and $Y$ is the value the debug flag was set to.
 
-### **Executive Call 39: Set Multiple Debug Flags**
+### **Executive Call 41: Set Multiple Debug Flags**
 
 This call sets the values for multiple debug flags.
 
 This executive call accepts multiple supporting arguments. The first supporting argument is the number of debug flags to set. The remaining arguments are call/flag value pairs that fulfill the same function described in executive call 37. The below example sets the debug flag for executive calls 1, 2, and 35 to 1:
 
-    38 3 1 1 2 1 35 1
+    41 3 1 1 2 1 35 1
 
 After receiving this call, core0 modifies the appropriate entries in the debug flag array to the supporting arguments
 
@@ -1065,13 +1123,13 @@ If the debug flag for this executive call is set to 1, a set of debug statements
 
 where $X$ is the executive call and $Y$ is the value the debug flag was set to.
 
-### **Executive Call 40: Set/Get Error Voltage Limit**
+### **Executive Call 42: Set/Get Error Voltage Limit**
 
 This call modifies the RAM variable value *error_voltage_limit*, which corresponds to the control voltage at which the servo will halt and throw an error.
 
 This executive call accepts a single supporting argument which is an integer corresponding to the control voltage at which an error should be thrown. The below example sets the *error_voltage_limit* to 24V:
 
-    31 24000
+    42 24000
 
 Negative values are not permitted and are automatically negated so they are positive. If no voltage limit is desired (typical for coarse position control where the control voltage is regularly 100% of the available motor control voltage), it should be set to a very large number (like 999999).
 
@@ -1093,13 +1151,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the gear ratio has been set to $X$.
 
-### **Executive Call 41: Set/Get Error Counts Limit**
+### **Executive Call 43: Set/Get Error Counts Limit**
 
 This call modifies the RAM variable value *error_counts_limit*, which corresponds to the counts error at which the servo will halt and throw an error. This error limit only applies in positional control modes.
 
 This executive call accepts a single supporting argument which is an integer corresponding to the counts at which an error should be thrown. The below example sets the *error_counts_limit* to 100:
 
-    31 100
+    43 100
 
 Negative values are not permitted and are automatically negated so they are positive. If no counts error limit is desired (typical for large position changes between desired state variables), it should be set to a very large number (like 999999999).
 
@@ -1121,13 +1179,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the counts error limit has been set to $X$.
 
-### **Executive Call 42: Set/Get Error Counts Limit in Axis Output Units**
+### **Executive Call 44: Set/Get Error Counts Limit in Axis Output Units**
 
 This call modifies the RAM variable value *error_counts_limit*, which corresponds to the counts error at which the servo will halt and throw an error. This error limit only applies in positional control modes.
 
 This executive call accepts a single supporting argument which is a floating point number corresponding to the axis output units error at which an error should be thrown. The supporting argument is multiplied by the *gear_ratio* to convert it to counts and then placed into the *error_counts_limit*. RAM Variable. The below example sets the *error_counts_limit* to 1.34 axis output units:
 
-    31 1.34
+    44 1.34
 
 Negative values are not permitted and are automatically negated so they are positive.
 
@@ -1155,13 +1213,13 @@ If the debug flag for this executive call is set to 2
 
 will be returned indicating that the error limit $X$ in axis output units was multiplied by the gear ratio to obtain $Z$ which was set as the *error_counts_limit*.
 
-### **Executive Call 43: Set/Get Error Counts Velocity Limit**
+### **Executive Call 45: Set/Get Error Counts Velocity Limit**
 
 This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
 
 This executive call accepts a single supporting argument which is an integer corresponding to the counts velocity error at which an error should be thrown. The below example sets the *error_counts_velocity_limit* to 10:
 
-    31 10
+    45 10
 
 Negative values are not permitted and are automatically negated so they are positive. If no counts velocity error limit is desired (typical for large velocity changes between desired state variables), it should be set to a very large number (like 999999999).
 
@@ -1183,13 +1241,13 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the counts velocity error limit has been set to $X$.
 
-### **Executive Call 44: Set/Get Error Counts Limit in Axis Output Units**
+### **Executive Call 46: Set/Get Error Counts Limit in Axis Output Units**
 
 This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
 
 This executive call accepts a single supporting argument which is a floating point number corresponding to the axis output units velocity error at which an error should be thrown. The supporting argument is multiplied by the *gear_ratio* to convert it to counts and then placed into the *error_counts_velocity_limit* RAM Variable. The below example sets the *error_counts_velocity_limit* to 1.34 axis output units:
 
-    31 1.34
+    46 1.34
 
 Negative values are not permitted and are automatically negated so they are positive.
 
