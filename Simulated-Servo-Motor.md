@@ -36,9 +36,9 @@ $$J\ddot{\theta} = k\frac{V_{fwd}}{R}- k^2\frac{\dot{\theta}}{R} - b\dot{\theta}
 
 $$\ddot{\theta} = (\frac{k}{JR})V_{fwd} - (\frac{k^2}{JR} + \frac{b}{J})\dot{\theta}-(\frac{\tau_f}{J})sign\dot{\theta}$$
 
-The current rotational units are in terms of radians, whereas we would prefer to be working directly in encoder counts units as these are the units of the position instrumentation:
+The current rotational units are in terms of radians, whereas we would prefer to be working directly in encoder counts units as these are the units of the position instrumentation. This is done by introducing the conversion factor $G$, which corresponds to the counts per revolution of the simulated servo motor:
 
-$$\theta_counts = \theta_c = G(\theta)(\frac{1}{2\pi}) (\frac{counts}{revolution})(radians)(\frac{revolution}{radians})$$
+$$\theta_{counts} = \theta_c = G(\theta)(\frac{1}{2\pi}) (\frac{counts}{revolution})(radians)(\frac{revolution}{radians})$$
 
 $$\theta = \frac{2 \pi \theta_c}{G}$$
 
