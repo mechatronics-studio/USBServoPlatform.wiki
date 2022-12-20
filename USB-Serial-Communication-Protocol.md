@@ -68,7 +68,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 28: Change Simulated Servo Drag Coefficient](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-28-change-simulated-servo-inertia)
 
-[Executive Call 29: Change Simulated Servo Friction Torque](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-29-change-simulated-servo-inertia)
+[Executive Call 29: Change Simulated Servo Friction Torque](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-28-change-simulated-servo-inertia)
 
 [Executive Call 30: Set/Get Simulated Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-30-setget-simulated-servo-gear-ratio)
 
