@@ -66,9 +66,9 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 27: Change Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-27-change-simulated-servo-inertia)
 
-[Executive Call 28: Change Simulated Servo Drag Coefficient]()
+[Executive Call 28: Change Simulated Servo Drag Coefficient](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-28-change-simulated-servo-damping-coefficient)
 
-[Executive Call 29: Change Simulated Servo Friction Torque]()
+[Executive Call 29: Change Simulated Servo Friction Torque](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-29-change-simulated-servo-friction-torque)
 
 [Executive Call 30: Set/Get Simulated Gear Ratio (counts/axis_output_units)](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-30-setget-simulated-servo-gear-ratio)
 
@@ -804,7 +804,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the simulated motor damping coefficient has been set to $X$ Nm/(rad/s).
 
-### **Executive Call 29: Change Simulated Servo Friction Torque)**
+### **Executive Call 29: Change Simulated Servo Friction Torque**
 
 This call modifies the RAM variable value *simulated_servo_kinetic_friction_torque_Nm*, which corresponds to the simulated servo motor's static torque drag.
 
