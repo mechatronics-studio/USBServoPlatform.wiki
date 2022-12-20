@@ -670,30 +670,30 @@ will be returned indicating that the simulated motor voltage has been modified t
 
 ### **Executive Call 24: Change Simulated Servo Torque Constant**
 
-This call modifies the RAM variable value *simulated_servo_torque_constant_mNm_per_amp*, which corresponds to the simulated motor's torque constant.
+This call modifies the RAM variable value *simulated_servo_torque_constant_Nm_per_amp*, which corresponds to the simulated motor's torque constant.
 
-This executive call accepts a single supporting argument which is a float corresponding to the simulated motor torque constant in millinewton meters per ampere. The below example sets the *simulated_servo_torque_constant_mNm_per_amp* to 0.040:
+This executive call accepts a single supporting argument which is a float corresponding to the simulated motor torque constant in newton meters per ampere. The below example sets the *simulated_servo_torque_constant_Nm_per_amp* to 0.040:
 
     24 0.040
 
-After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_torque_constant_mNm_per_amp* RAM Variable, the following occur:
-* The core0 RAM variable copy of *simulated_servo_torque_constant_mNm_per_amp* is modified to the input supporting argument
+After receiving this call, if the argument differs from the core0 copy of the *simulated_servo_torque_constant_Nm_per_amp* RAM Variable, the following occur:
+* The core0 RAM variable copy of * simulated_servo_torque_constant_Nm_per_amp* is modified to the input supporting argument
 * If *simulated_servo_enable* is 1, Core1 is instructed to end its servo loop and simulated servo loop
-* Core1 updates its own internal copy of the *simulated_servo_torque_constant_mNm_per_amp* RAM Variable.
+* Core1 updates its own internal copy of the *simulated_servo_torque_constant_Nm_per_amp* RAM Variable.
 * Core1 computes and updates the simulated forward constant and simulated damping constant.
 * If *servo_enable* and *simulated_servo_enable* is $1$, core1 is instructed to start its simulated servo control loop.
 
-If the supporting argument is $-1$, then the *simulated_servo_voltage_mv* is queried instead of being set and the following is returned:
+If the supporting argument is $-1$, then the *simulated_servo_torque_constant_Nm_per_amp* is queried instead of being set and the following is returned:
 
-    SIMULATED_SERVO_TORQUE_CONSTANT_mNm_per_amp X \n
+    SIMULATED_SERVO_TORQUE_CONSTANT_NM_PER_AMP X \n
 
-where $X$ is the value of *simulated_servo_voltage_mv*.
+where $X$ is the value of *simulated_servo_torque_constant_Nm_per_amp*.
 
 If the debug flag for this executive call is set to 1
 
-    SIMULATED SERVO TORQUE CONSTANT (mNm per amp) SET TO X \n
+    SIMULATED SERVO TORQUE CONSTANT (NM PER AMP) SET TO X \n
 
-will be returned indicating that the simulated motor voltage has been modified to $X$ mNm per amp.
+will be returned indicating that the simulated motor torque constant has been modified to $X$ Nm per amp.
 
 ### **Executive Call 25: Change Simulated Servo Winding Resistance**
 
