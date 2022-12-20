@@ -30,7 +30,7 @@ The telemetry information communicated by Core0 back to the host is set by the *
 
 The general communication transmission and response protocol is used for the communication of general instructions from Core0 to Core1, primarily settings and configuration variables. 
 
-* Commands are structured in two parts, an executive call followed by two supporting inputs, an integer followed by a float. Core1 interprets the supporting inputs based on context.
+* Commands are structured in two parts, an executive call followed by two supporting inputs, an integer and a float. Core1 interprets the supporting inputs based on context.
 
 * All executive calls are integers and interpreted in a switch/case jump table.
 
