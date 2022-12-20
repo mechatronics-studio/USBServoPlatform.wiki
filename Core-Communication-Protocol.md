@@ -203,11 +203,11 @@ After receiving this call, if the argument differs from the core1 copy of the *s
 
 ### **Executive Call 24: Set Simulated Servo Torque Constant**
 
-This call modifies the core1 copy of the RAM variable value *simulated_servo_torque_constant_mNm_per_amp*, which corresponds to the simulated motor's torque constant.
+This call modifies the core1 copy of the RAM variable value *simulated_servo_torque_constant_Nm_per_amp*, which corresponds to the simulated motor's torque constant.
 
 This executive call's supporting argument is an integer corresponding to the simulated motor's torque constant in nano-newton meters per amp.
 
-After receiving this call, if the argument differs from the core1 copy of the core1 copy of the *simulated_servo_torque_constant_mNm_per_amp* RAM Variable, the core1 RAM variable copy of *simulated_servo_torque_constant_mNm_per_amp* is modified to the input supporting argument.
+After receiving this call, if the argument differs from the core1 copy of the core1 copy of the *simulated_servo_torque_constant_Nm_per_amp* RAM Variable, the core1 RAM variable copy of *simulated_servo_torque_constant_Nm_per_amp* is modified to the input supporting argument.
 
 ### **Executive Call 25: Set Simulated Servo Winding Resistance**
 
@@ -235,7 +235,7 @@ After receiving this call, if the argument differs from the core1 copy of the *s
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad*, which corresponds to the simulated servo motor's damping coefficient.
 
-This executive call's supporting argument is an integer corresponding to the simulated motor's damping coefficient in Nm/(rad/s).
+This executive call's supporting argument is an integer corresponding to the simulated motor's damping coefficient in nanonewton*meters/(rad/s).
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* RAM Variable, the core1 RAM variable copy of *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* is modified to the input supporting argument.
 
@@ -243,7 +243,7 @@ After receiving this call, if the argument differs from the core1 copy of the *s
 
 This call modifies the core1 copy of the RAM variable value *simulated_servo_kinetic_friction_torque_Nm*, which corresponds to the simulated servo motor's kinetic friction torque.
 
-This executive call's supporting argument is an integer corresponding to the simulated motor's kinetic friction torque in Newton*meters.
+This executive call's supporting argument is an integer corresponding to the simulated motor's kinetic friction torque in nanonewton*meters.
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_kinetic_friction_torque_Nm* RAM Variable, the core1 RAM variable copy of *simulated_servo_kinetic_friction_torque_Nm* is modified to the input supporting argument.
 
