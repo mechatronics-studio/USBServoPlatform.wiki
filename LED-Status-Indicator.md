@@ -1,4 +1,4 @@
-The on-board LED serves as a status indicator for the state of the device. As a low frequency module, the LED is handled by Core0.
+The on-board LED serves as a status indicator for the state of the device. The LED is handled by Core1, which provides visual feedback to Core1's current state (which is otherwise invisible).
  
 * LED OFF- The motion processor is offline or the FW is corrupted.
 * LED SOLID ON- The motion processor is on and the control loop is currently disabled.
