@@ -76,33 +76,37 @@ The general communication transmission and response protocol is used for the com
 
 [Executive Call 27: Set Simulated Servo Inertia](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-27-set-simulated-servo-inertia)
 
-[Executive Call 28-29: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-28-29-reserved)
+[Executive Call 28: Set Simulated Servo Damping Coefficient]()
 
-[Executive Call 30: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-30-measure-motor-power-supply-voltage)
+[Executive Call 29: Set Simulated Servo Friction Torque]()
 
-[Executive Call 31: Set Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-31-set-static-motor-power-supply-voltage)
+[Executive Call 30-31: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-28-29-reserved)
 
-[Executive Call 32: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-32-reserved)
+[Executive Call 32: Measure Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-30-measure-motor-power-supply-voltage)
 
-[Executive Call 33: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-33-set-position-in-counts)
+[Executive Call 33: Set Static Motor Power Supply Voltage](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-31-set-static-motor-power-supply-voltage)
 
-[Executive Call 34-35: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-34-35-reserved)
+[Executive Call 34: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-32-reserved)
 
-[Executive Call 36: Set Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-36-set-telemetry-reporting-mode)
+[Executive Call 35: Set/Get Position in Counts](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-33-set-position-in-counts)
 
-[Executive Call 37: Set Set Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-37-set-telemetry-reporting-interval-multiplier)
+[Executive Call 36-37: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-34-35-reserved)
 
-[Executive Call 38-39: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-38-39-reserved)
+[Executive Call 38: Set Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-36-set-telemetry-reporting-mode)
 
-[Executive Call 40: Set Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-40-set-error-voltage-limit)
+[Executive Call 39: Set Set Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-37-set-telemetry-reporting-interval-multiplier)
 
-[Executive Call 41: Set Counts Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-41-set-counts-error-limit)
+[Executive Call 40-41: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-38-39-reserved)
 
-[Executive Call 42: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-42-reserved)
+[Executive Call 42: Set Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-40-set-error-voltage-limit)
 
-[Executive Call 43: Set Counts Velocity Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-43-set-counts-velocity-error-limit)
+[Executive Call 43: Set Counts Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-41-set-counts-error-limit)
 
-[Executive Call 44: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-44-reserved)
+[Executive Call 44: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-42-reserved)
+
+[Executive Call 45: Set Counts Velocity Error Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-call-43-set-counts-velocity-error-limit)
+
+[Executive Call 46: RESERVED](https://github.com/mechatronics-studio/USBServoPlatform/wiki/Core-Communication-Protocol#executive-calls-44-reserved)
 
 ## Executive Call Detailed Descriptions
 
@@ -227,19 +231,35 @@ This executive call's supporting argument is an integer corresponding to the sim
 
 After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_inertia_kg_m2* RAM Variable, the core1 RAM variable copy of *simulated_servo_inertia_kg_m2* is modified to the input supporting argument.
 
-### **Executive Calls 28-29: RESERVED**
+### **Executive Call 28: Set Simulated Servo Damping Coefficient**
+
+This call modifies the core1 copy of the RAM variable value *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad*, which corresponds to the simulated servo motor's damping coefficient.
+
+This executive call's supporting argument is an integer corresponding to the simulated motor's damping coefficient in Nm/(rad/s).
+
+After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* RAM Variable, the core1 RAM variable copy of *simulated_servo_damping_drag_coefficient_Nm_sec_per_rad* is modified to the input supporting argument.
+
+### **Executive Call 29: Set Simulated Servo Kinetic Friction Torque**
+
+This call modifies the core1 copy of the RAM variable value *simulated_servo_kinetic_friction_torque_Nm*, which corresponds to the simulated servo motor's kinetic friction torque.
+
+This executive call's supporting argument is an integer corresponding to the simulated motor's kinetic friction torque in Newton*meters.
+
+After receiving this call, if the argument differs from the core1 copy of the *simulated_servo_kinetic_friction_torque_Nm* RAM Variable, the core1 RAM variable copy of *simulated_servo_kinetic_friction_torque_Nm* is modified to the input supporting argument.
+
+### **Executive Calls 30-31: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 30: Measure Motor Power Supply Voltage**
+### **Executive Call 32: Measure Motor Power Supply Voltage**
 
 This call causes the motor power supply voltage to be measured and returned in millivolts. The supporting argument is ignored.
 
 Sending this executive call will cause core1 to return $30$ and $X$ via the Core1 Response Queue where $X$ is the measured voltage in millivolts.
 
-### **Executive Call 31: Set Static motor Power Supply Voltage**
+### **Executive Call 33: Set Static motor Power Supply Voltage**
 
 This call modifies the core1 copy of the RAM variable value *static_motor_power_supply_voltage_mv*, which corresponds to fixing the motor power supply voltage to a pre-defined value rather than using the on-board voltage measurement circuit.
 
@@ -249,13 +269,13 @@ If this variable is set to a positive number, it is used in place of the on-boar
 
 After receiving this call, if the argument differs from the core1 copy of the *static_motor_power_supply_voltage_mv* RAM Variable, the core1 RAM variable copy of *static_motor_power_supply_voltage_mv* is modified to the input supporting argument.
 
-### **Executive Call 32: RESERVED**
+### **Executive Call 34: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 33: Set Position in Counts**
+### **Executive Call 35: Set Position in Counts**
 
 This call manually adjusts the encoder quadrature counter. This executive call's supporting argument is an integer corresponding to the number of counts to adjust the quadrature counter to.
 
@@ -263,13 +283,13 @@ The maximum counts on the quadrature counter are dictated by the limits of a sig
 
 If the core1 copy of the RAM Variable *simulated_servo_enable* is 1, then the simulated quadrature counter is modified, otherwise, the quadrature counter in the programmable io block that decodes the encoder signal is modified. Note that changing the quadrature counter does not change the desired state variable. Motion will occur if the servo is enabled and the desired state variable differs from the new quadrature position. 
 
-### **Executive Call 34-35: RESERVED**
+### **Executive Call 36-37: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 36: Set Telemetry Reporting Mode**
+### **Executive Call 38: Set Telemetry Reporting Mode**
 
 This call modifies the core1 copy of the RAM Variable *telemetry_reporting_mode*, which determines the structured output returned for the purposes of tuning the controller and verifying axis output.
 
@@ -287,7 +307,7 @@ Any telemetry mode other than 1, 2, or 3 is equivalent to 0.
 
 After receiving this call, if the argument differs from the core1 copy of the core1 copy of the *telemetry_reporting_mode* RAM Variable, the core1 RAM variable copy of *telemetry_reporting_mode* is modified to the input supporting argument.
 
-### **Executive Call 37: Set Telemetry Reporting Interval Multiplier**
+### **Executive Call 39: Set Telemetry Reporting Interval Multiplier**
 
 This call modifies the core1 copy of the RAM Variable *telemetry_reporting_interval_multiplier*, which corresponds to the number of servo loops between each telemetry report back to core0. the Telemetry Reporting Interval Multiplier.
 
@@ -295,13 +315,13 @@ Sending any argument other than a positive number is equivalent to $1$.
 
 After receiving this call, if the argument differs from the core1 copy of the core1 copy of the *telemetry_reporting_interval_multiplier* RAM Variable, the core1 RAM variable copy of *telemetry_reporting_interval_multiplier* is modified to the input supporting argument.
 
-### **Executive Call 38-39: RESERVED**
+### **Executive Call 40-41: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 40: Set Error Voltage Limit**
+### **Executive Call 42: Set Error Voltage Limit**
 
 This call modifies the core1 copy of the RAM variable *error_voltage_limit*, which sets the control voltage at which to halt the servo loop and respond with an error back to Core0.
 
@@ -309,7 +329,7 @@ This executive call accepts a single supporting argument which is an integer cor
 
 After receiving this call, if the argument differs from the core1 copy of the *error_voltage_limit* RAM Variable, core1 updates its own copy of *error_voltage_limit*  to the input supporting argument.
 
-### **Executive Call 41: Set Counts Error Limit**
+### **Executive Call 43: Set Counts Error Limit**
 
 This call modifies the core1 copy of the RAM variable *error_counts_limit*, which sets the counts error at which to halt the servo loop and respond with an error back to Core0. This error limit is only applicable when the desired state variable is counts.
 
@@ -317,13 +337,13 @@ This executive call accepts a single supporting argument which is an integer cor
 
 After receiving this call, if the argument differs from the core1 copy of the *error_counts_limit* RAM Variable, core1 updates its own copy of *error_counts_limit* to the input supporting argument.
 
-### **Executive Calls 42: RESERVED**
+### **Executive Calls 44: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
 $0$ indicates the command was not accepted and $X$ identifies the invalid executive call that was sent.
 
-### **Executive Call 43: Set Counts Velocity Error Limit**
+### **Executive Call 45: Set Counts Velocity Error Limit**
 
 This call modifies the core1 copy of the RAM variable *error_counts_velocity_limit*, which sets the counts velocity error at which to halt the servo loop and respond with an error back to Core0.
 
@@ -331,7 +351,7 @@ This executive call accepts a single supporting argument which is an integer cor
 
 After receiving this call, if the argument differs from the core1 copy of the *error_counts_velocity_limit* RAM Variable, core1 updates its own copy of *error_counts_velocity_limit*  to the input supporting argument.
 
-### **Executive Calls 44: RESERVED**
+### **Executive Calls 46: RESERVED**
 
 These executive calls currently do nothing. No supporting arguments are permitted. Sending any of these executive calls will cause core1 to return $X$ and $0$ via the Core1 Response Queue.
 
