@@ -1,3 +1,5 @@
+The below diagram helps to map the hierarchy of FW modules. 
+
 ```mermaid
 graph TD;
     USB_Servo_Platform_App--->Core_Communication
