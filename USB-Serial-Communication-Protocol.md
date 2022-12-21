@@ -143,7 +143,7 @@ If the Desired State Variable Queue is too full to hold all of the integers to b
 
 If the debug flag for this executive call is set to 1 the device will return
 
-    S0 Y X1 X2 X3 ... \n
+    S1 Y X1 X2 X3 ... \n
     
 indicating that $Y$ integers were added to the Desired State Variable Queue and each integer $X1$, $X2$, etc. was added to the Desired State Variable Queue.
 
