@@ -2,4 +2,9 @@
 graph TD;
     USB_Servo_Platform_App--->Core_Communication
     USB_Servo_Platform_App--->USB_Communication_Protocol
+    Core_Communication--->RAM_Variables_Core1
+    USB_Communication_Protocol--->RAM_Variables_Core0
+    Core_Communication--->Closed_Loop_Servo_Controller
+    Core_Communication--->LED_Controller
+    Core_Communication--->Simulated_Servo_Motor
 ```
