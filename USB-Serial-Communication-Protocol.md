@@ -201,19 +201,19 @@ If the motion buffer is too full to hold all of the integers to be added none of
 
 If the debug flag for this executive call is set to 1 the device will return
 
-    S0 Y X1 X2 X3 ... \n
+    S3 Y X1 X2 X3 ... \n
     
 indicating that $Y$ states were added to the Desired State Variable Queue and each state in axis output units $X1$, $X2$, etc. was added to the Desired State Variable Queue.
 
 If the debug flag for this executive call is set to 2 the device will return
 
-    S1 Y \n
+    S3 Y \n
     
 indicating that $Y$ states were added to the Desired State Variable Queue.
 
 If the debug flag for this executive call is set to $3$ the device will return
 
-    S2 Y X1 Z1 X2 Z2 X3 Z3 ... \n
+    S3 Y X1 Z1 X2 Z2 X3 Z3 ... \n
     
 indicating that $Y$ states were added to the Desired State Variable Queue and that each state in axis output units $X1$, $X2$, etc. was multiplied by the *gear_ratio* RAM Variable to obtain $Z1$, $Z2$, $Z3$, etc. which were then added to the Desired State Variable Queue.
 
