@@ -9,4 +9,6 @@ graph TD;
     Core_Communication--->Closed_Loop_Servo_Controller
     Core_Communication--->LED_Controller
     Core_Communication--->Simulated_Servo_Motor
+    RAM_Variables_Core1--->Simulated_Servo_Motor
+    RAM_Variables_Core1--->Closed_Loop_Servo_Controller
 ```
