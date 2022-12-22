@@ -102,7 +102,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 45: Set/Get Error Counts Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-45-setget-error-counts-velocity-limit)
 
-[Executive Call 46: Set/Get Error Counts VELOCITY Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-counts-velocity-limit-in-axis-output-units)
+[Executive Call 46: Set/Get Error Counts Velocity Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-counts-velocity-limit-in-axis-output-units)
 
 ## Executive Call Detailed Descriptions
 
