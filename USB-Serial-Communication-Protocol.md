@@ -96,13 +96,13 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 42: Set/Get Error Voltage Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-42-setget-error-voltage-limit)
 
-[Executive Call 43: Set/Get Error Counts Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-43-setget-error-counts-limit)
+[Executive Call 43: Set/Get Error Position Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-43-setget-error-position-limit)
 
-[Executive Call 44: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-44-setget-error-counts-limit-in-axis-output-units)
+[Executive Call 44: Set/Get Error Position Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-44-setget-error-position-limit-in-axis-output-units)
 
-[Executive Call 45: Set/Get Error Counts Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-45-setget-error-counts-velocity-limit)
+[Executive Call 45: Set/Get Error Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-45-setget-error-velocity-limit)
 
-[Executive Call 46: Set/Get Error Counts Velocity Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-counts-velocity-limit-in-axis-output-units)
+[Executive Call 46: Set/Get Error Velocity Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-velocity-limit-in-axis-output-units)
 
 ## Executive Call Detailed Descriptions
 
@@ -1151,7 +1151,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the gear ratio has been set to $X$.
 
-### **Executive Call 43: Set/Get Error Counts Limit**
+### **Executive Call 43: Set/Get Error Position Limit**
 
 This call modifies the RAM variable value *error_counts_limit*, which corresponds to the counts error at which the servo will halt and throw an error. This error limit only applies in positional control modes.
 
@@ -1179,7 +1179,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the counts error limit has been set to $X$.
 
-### **Executive Call 44: Set/Get Error Counts Limit in Axis Output Units**
+### **Executive Call 44: Set/Get Error Position Limit in Axis Output Units**
 
 This call modifies the RAM variable value *error_counts_limit*, which corresponds to the counts error at which the servo will halt and throw an error. This error limit only applies in positional control modes.
 
@@ -1213,7 +1213,7 @@ If the debug flag for this executive call is set to 2
 
 will be returned indicating that the error limit $X$ in axis output units was multiplied by the gear ratio to obtain $Z$ which was set as the *error_counts_limit*.
 
-### **Executive Call 45: Set/Get Error Counts Velocity Limit**
+### **Executive Call 45: Set/Get Error Velocity Limit**
 
 This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
 
@@ -1241,7 +1241,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the counts velocity error limit has been set to $X$.
 
-### **Executive Call 46: Set/Get Error Counts Velocity Limit in Axis Output Units**
+### **Executive Call 46: Set/Get Error Velocity Limit in Axis Output Units**
 
 This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
 
