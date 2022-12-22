@@ -249,7 +249,7 @@ where $X$ is the value of *servo_enable*, ( $0- disabled$ or $1- enabled$).
 
 If the debug flag for this executive call is set to 1
 
-    SERVO ENABLE SET TO X \n
+    SERVO_ENABLE SET TO X \n
 
 will be returned indicating that the servo has been enabled or disabled ( $0- disabled$ or $1- enabled$).
 
@@ -281,13 +281,13 @@ $$f_s = \frac{10000}{1} = 10000 \frac{servoloops}{second} = 10\ kHz$$
 
 If the supporting argument is $-1$, then the *servo_update_interval_us* is queried instead of being set and the following is returned:
 
-    SERVO_UPDATE_INTERVAL_US X \n
+    SERVO_UPDATE_INTERVAL_US X\n
 
 where $X$ is the value of *servo_update_interval_us*.
 
 If the debug flag for this executive call is set to 1
 
-    SERVO LOOP INTERVAL SET TO X MICROSECONDS \n
+    SERVO_LOOP_INTERVAL_US SET TO X\n
 
 will be returned indicating that the loop interval has been modified to $X$ microseconds.
 
@@ -307,13 +307,13 @@ After receiving this call, if the argument differs from the core0 copy of the *d
 
 If the supporting argument is $-1$, then the *desired_state_update_interval_multiplier* is queried instead of being set and the following is returned:
 
-    DESIRED_STATE_UPDATE_INTERVAL_MULTIPLIER X \n
+    DESIRED_STATE_UPDATE_INTERVAL_MULTIPLIER X\n
 
 where $X$ is the value of *desired_state_update_interval_multiplier*.
 
 If the debug flag for this executive call is set to 1
 
-    DESIRED_STATE_UPDATE_INTERVAL SET TO X \n
+    DESIRED_STATE_UPDATE_INTERVAL_MULTIPLIER SET TO X\n
 
 will be returned indicating that the desired state update interval multiplier has been set to $X$.
 
