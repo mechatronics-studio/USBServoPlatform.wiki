@@ -88,7 +88,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 38: Set/Get Telemetry Reporting Mode](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-38-setget-telemetry-reporting-mode)
 
-[Executive Call 39: Set/Get Set/Get Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-setget-telemetry-reporting-interval-multiplier)
+[Executive Call 39: Set/Get Telemetry Reporting Interval Multiplier](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-39-setget-telemetry-reporting-interval-multiplier)
 
 [Executive Call 40: Set Debug Flag](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-40-setget-debug-flag)
 
