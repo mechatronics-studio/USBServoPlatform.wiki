@@ -102,7 +102,7 @@ Commands are sent asynchronously to devices via an unencrypted USB serial port.
 
 [Executive Call 45: Set/Get Error Counts Velocity Limit](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-45-setget-error-counts-velocity-limit)
 
-[Executive Call 46: Set/Get Error Counts Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-counts-limit-in-axis-output-units)
+[Executive Call 46: Set/Get Error Counts VELOCITY Limit in Axis Output Units](https://github.com/mechatronics-studio/USBServoPlatform/wiki/USB-Serial-Communication-Protocol#executive-call-46-setget-error-counts-velocity-limit-in-axis-output-units)
 
 ## Executive Call Detailed Descriptions
 
@@ -1241,7 +1241,7 @@ If the debug flag for this executive call is set to 1
 
 will be returned indicating that the counts velocity error limit has been set to $X$.
 
-### **Executive Call 46: Set/Get Error Counts Limit in Axis Output Units**
+### **Executive Call 46: Set/Get Error Counts Velocity Limit in Axis Output Units**
 
 This call modifies the RAM variable value *error_counts_velocity_limit*, which corresponds to the counts velocity error at which the servo will halt and throw an error. This error limit only applies in velocity control modes.
 
