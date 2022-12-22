@@ -159,7 +159,7 @@ In velocity control mode, the hardware quadrature counter is reset to $0$ every 
 
 ### **Executive Call 10: Set Proportional Gain**
 
-This call modifies the core1 copy of the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller. This value cannot be negative and will be negated if a negative value is provided. This value cannot be zero and will be set to 1 if a zero value is provided.
+This call modifies the core1 copy of the RAM variable value *proportional_gain*, which corresponds to the proportional gain of the controller. This value cannot be negative and will be set to zero if a negative value is provided.
 
 After receiving this call, if the argument differs from the core1 copy of the  *proportional_gain* RAM Variable, the core1 RAM variable copy of *proportional_gain* is modified to the input supporting argument.
 
@@ -167,13 +167,13 @@ After receiving this call, if the argument differs from the core1 copy of the  *
 
 This call modifies the core1 copy of the RAM variable value *derivative_gain*, which corresponds to the derivative gain of the controller.
 
-After receiving this call, if the argument differs from the core1 copy of the  * derivative_gain* RAM Variable, the core1 RAM variable copy of * derivative_gain* is modified to the input supporting argument. This value cannot be negative and will be negated if a negative value is provided. This value cannot be zero and will be set to 1 if a zero value is provided.
+After receiving this call, if the argument differs from the core1 copy of the  * derivative_gain* RAM Variable, the core1 RAM variable copy of * derivative_gain* is modified to the input supporting argument. This value cannot be negative and will be set to zero if a negative value is provided.
 
 ### **Executive Call 12: Set Integral Gain**
 
 This call modifies the core1 copy of the RAM variable value *integral_gain*, which corresponds to the integral gain of the controller.
 
-After receiving this call, if the argument differs from the core1 copy of the *integral_gain* RAM Variable, the core1 RAM variable copy of *integral_gain* is modified to the input supporting argument. This value cannot be negative and will be negated if a negative value is provided. This value cannot be zero and will be set to 1 if a zero value is provided.
+After receiving this call, if the argument differs from the core1 copy of the *integral_gain* RAM Variable, the core1 RAM variable copy of *integral_gain* is modified to the input supporting argument. This value cannot be negative and will be set to zero if a negative value is provided.
 
 ### **Executive Calls 13-20: RESERVED**
 
