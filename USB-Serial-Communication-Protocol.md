@@ -1037,7 +1037,7 @@ After receiving this call, if the argument differs from the core0 copy of the *t
 
 #### Mode 0, Telemetry Reporting Off
 
-#### Mode 1, Time and Voltage Measurement
+#### Mode 1, Time and Control Voltage Measurement
 
 #### Mode 2, Time, Actual Position
 
